@@ -160,11 +160,11 @@ one**, once, with both apps in the same Fly organization:
    ```
 
    ```bash
-   fly volumes snapshots create <volume ID>
+   fly volumes snapshots create <volume ID> -a posivio
    ```
 
    ```bash
-   fly volumes snapshots list <volume ID>
+   fly volumes snapshots list <volume ID> -a posivio
    ```
 
 2. Make the new app and its disk, and set the password for the numbers page.
