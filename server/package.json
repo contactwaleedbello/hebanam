@@ -1,19 +1,19 @@
 {
-  "name": "posivio-mcp",
+  "name": "hebanam-mcp",
   "version": "0.1.1",
   "description": "MCP server for discovering non-profit opportunities: fellowships, grants, internships, seminars, and events.",
   "type": "module",
   "license": "MIT",
   "main": "build/index.js",
   "bin": {
-    "posivio-mcp": "build/index.js"
+    "hebanam-mcp": "build/index.js"
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "start": "node build/index.js",
     "start:http": "node build/http.js",
-    "test": "node smoke-test.mjs && node match-test.mjs && node find-test.mjs && node government-test.mjs && node site-test.mjs && node http-test.mjs && node numbers-test.mjs",
+    "test": "node smoke-test.mjs && node match-test.mjs && node find-test.mjs && node government-test.mjs && node site-test.mjs && node http-test.mjs && node old-address-test.mjs && node numbers-test.mjs",
     "test:http": "node http-test.mjs",
     "inspect": "npx @modelcontextprotocol/inspector node build/index.js",
     "package": "bash scripts/package.sh"

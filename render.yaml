@@ -1,8 +1,8 @@
-# Render Blueprint for the Posivio website and its read-only MCP server (OAuth 2.1 + DCR).
+# Render Blueprint for the Hebanam website and its read-only MCP server (OAuth 2.1 + DCR).
 # After creating the service, set PUBLIC_URL to the service's https URL.
 services:
   - type: web
-    name: posivio
+    name: hebanam
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
@@ -11,6 +11,6 @@ services:
       - key: HOST
         value: 0.0.0.0
       - key: PUBLIC_URL
-        value: https://posivio.onrender.com
+        value: https://hebanam.onrender.com
       - key: GOVERNMENT_LISTS
         value: "on"

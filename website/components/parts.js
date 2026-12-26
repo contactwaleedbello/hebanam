@@ -3,10 +3,13 @@ import { ENDPOINT, REPO, copy } from "../lib/copy.mjs";
 const TABS = [["/browse/", copy.search], ["/numbers/", copy.numbers]];
 
 export const Header = ({ at }) => (
-  <header className="wrap header">
-    <a className="brand" href="/">{copy.brand}</a>
-    <nav aria-label="Main">{TABS.map(([address, name]) => <a key={address} href={address} aria-current={address === at ? "page" : undefined}>{name}</a>)}</nav>
-  </header>
+  <>
+    <aside className="moved" id="posivio">{copy.moved}</aside>
+    <header className="wrap header">
+      <a className="brand" href="/">{copy.brand}</a>
+      <nav aria-label="Main">{TABS.map(([address, name]) => <a key={address} href={address} aria-current={address === at ? "page" : undefined}>{name}</a>)}</nav>
+    </header>
+  </>
 );
 
 export const Footer = () => (

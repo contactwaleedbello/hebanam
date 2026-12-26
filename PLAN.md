@@ -1,4 +1,4 @@
-# Posivio — Project Plan
+# Hebanam — Project Plan
 
 > An open-source MCP server that puts available fellowships, grants, seminars, and
 > events directly in front of non-profits and individuals in the space — no surfing
@@ -103,7 +103,7 @@ opportunities via pull requests, and a `refresh_data` tool pulls the latest
 ## 6. Folder Structure
 
 ```
-posivio/
+hebanam/
 ├── server/
 │   ├── src/
 │   │   ├── index.ts              # stdio MCP server entry point
@@ -256,7 +256,7 @@ current without reinstalling.
 ## 11. Open-Source Plan
 
 - **License:** MIT.
-- **Repo:** public GitHub under `posivio`.
+- **Repo:** public GitHub under `hebanam` (`posivio` until December 2026).
 - **Contribution model:** PRs to `data/opportunities.json`; issue templates for
   "add an opportunity."
 - **Distribution:** npm package for the server, `.mcpb` extension for Claude Desktop,

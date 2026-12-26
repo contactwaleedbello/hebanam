@@ -1,4 +1,11 @@
-# Handoff Notes — Posivio
+# Handoff Notes — Hebanam
+
+> **New name, 2026-12-26:** Posivio became **Hebanam**, Fulfulde for "get me". The maintainer chose it.
+> - The site's address is `https://hebanam.fly.dev`. The old one passes assistants on and sends
+>   people to the new one: see "The old address" in `docs/install.md`.
+> - The approved records in `project/`, `RELEASE_NOTES.md` for v0.1.1 and the dated notes below keep
+>   the old name. They record what was approved or done then.
+> - Calendar reminders keep "@posivio" in their ID, so nobody gets a second reminder.
 
 ## Status: v0.1.1 published; HTTP transport with OAuth 2.1 + DCR **deployed** at https://posivio.fly.dev/mcp and verified live; WorkBuddy agent test passed; Claude Desktop installation test deferred
 
@@ -38,7 +45,7 @@ application-success tips. Fully free, MIT-licensed, minimal budget.
 6. `refresh_data` (current source defaults to GitHub and preserves local saves; v0.1.0 requires a URL and replaces the file)
 
 ## Build artifacts (in this folder)
-- `posivio.mcpb` — the packaged Claude Desktop extension (gitignored).
+- `hebanam.mcpb` — the packaged Claude Desktop extension (gitignored).
 - `server/build/` — compiled JS (gitignored).
 - `server/node_modules/` — deps (gitignored).
 
@@ -49,10 +56,10 @@ application-success tips. Fully free, MIT-licensed, minimal budget.
 - MCP Inspector (GUI): `cd server && npm run inspect`
 - Run HTTP server after building: `cd server && npm run start:http`; listens on `http://127.0.0.1:3000/mcp` (`HOST`, `PORT`, `PUBLIC_URL` override; `PUBLIC_URL` must be the public HTTPS URL when deployed).
 - Package `.mcpb`: `cd server && npm run package`
-- Run (Claude Code): `claude mcp add posivio -- node "$PWD/server/build/index.js"`
+- Run (Claude Code): `claude mcp add hebanam -- node "$PWD/server/build/index.js"`
 
 ## Where to resume
-1. **Deployed:** https://posivio.fly.dev/mcp (Fly.io app `posivio`; redeploy with `fly deploy --ha=false` from the repo root after `export PATH="$HOME/.fly/bin:$PATH"`). If the machine is ever replaced, a stuck health check usually means a lease held by an old deploy: wait for the lease to expire, `fly machine destroy <id> --force`, then deploy fresh.
+1. **Address:** https://hebanam.fly.dev/mcp (Fly.io app `hebanam`; redeploy with `fly deploy --ha=false` from the repo root after `export PATH="$HOME/.fly/bin:$PATH"`). If the machine is ever replaced, a stuck health check usually means a lease held by an old deploy: wait for the lease to expire, `fly machine destroy <id> --force`, then deploy fresh.
 2. **Next milestone:** compare the live dataset with `data/opportunities.json`, then deploy the website with the server (steps in `docs/install.md`, "Deploy"). The HTTP server serves the website at `/` beside the connector (`server/src/website.ts`) and the `Dockerfile` builds it, so one `fly deploy` updates both; then finish platform checks — Claude custom connector test in chat (added, awaiting token reset), ChatGPT custom MCP access, Gemini Connected Apps eligibility. Keep the local stdio client available.
 3. **Still deferred by the maintainer:** install the released `.mcpb` in Claude Desktop and try search → eligibility → tips → calendar export in chat. The stdio agent path is already verified (WorkBuddy test above); only the packaged `.mcpb` install in Claude Desktop remains unverified.
 

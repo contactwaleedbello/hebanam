@@ -1,9 +1,9 @@
-# Fly.io deployment for the Posivio website and its read-only MCP server (OAuth 2.1 + DCR).
+# Fly.io deployment for the Hebanam website and its read-only MCP server (OAuth 2.1 + DCR).
 # Before deploying:
 #   1. Change `app` to a globally unique name (fly apps share one namespace).
 #   2. Set PUBLIC_URL below to https://<your-app>.fly.dev
 #   3. fly launch --no-deploy (or fly deploy) from the repo root.
-app = "posivio"
+app = "hebanam"
 primary_region = "iad"
 
 [build]
@@ -13,16 +13,18 @@ primary_region = "iad"
   # Fly machines are reached over IPv6; "::" binds dual-stack (IPv6 + IPv4).
   HOST = "::"
   PORT = "3000"
-  PUBLIC_URL = "https://posivio.fly.dev"
+  PUBLIC_URL = "https://hebanam.fly.dev"
+  # The address before the name changed. The app there (old-address/) passes on what assistants ask.
+  OLD_URL = "https://posivio.fly.dev"
   # Daily totals and sign-ins are saved here, so a deploy keeps both.
   STATE_DIR = "/data"
   # Reads the open grants on Grants.gov, Find a grant and the EU Funding Portal once a day.
   GOVERNMENT_LISTS = "on"
 
 # A 1 GB disk, about $0.15/month. Create it once, before the first deploy that needs it:
-#   fly volumes create posivio_data --region iad --size 1 -a posivio
+#   fly volumes create hebanam_data --region iad --size 1 -a hebanam
 [mounts]
-  source = "posivio_data"
+  source = "hebanam_data"
   destination = "/data"
   initial_size = "1gb"
 

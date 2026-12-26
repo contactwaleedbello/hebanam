@@ -12,7 +12,7 @@ export default function SearchPage() {
       <Header at="/browse/" />
       <Main data-view="start" suppressHydrationWarning>
         {/* Choose what to show before anything is drawn: results, listings for someone who has answered the questions, or a few new ones. */}
-        <script data-site="" dangerouslySetInnerHTML={{ __html: '{ const main = document.currentScript.parentElement; if (location.search) main.dataset.view = "results"; try { if (localStorage.getItem("posivio-you")) main.dataset.you = "known"; } catch {} }' }} />
+        <script data-site="" dangerouslySetInnerHTML={{ __html: '{ const main = document.currentScript.parentElement; if (location.search) main.dataset.view = "results"; try { if (localStorage.getItem("hebanam-you")) main.dataset.you = "known"; } catch {} }' }} />
         <h1>{copy.searchHeading}</h1>
         <form className="search" role="search" action="/browse/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>

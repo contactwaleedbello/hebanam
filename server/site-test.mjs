@@ -50,7 +50,7 @@ const local = http.createServer((q, s) => {
   s.writeHead(200, HTML); s.end(JSON.stringify(q.headers));
 }).listen(0, "127.0.0.1"); await new Promise((ok) => local.once("listening", ok));
 const { port } = local.address(), at = (p) => new URL(`http://site.example:${port}${p}`), here127 = (_, o, done) => (o.all ? done(null, [{ address: "127.0.0.1", family: 4 }]) : done(null, "127.0.0.1", 4)), get = getPage(here127), soon = () => AbortSignal.timeout(2_000);
-const headers = JSON.parse((await get(at("/"), soon())).body); assert.ok(!/posivio/i.test(JSON.stringify(headers)) && !headers.cookie && !headers.referer);
+const headers = JSON.parse((await get(at("/"), soon())).body); assert.ok(!/hebanam|posivio/i.test(JSON.stringify(headers)) && !headers.cookie && !headers.referer);
 const big = await get(at("/big"), soon()); assert.ok(big.body.length > 800_000 && big.body.length < 1_000_000, `${big.body.length}`);
 assert.equal((await get(at("/pdf"), soon())).body.length, 0, "only web pages are read");
 await assert.rejects(get(at("/slow"), AbortSignal.timeout(200)), /abort/i, "a slow site is left");

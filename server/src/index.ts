@@ -13,7 +13,7 @@ import { deadlineLabel, linkLabel, OPPORTUNITY_TYPES, SCOPES } from "./types.js"
 import { registerReadTools } from "./read-tools.js";
 import { buildCalendarEvent } from "./calendar.js";
 
-const SERVER_NAME = "posivio";
+const SERVER_NAME = "hebanam";
 const SERVER_VERSION = "0.1.1";
 
 const server = new McpServer({ name: SERVER_NAME, version: SERVER_VERSION });
@@ -204,13 +204,13 @@ server.registerTool(
   {
     title: "Refresh opportunity data",
     description:
-      "Refresh from Posivio's public GitHub dataset (or OPPORTUNITIES_DATA_URL) and keep locally saved opportunities. " +
+      "Refresh from Hebanam's public GitHub dataset (or OPPORTUNITIES_DATA_URL) and keep locally saved opportunities. " +
       "Use this to keep the dataset current without reinstalling.",
     inputSchema: {},
   },
   async () => {
     const url = process.env.OPPORTUNITIES_DATA_URL ||
-      "https://raw.githubusercontent.com/contactwaleedbello/posivio/main/data/opportunities.json";
+      "https://raw.githubusercontent.com/contactwaleedbello/hebanam/main/data/opportunities.json";
     const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
     if (!res.ok) {
       return {

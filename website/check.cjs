@@ -1,6 +1,6 @@
 // Opens the built site in a real browser, tests every kind of page, then uses it as a visitor would.
 //   (cd ../server && npm run build) && npm run build && AXE=/path/to/axe-core/axe.min.js node check.cjs [folder for pictures]
-//   SITE=https://posivio.fly.dev … node check.cjs tests a running site instead. Build the same version first.
+//   SITE=https://hebanam.fly.dev … node check.cjs tests a running site instead. Build the same version first.
 // Needs playwright and axe-core.
 const { chromium } = require("playwright");
 const { readFileSync, readdirSync, existsSync } = require("node:fs");
@@ -8,7 +8,7 @@ const { join, normalize } = require("node:path");
 const http = require("node:http"), os = require("node:os"), zlib = require("node:zlib");
 const axe = readFileSync(process.env.AXE || require.resolve("axe-core/axe.min.js"), "utf8");
 const out = join(__dirname, "out"), pictures = process.argv[2];
-const LINK = "https://posivio.fly.dev/mcp", BUDGET = 200_000;
+const LINK = "https://hebanam.fly.dev/mcp", BUDGET = 200_000;
 
 const json = (file) => JSON.parse(readFileSync(join(__dirname, "..", file), "utf8"));
 // The site shows the sign that a code such as "&ndash;" stands for.
@@ -53,9 +53,9 @@ const server = http.createServer((q, s) => {
 const at = (address) => (process.env.SITE?.replace(/\/$/, "") ?? `http://127.0.0.1:${server.address().port}`) + address;
 
 const gap = listings.find((o) => !o.deadline && /\/feed/.test(o.source)), long = listings.find((o) => o.id === "doctoral-focal-award-chemical-threat-reduction-grant") ?? listings.toSorted((a, b) => b.title.length - a.title.length)[0], old = listings.find((o) => shut(o));
-const pages = { home: "/", numbers: "/numbers/", ...(process.env.SITE ? {} : { first: "/?first", "numbers first": "/numbers/?first" }), browse: "/browse/", asking: "/browse/", "asking where": "/browse/", "for you": "/browse/", results: "/browse/?q=education", closest: "/browse/?q=scholarships+for+nigerian+women", none: "/browse/?q=volcano", record: "/opportunity/rhodes-scholarship/", gap: `/opportunity/${gap.id}/`, long: `/opportunity/${long.id}/`, closed: `/opportunity/${old.id}/`, missing: "/opportunity/no-such-listing/", privacy: "/privacy/", claude: "/#claude", chatgpt: "/#chatgpt", gemini: "/#gemini", "claude-code": "/#claude-code", cursor: "/#cursor" };
+const pages = { home: "/", "from the old address": "/#posivio", numbers: "/numbers/", ...(process.env.SITE ? {} : { first: "/?first", "numbers first": "/numbers/?first" }), browse: "/browse/", asking: "/browse/", "asking where": "/browse/", "for you": "/browse/", results: "/browse/?q=education", closest: "/browse/?q=scholarships+for+nigerian+women", none: "/browse/?q=volcano", record: "/opportunity/rhodes-scholarship/", gap: `/opportunity/${gap.id}/`, long: `/opportunity/${long.id}/`, closed: `/opportunity/${old.id}/`, missing: "/opportunity/no-such-listing/", privacy: "/privacy/", claude: "/#claude", chatgpt: "/#chatgpt", gemini: "/#gemini", "claude-code": "/#claude-code", cursor: "/#cursor" };
 
-const YOU = "posivio-you", kenya = { who: "nonprofit", place: "Kenya", topics: ["health", "arts", "media"], want: "money", only: ["women"] };
+const YOU = "hebanam-you", kenya = { who: "nonprofit", place: "Kenya", topics: ["health", "arts", "media"], want: "money", only: ["women"] };
 // Some pages look different once someone has begun, or finished, the five questions.
 const prepare = { "for you": (p) => p.addInitScript(([name, you]) => localStorage.setItem(name, you), [YOU, JSON.stringify(kenya)]) };
 const act = { "asking where": async (p) => { await p.click('#ask [data-q=""] [data-next]'); await p.click('#ask [value="nonprofit"]'); }, asking: async (p) => { await p.click('#ask [data-q=""] [data-next]'); await p.click('#ask [value="nonprofit"]'); await p.selectOption("#ask select", "Kenya"); await p.click('#ask [data-q="place"] [data-next]'); await p.click('#ask [value="health"]'); } };
@@ -73,7 +73,7 @@ async function grants(b) {
   await p.fill("#q", "glacier"); await settles("a search finds them, and not the one that closed", (n) => document.querySelector("#count").textContent === n, fill(copy.countOpen, { n: 3 }));
   expect((await titles("#results li")).join() === "Glacier Clinics Fund,Glacier Health for Ohio,Glacier Trials (R01)", "grants: one for Africa comes first, and money for research last");
   const first = p.locator("#results li:visible").first(); expect((await first.locator("a").getAttribute("href")).startsWith("https://www.grants.gov/") && (await first.textContent()).includes(`Agency of Rivers · Grants.gov`) && (await first.textContent()).includes(fill(copy.days, { n: 40 })), "grants: each says where it was read, and leads there");
-  await p.fill("#q", "education"); await settles("they join Posivio's own listings, and one of those comes first", (n) => { const from = [...document.querySelectorAll("#results li")].slice(0, parseInt(document.querySelector("#count").textContent)).map((r) => +!!r.dataset.on); return from.length > n && from.includes(1) && from[0] === 0; }, 12); expect(asked === 1 && (await p.locator("#results li[data-on]").count()) === GRANTS.length - 1, "grants: they are asked for once, and a closed one is dropped");
+  await p.fill("#q", "education"); await settles("they join Hebanam's own listings, and one of those comes first", (n) => { const from = [...document.querySelectorAll("#results li")].slice(0, parseInt(document.querySelector("#count").textContent)).map((r) => +!!r.dataset.on); return from.length > n && from.includes(1) && from[0] === 0; }, 12); expect(asked === 1 && (await p.locator("#results li[data-on]").count()) === GRANTS.length - 1, "grants: they are asked for once, and a closed one is dropped");
   await p.evaluate(([name, you]) => localStorage.setItem(name, you), [YOU, JSON.stringify({ ...kenya, only: [] })]); await p.goto(at("/browse/")); await settles("someone it knows sees one that is for them, with its reason", (why) => [...document.querySelectorAll("#you .card")].some((e) => e.textContent.includes("Glacier Clinics Fund") && e.textContent.includes("Agency of Rivers · Grants.gov") && e.querySelector(".why").textContent === why), "For nonprofits in Kenya.");
   while (await p.isVisible("#you-more")) await p.click("#you-more"); const all = await p.locator("#you .card").allTextContents(); expect(all.some((t) => t.includes("Glacier Trials") && t.includes(copy.fitsResearch) && t.includes(copy.noAmount)) && !all.some((t) => /Ohio|closed|Education round/.test(t)), "grants: a research grant says so, and one for another country stays away");
   expect(all.some((t) => t.includes("Health partners for Africa") && t.includes(`EU Erasmus+ · EU Funding Portal`) && t.includes(`For nonprofits in Sub-Saharan Africa. ${copy.fitsJoin}`)), "grants: someone who can only join a team is told so");
@@ -164,7 +164,7 @@ async function view(b, { scheme, width, name, big }) {
   const c = await b.newContext({ viewport: { width, height: 900 }, colorScheme: scheme }), p = await c.newPage(), id = `${name} ${width} ${scheme}${big ? " double text" : ""}`; views++;
   p.on("pageerror", (e) => problems.push(`${id}: ${e}`)); p.on("console", (m) => m.type() === "error" && !/favicon|404/.test(m.location().url + m.text()) && problems.push(`${id}: ${m.text()}`));
   await prepare[name]?.(p); await p.goto(at(pages[name])); await act[name]?.(p);
-  const windowed = /^\/#/.test(pages[name]); if (windowed) await p.waitForFunction(() => { const w = document.querySelector("dialog[open]"); return w && getComputedStyle(w).opacity === "1"; });
+  const windowed = /^\/#(?!posivio)/.test(pages[name]); if (windowed) await p.waitForFunction(() => { const w = document.querySelector("dialog[open]"); return w && getComputedStyle(w).opacity === "1"; });
   if (big) await p.addStyleTag({ content: "html { font-size: 200%; }" }); await p.addScriptTag({ content: axe });
   const r = await p.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
   for (const v of r.violations) problems.push(`${id}: ${v.id} x${v.nodes.length} ${v.nodes[0].target} ${v.nodes[0].any?.[0]?.message ?? ""}`);
@@ -259,12 +259,14 @@ async function visit(width) {
 
   // Home: the link, then the logos.
   const main = ".hero [data-copy]", home = () => p.goto(at("/")), label = (s, text) => p.waitForFunction(([s, text]) => document.querySelector(s).textContent === text, [s, text], { timeout: 4000 }).catch(() => problems.push(`visitor ${width}: ${s} never says ${text}`));
+  await home(); expect(!(await p.isVisible(".moved")), "the new name is only explained to someone from the old address");
+  for (const from of ["/#posivio", "/browse/?q=health#posivio"]) { await p.goto("about:blank"); await p.goto(at(from)); expect((await p.innerText(".moved")) === copy.moved && (await p.isVisible(".moved")), `${from} says that the name has changed`); }
   await home(); await is("the logos come directly after the hero", () => { const [hero, next] = document.querySelectorAll("main > section"); return hero.matches(".hero") && next.querySelectorAll(".logos svg").length === 5; });
   await p.click(main); await label(main, copy.copied); await is("the link is copied", async (link) => (await navigator.clipboard.readText()) === link, LINK); await label(main, copy.copyLink);
   await p.evaluate(() => { navigator.clipboard.real = navigator.clipboard.writeText; navigator.clipboard.writeText = () => Promise.reject(new Error("blocked")); }); await p.click(main); await is("a blocked copy selects the link and explains", ([link, text]) => document.querySelector(".hero [role=status]").textContent === text && getSelection().toString() === link, [LINK, copy.copyFailed]);
   const goes = { claude: "https://claude.ai/customize/connectors", chatgpt: "https://chatgpt.com/plugins", gemini: "https://gemini.google.com/", cursor: "cursor://anysphere.cursor-deeplink/mcp/install" };
   for (const id of ["claude", "chatgpt", "gemini", "claude-code", "cursor"]) {
-    const logo = `[data-window="${id}"]`, box = `#${id}`, command = `claude mcp add --transport http posivio ${LINK}`; await home();
+    const logo = `[data-window="${id}"]`, box = `#${id}`, command = `claude mcp add --transport http hebanam ${LINK}`; await home();
     const name = (await p.textContent(logo)).trim(); await p.click(logo);
     await is(`the ${id} logo opens one window, named for it, with the link`, ([box, name, text]) => { const w = document.querySelector(box); return w.open && document.querySelectorAll("dialog[open]").length === 1 && w.querySelector("h2").textContent === `Add to ${name}` && w.querySelector("code").textContent === text && document.activeElement === w.querySelector(".filled"); }, [box, name, id === "claude-code" ? command : LINK]);
     await p.click(`${box} [data-copy]`); await label(`${box} [data-copy]`, copy.copied); await is(`the ${id} window copies it`, async (text) => (await navigator.clipboard.readText()) === text, id === "claude-code" ? command : LINK);
@@ -273,8 +275,8 @@ async function visit(width) {
     await p.keyboard.press("Escape"); await is(`Escape closes the ${id} window and returns to its logo`, (logo) => !document.querySelector("dialog[open]") && document.activeElement === document.querySelector(logo), logo);
     if (!goes[id]) continue;
     const url = new URL(await p.getAttribute(`${box} a.filled`, "href")); expect(url.href.startsWith(goes[id]) && url.search.length > 0 === ["claude", "cursor"].includes(id), `${id} opens ${url.href}`);
-    if (id === "claude") expect(url.searchParams.get("modal") === "add-custom-connector" && url.searchParams.get("connectorName") === "Posivio" && url.searchParams.get("connectorUrl") === LINK, "Claude opens with the link filled in");
-    if (id === "cursor") { expect(url.searchParams.get("name") === "posivio" && Buffer.from(url.searchParams.get("config"), "base64").toString() === JSON.stringify({ url: LINK }), "Cursor opens with the link filled in"); continue; }
+    if (id === "claude") expect(url.searchParams.get("modal") === "add-custom-connector" && url.searchParams.get("connectorName") === "Hebanam" && url.searchParams.get("connectorUrl") === LINK, "Claude opens with the link filled in");
+    if (id === "cursor") { expect(url.searchParams.get("name") === "hebanam" && Buffer.from(url.searchParams.get("config"), "base64").toString() === JSON.stringify({ url: LINK }), "Cursor opens with the link filled in"); continue; }
     await p.evaluate(() => navigator.clipboard.writeText("something else")); await p.keyboard.press("Space"); await is(`Space opens the ${id} window`, (box) => document.querySelector(box).open, box);
     const [tab] = await Promise.all([c.waitForEvent("page"), p.click(`${box} a.filled`)]); await p.waitForTimeout(100); expect(away.some((x) => x.startsWith(goes[id])), `visitor ${width}: the button opens ${id} in a new tab`); await tab.close(); await p.bringToFront();
     if (id !== "claude") await is(`the link goes with the visitor to ${id}`, async (link) => (await navigator.clipboard.readText()) === link, LINK);
@@ -346,7 +348,7 @@ async function counting(b) {
   await adds("and the day after", ["visit"], async () => { await day(2); await p.goto(at("/")); });
   await p.goto(at("/privacy/")); await says(copy.counted); await p.click("#counting button"); await says(copy.notCounted);
   await adds("someone who said no", [], async () => { await day(3); await p.goto(at("/")); await p.click(".hero [data-copy]"); });
-  expect((await p.evaluate(() => localStorage.getItem("posivio-visits"))) === '{"off":true}', "counting: saying no removes the day of the last visit");
+  expect((await p.evaluate(() => localStorage.getItem("hebanam-visits"))) === '{"off":true}', "counting: saying no removes the day of the last visit");
   await p.goto(at("/privacy/")); await says(copy.notCounted); await p.click("#counting button"); await says(copy.counted);
   await adds("someone who changed their mind", ["copy"], async () => { await p.goto(at("/")); await p.click(".hero [data-copy]"); });
   await c.close();

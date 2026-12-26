@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { Request, RequestHandler } from "express";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -8,7 +9,7 @@ import { getOAuthProtectedResourceMetadataUrl, mcpAuthRouter } from "@modelconte
 import { requireBearerAuth } from "@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js";
 import { loadOpportunities } from "./data.js";
 import { registerReadTools } from "./read-tools.js";
-import { createPosivioAuthProvider, SUPPORTED_SCOPES } from "./auth.js";
+import { createHebanamAuthProvider, SUPPORTED_SCOPES } from "./auth.js";
 import { assistantOf, Numbers } from "./numbers.js";
 import { countFromPages, numbersPage } from "./numbers-page.js";
 import { siteReader } from "./site.js";
@@ -23,12 +24,16 @@ const SERVER_VERSION = pkg.version;
 
 // --- Configuration -----------------------------------------------------------
 // HOST defaults to loopback; hosts such as Fly.io/Render set HOST/PORT themselves.
-// PUBLIC_URL is the externally reachable base URL (e.g. https://posivio.fly.dev)
+// PUBLIC_URL is the externally reachable base URL (e.g. https://hebanam.fly.dev)
 // and is used for OAuth issuer/resource metadata. It must be HTTPS off localhost.
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? 3000);
 const publicUrl = (process.env.PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/+$/, "");
 const publicUrlObj = new URL(publicUrl);
+// OLD_URL is the address before this one. Fly passes on what assistants ask there (see old-address/).
+const oldUrl = process.env.OLD_URL ? new URL(process.env.OLD_URL) : undefined;
+const cameByOldUrl = (req: Request) =>
+  !!oldUrl && (req.hostname === oldUrl.hostname || /(?:^|;)\s*state=old\s*(?:;|$)/.test(req.get("fly-replay-src") ?? ""));
 const mcpUrl = new URL(`${publicUrl}/mcp`);
 const websitePath = process.env.WEBSITE_PATH ?? path.resolve(__dirname, "../../website/out");
 const hasWebsite = existsSync(path.join(websitePath, "index.html"));
@@ -37,7 +42,7 @@ const hasWebsite = existsSync(path.join(websitePath, "index.html"));
 // sign-ins. Without one, both live in memory and a restart empties them.
 const stateDir = process.env.STATE_DIR || undefined;
 const numbers = new Numbers(stateDir);
-const provider = createPosivioAuthProvider(stateDir, (client) => numbers.add(`connect:${assistantOf(client)}`));
+const provider = createHebanamAuthProvider(stateDir, (client) => numbers.add(`connect:${assistantOf(client)}`));
 
 // Host-header validation (DNS-rebinding protection) is applied by the SDK only
 // when binding to loopback. Deployed instances (HOST=:: / 0.0.0.0) sit behind
@@ -48,7 +53,7 @@ const app = createMcpExpressApp({ host });
 // Behind a hosting proxy (Fly/Render) so rate limiting sees the real client IP.
 app.set("trust proxy", 1);
 
-// Posivio's own listings. Those that someone saved on their own computer never belong here.
+// Hebanam's own listings. Those that someone saved on their own computer never belong here.
 const ownListings = () => loadOpportunities().filter((o) => o.added_by !== "local-mcp-user");
 // GOVERNMENT_LISTS=on also reads the open grants of two government sites each day.
 const government = new GovernmentGrants(stateDir);
@@ -65,7 +70,7 @@ function countListings() {
 
 // --- Public endpoints --------------------------------------------------------
 app.get("/health", (_req, res) => {
-  res.json({ ok: true, name: "posivio", version: SERVER_VERSION, ...countListings() });
+  res.json({ ok: true, name: "hebanam", version: SERVER_VERSION, ...countListings() });
 });
 
 // The website's own pages report what people do, one word at a time. Only totals are kept.
@@ -79,22 +84,26 @@ app.get("/numbers/private", numbersPage(numbers, provider, process.env.NUMBERS_P
 // --- OAuth 2.1 (authorization server + protected resource metadata) ----------
 // Serves /.well-known/oauth-authorization-server, /.well-known/oauth-protected-resource/mcp,
 // /register (dynamic client registration), /authorize, /token and /revoke.
-app.use(
-  mcpAuthRouter({
-    provider,
-    issuerUrl: publicUrlObj,
-    baseUrl: publicUrlObj,
-    resourceServerUrl: mcpUrl,
-    resourceName: "Posivio",
-    scopesSupported: [...SUPPORTED_SCOPES],
-    clientRegistrationOptions: { clientSecretExpirySeconds: 0 }, // otherwise an assistant is cut off 30 days after it connects
-  }),
-);
-
-const bearerAuth = requireBearerAuth({
-  verifier: provider,
-  resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(mcpUrl),
-});
+// Sign-in names the address it is for, so an assistant that has the old link must be told the old address.
+function signIn(address: URL) {
+  const link = new URL("/mcp", address);
+  return {
+    routes: mcpAuthRouter({
+      provider,
+      issuerUrl: address,
+      baseUrl: address,
+      resourceServerUrl: link,
+      resourceName: "Hebanam",
+      scopesSupported: [...SUPPORTED_SCOPES],
+      clientRegistrationOptions: { clientSecretExpirySeconds: 0 }, // otherwise an assistant is cut off 30 days after it connects
+    }) as RequestHandler,
+    guard: requireBearerAuth({ verifier: provider, resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(link) }) as RequestHandler,
+  };
+}
+const byThisUrl = signIn(publicUrlObj), byOldUrl = oldUrl && signIn(oldUrl);
+const signInFor = (req: Request) => (byOldUrl && cameByOldUrl(req) ? byOldUrl : byThisUrl);
+app.use((req, res, next) => signInFor(req).routes(req, res, next));
+const bearerAuth: RequestHandler = (req, res, next) => signInFor(req).guard(req, res, next);
 
 // --- MCP endpoint (read-only, stateless Streamable HTTP) ---------------------
 // Browser-based MCP clients need CORS; requests are authenticated by bearer token,
@@ -116,7 +125,10 @@ app.use("/mcp", (req, res, next) => {
 });
 
 app.post("/mcp", bearerAuth, async (req, res) => {
-  const server = new McpServer({ name: "posivio", version: SERVER_VERSION });
+  const server = new McpServer(
+    { name: "hebanam", version: SERVER_VERSION },
+    cameByOldUrl(req) ? { instructions: "This connector was called Posivio. It is now called Hebanam and has the same listings. If it is still listed as Posivio, it is this one." } : undefined,
+  );
   // Read-only tools only; locally saved entries stay private to the local stdio server.
   registerReadTools(
     server,
@@ -169,11 +181,11 @@ if (hasWebsite) {
 
 app.get("/", (_req, res) => {
   res.json({
-    name: "posivio",
+    name: "hebanam",
     version: SERVER_VERSION,
     description: "Read-only MCP endpoint for non-profit opportunities.",
     mcp: mcpUrl.href,
-    documentation: "https://github.com/contactwaleedbello/posivio",
+    documentation: "https://github.com/contactwaleedbello/hebanam",
   });
 });
 
@@ -183,7 +195,7 @@ const httpServer = app.listen(port, host, (error) => {
   const address = httpServer.address();
   const boundPort = typeof address === "object" && address ? address.port : port;
   const displayHost = host.includes(":") && !host.startsWith("[") ? `[${host}]` : host;
-  console.error(`Posivio read-only MCP: http://${displayHost}:${boundPort}/mcp`);
+  console.error(`Hebanam read-only MCP: http://${displayHost}:${boundPort}/mcp`);
   console.error(`Public URL: ${publicUrl}/mcp (OAuth 2.1 + DCR enabled)`);
   console.error(hasWebsite ? `Website: ${publicUrl}/` : `Website: none built at ${websitePath}`);
 });

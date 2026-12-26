@@ -13,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_SRC = path.resolve(__dirname, "../data/opportunities.json");
 
 // Temp dataset with one local-only save that must stay hidden from HTTP.
-const tmpDir = mkdtempSync(path.join(tmpdir(), "posivio-http-"));
+const tmpDir = mkdtempSync(path.join(tmpdir(), "hebanam-http-"));
 const DATA_TMP = path.join(tmpDir, "opportunities.json");
 const dataset = JSON.parse(readFileSync(DATA_SRC, "utf-8"));
 const entries = Array.isArray(dataset) ? dataset : dataset.opportunities;
@@ -170,7 +170,7 @@ try {
   // 1. Health
   const health = await (await fetch(`${base}/health`)).json();
   assert.equal(health.ok, true);
-  assert.equal(health.name, "posivio");
+  assert.equal(health.name, "hebanam");
   assert.ok(health.listings > 0, "listings count should be positive");
   assert.equal(health.listings, entries.length - 1, "local save must not be counted");
   pass(`/health reports ${health.listings} public listings (local save excluded)`);
@@ -331,7 +331,7 @@ try {
     tokens.access_token,
   );
   assert.equal(init.res.status, 200);
-  assert.equal(init.json.result.serverInfo.name, "posivio");
+  assert.equal(init.json.result.serverInfo.name, "hebanam");
 
   await mcp("notifications/initialized", {}, tokens.access_token);
 

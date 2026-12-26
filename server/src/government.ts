@@ -5,7 +5,7 @@ import { fillGaps, plainText, ukFacts, usFacts, type OfficialFacts } from "./rec
 import type { Opportunity } from "./types.js";
 import { REASONS } from "./words.js";
 
-// Open grants from three official sites that Posivio's own list does not have. The server reads the sites
+// Open grants from three official sites that Hebanam's own list does not have. The server reads the sites
 // once a day, so nobody's search or answers are ever sent to them. A grant is kept only when its own record,
 // or for the EU its rulebook, says who can apply, from where, and by when.
 
@@ -38,7 +38,7 @@ const day = (at = Date.now()) => new Date(at).toISOString().slice(0, 10);
 const PROMISED = /limited competition|(?:single|sole)[- ]source|notice of intent|\bexisting\b.*\b(?:grant|award|trial)|^IVV-/i;
 const NOT_OPEN = /\b(?:available|open) only to\b|for a limited competition|by invitation only|no applications are being accepted|not (?:currently |yet )?accepting applications/i;
 
-/** A listing in Posivio's own form, or nothing when the record leaves out who, where or when, or when newcomers cannot apply. */
+/** A listing in Hebanam's own form, or nothing when the record leaves out who, where or when, or when newcomers cannot apply. */
 function listingFrom(facts: OfficialFacts, notice: string, more: { id: string; organization: string; description: string; application_link: string; source: string }): Opportunity | undefined {
   const { reader, title, deadline, funding, opened, forecast } = facts, where = reader.where.filter((place) => KNOWN.has(place));
   if (forecast || !title || !deadline || !reader.who.length || !where.length || (opened && opened > day())) return undefined;

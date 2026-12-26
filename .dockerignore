@@ -11,6 +11,7 @@ server/build
 server/.mcpb-bundle
 collector
 docs
+old-address
 *.mcpb
 *.log
 .DS_Store

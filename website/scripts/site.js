@@ -17,7 +17,7 @@ for (const list of $$("[data-show]")) { let shown = 0; for (const e of list.chil
 
 // Counting: one word goes to our own server, never who it is or what they typed. The browser keeps the day of the last visit,
 // so someone who comes back is counted as that. Nobody is counted who has said no here or in their browser, and no robot is.
-const KEY = "posivio-visits", refused = navigator.globalPrivacyControl || navigator.doNotTrack === "1";
+const KEY = "hebanam-visits", refused = navigator.globalPrivacyControl || navigator.doNotTrack === "1";
 const note = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? "{}"); } catch { return null; } }; // null: this browser keeps nothing
 const keep = (value) => { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* it keeps nothing */ } };
 const report = (word) => { if (!refused && !navigator.webdriver && !note()?.off) navigator.sendBeacon?.("/count", word); };
@@ -98,7 +98,7 @@ const named = () => location.hash.length > 1 && show(location.hash.slice(1));
 addEventListener("hashchange", named); named();
 
 // Open government grants, which the server reads each day. The page asks for them once someone searches or answers the questions.
-// Everyone gets the same file, so asking says nothing about them. Without it, the page still has Posivio's own listings.
+// Everyone gets the same file, so asking says nothing about them. Without it, the page still has Hebanam's own listings.
 const grantRow = (g) => {
   const make = (tag, text, name) => { const e = document.createElement(tag); e.textContent = text; if (name) e.className = name; return e; };
   const { title, link, on, amount, text, ...facts } = g, li = make("li", "", "row"), about = make("div", ""), a = make("a", title);
@@ -125,7 +125,7 @@ const factsOf = (row) => {
   const d = row.dataset, some = (v) => v?.split("|") ?? [];
   return { row, who: some(d.who), where: some(d.where), not: some(d.not), only: some(d.only), topics: some(d.topics), type: d.type, region: d.region, funder: d.funder, end: d.until, soon: d.soon === "1" || (!!d.soon && !begun(d.soon)), checked: !!d.checked, research: !!d.research, team: d.team, lead: some(d.lead), work: d.work };
 };
-const YOU = "posivio-you", kept = () => { try { const you = JSON.parse(localStorage.getItem(YOU)); return you && typeof you === "object" ? you : null; } catch { return null; } };
+const YOU = "hebanam-you", kept = () => { try { const you = JSON.parse(localStorage.getItem(YOU)); return you && typeof you === "object" ? you : null; } catch { return null; } };
 
 // Five questions, and the listings that fit. The answers stay in this browser, under one name, until someone clears them.
 const ask = $("#ask");
@@ -242,7 +242,7 @@ if (ask) {
 const results = $("#results");
 if (results) {
   const main = $("[data-view]"), q = $("#q"), clear = $("#clear"), rows = [], count = $("#count"), more = $("#more"), STEP = 10;
-  // Posivio's own listings come first. There are many more government grants, and the server says what each of those is about.
+  // Hebanam's own listings come first. There are many more government grants, and the server says what each of those is about.
   const enter = (r) => {
     const d = r.dataset; if (past(d.until)) d.closed = "1";
     rows.push({ ...factsOf(r), closed: !!d.closed, own: !d.on, name: asWords(`${$("a", r).textContent} ${d.funder ?? ""}`), text: asWords(d.text), about: d.about?.split("|") ?? ideasIn(d.text) });

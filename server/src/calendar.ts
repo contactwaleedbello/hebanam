@@ -79,9 +79,9 @@ export function buildCalendarEvent(opp: Opportunity, reminderDays: number[] = [1
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Posivio//EN",
+      "PRODID:-//Hebanam//EN",
       "BEGIN:VEVENT",
-      `UID:${slugify(opp.id)}@posivio`,
+      `UID:${slugify(opp.id)}@posivio`, // the name before Hebanam: a new one would add a second reminder to calendars that have this one
       `DTSTAMP:${stampNow()}`,
       `DTSTART;VALUE=DATE:${dt}`,
       `DTEND;VALUE=DATE:${dtEnd}`,

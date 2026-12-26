@@ -13,7 +13,7 @@ command -v node >/dev/null 2>&1 || { echo "node not found" >&2; exit 1; }
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SERVER="$ROOT/server"
 STAGING="$SERVER/.mcpb-bundle"
-OUT="$ROOT/posivio.mcpb"
+OUT="$ROOT/hebanam.mcpb"
 
 echo "==> Building TypeScript..."
 ( cd "$SERVER" && npm run build )

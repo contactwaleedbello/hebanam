@@ -1,0 +1,34 @@
+# Keeps https://posivio.fly.dev working now that the site is Hebanam (see server.mjs).
+# Deploy it from this folder, once, and only after https://hebanam.fly.dev works:
+#   cd old-address && fly deploy --ha=false
+# Both apps must be in the same Fly organization.
+app = "posivio"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "::"
+  PORT = "3000"
+  NEW_APP = "hebanam"
+  NEW_URL = "https://hebanam.fly.dev"
+
+# Nothing reads this disk any more. It holds the totals and sign-ins from before the move, in case the move is undone.
+[mounts]
+  source = "posivio_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "10s"
+  method = "GET"
+  path = "/up"

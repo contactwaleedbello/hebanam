@@ -20,7 +20,7 @@ export const Pet = () => (
   <div className="pet" aria-hidden="true">
     <svg viewBox="0 0 160 148">
       <Face />
-      <g className="food"><rect x="38" y="4" width="84" height="28" rx="14" /><text x="80" y="23">posivio</text></g>
+      <g className="food"><rect x="38" y="4" width="84" height="28" rx="14" /><text x="80" y="23">hebanam</text></g>
       {[["$", 16, 74], ["£", 146, 60], ["€", 140, 112]].map(([sign, x, y]) => <g className="coin" key={sign}><circle cx={x} cy={y} r="13" /><text x={x} y={y + 5}>{sign}</text></g>)}
     </svg>
   </div>

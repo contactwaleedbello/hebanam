@@ -84,7 +84,7 @@ const ask = async (url, body) => {
   const n = +(url.match(/\?page=(\d+)/)?.[1] ?? 0);
   return n ? page({ totalGrants: ukGrants.length, searchResult: ukGrants.slice(n * 10 - 10, n * 10) }) : page({ grantDetail: { fields: ukGrants.find((g) => url.endsWith(`/${g.label}`)) } });
 };
-const folder = mkdtempSync(path.join(tmpdir(), "posivio-government-")), file = path.join(folder, "government.json");
+const folder = mkdtempSync(path.join(tmpdir(), "hebanam-government-")), file = path.join(folder, "government.json");
 const start = () => new GovernmentGrants(folder, ask, 0, openFile), edit = (change) => { const lists = JSON.parse(readFileSync(file, "utf8")); change(lists); writeFileSync(file, JSON.stringify(lists)); };
 const usTitles = (g) => g.besides([]).filter((o) => o.id.startsWith("grants-gov-")).map((o) => o.title).sort();
 
@@ -124,7 +124,7 @@ assert.deepEqual([by("Rivers").funding_amount, by("Rivers").fit.research, by("Fe
 assert.deepEqual([by("Festivals of science").theme, by("Rivers").tags, youth.tags], [["arts", "science"], ["Europe", "EU"], ["Europe", "EU", "Africa"]], "a passing word is not a subject, and a research call is not made for Africa");
 assert.match(JSON.parse(readFileSync(file, "utf8"))["EU Funding Portal"].grants["CREA-MEDIA-2027-FEST"].key, new RegExp(`^[\\da-f]{8}\\|Festivals of science\\|${at(20)}\\|${at(90)}$`), "it is read again when a rule changes, or when a date passes");
 assert.ok(!g.besides([{ application_link: river.application_link }]).some((o) => o.id === river.id));
-pass("each becomes a listing with its own facts, and one that Posivio already has is not repeated");
+pass("each becomes a listing with its own facts, and one that Hebanam already has is not repeated");
 
 const shown = brief(river);
 assert.deepEqual([shown.title, shown.on, shown.until, shown.who, shown.where, shown.topics], ["River Clinics – Fund", "Grants.gov", day(40), "nonprofit", "Worldwide", "health"]);
@@ -167,8 +167,8 @@ assert.match(await youthIn("Kenya"), /id: eu-erasmus-youth-2027-cb-ssa[\s\S]*?fi
 assert.doesNotMatch(await youthIn("India"), /cb-ssa/); assert.match(await call("find_matches", { who: "researcher", country: "Nigeria", limit: 25 }), /eu-erasmus-jmo[\s\S]*?fits: For researchers, anywhere\.|eu-erasmus-jmo[\s\S]*?fits: For researchers outside Belarus and Russia\./);
 assert.match(await call("get_opportunity", { opportunity_id: "eu-erasmus-youth-2027-cb-ssa" }), /Scope: some countries[\s\S]*Needs at least 4 organisations[\s\S]*For nonprofits, public bodies[\s\S]*Open in: European Union, Iceland/);
 const search = await call("search_opportunities", { query: "clinics", limit: 25 }); assert.match(search, /Lake Clinics/);
-const first = await call("search_opportunities", { type: "grant", limit: 25 }); assert.doesNotMatch(first, /id: (?:grants-gov|find-a-grant|eu)-/, "Posivio's own listings come first");
-assert.match(await call("get_opportunity", { opportunity_id: "find-a-grant-glen-clinics" }), /Office for Clinics[\s\S]*Nobody at Posivio has checked it/);
+const first = await call("search_opportunities", { type: "grant", limit: 25 }); assert.doesNotMatch(first, /id: (?:grants-gov|find-a-grant|eu)-/, "Hebanam's own listings come first");
+assert.match(await call("get_opportunity", { opportunity_id: "find-a-grant-glen-clinics" }), /Office for Clinics[\s\S]*Nobody at Hebanam has checked it/);
 await client.close(); rmSync(folder, { recursive: true });
-pass("an assistant finds them, says why they fit, and says that nobody at Posivio has checked them");
+pass("an assistant finds them, says why they fit, and says that nobody at Hebanam has checked them");
 console.log("\nAll government grant tests passed.");
