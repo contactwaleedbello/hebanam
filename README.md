@@ -73,9 +73,9 @@ See [`docs/install.md`](docs/install.md) for per-platform instructions.
 
 `website/` is a static Next.js export: a homepage where each assistant's logo opens its
 install step, a search page and a page for every listing. Each finished page is
-one file that loads nothing else. All its words are in `website/lib/copy.mjs`, its colours
-come from `project/design/system/tokens.css` and its counts from the dataset, so build it
-again whenever any of those change.
+one file that loads only its fonts. All its words are in `website/lib/copy.mjs`, its colours
+and fonts are in `website/app/brand.css`, its logo is `website/logos/hebanam.svg` and its
+counts come from the dataset, so build it again whenever any of those change.
 
 ```bash
 cd website

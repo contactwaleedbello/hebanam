@@ -126,7 +126,7 @@ app.use("/mcp", (req, res, next) => {
 
 app.post("/mcp", bearerAuth, async (req, res) => {
   const server = new McpServer(
-    { name: "hebanam", version: SERVER_VERSION },
+    { name: "hebanam", title: "Hebanam", version: SERVER_VERSION, ...(hasWebsite && { websiteUrl: publicUrl, icons: [{ src: `${publicUrl}/icon.png`, mimeType: "image/png", sizes: ["256x256"] }] }) },
     cameByOldUrl(req) ? { instructions: "This connector was called Posivio. It is now called Hebanam and has the same listings. If it is still listed as Posivio, it is this one." } : undefined,
   );
   // Read-only tools only; locally saved entries stay private to the local stdio server.

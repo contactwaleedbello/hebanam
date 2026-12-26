@@ -3,15 +3,18 @@ import path from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { RequestHandler } from "express";
 
-// Every page is one file, so the browser is told to refuse anything from another site.
+// Pages load only their fonts and icons, from here, so the browser is told to refuse anything from another site.
 // "connect-src" lets it report to /count on this server. A CV is read by scripts under /read/.
 const HEADERS = {
   "Content-Security-Policy":
-    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; worker-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; worker-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   "X-Content-Type-Options": "nosniff",
   "Cache-Control": "no-cache", // always ask, so a new version shows at once; an unchanged page costs a 304
   Vary: "Accept, Accept-Encoding",
 };
+
+// A browser keeps the fonts, so only a first visit loads them. A changed font needs a new file name.
+const KEEP = "public, max-age=31536000, immutable";
 
 // A page that shows live numbers has this where they go. It stays hidden while there are none.
 const SLOT = '<section data-live="" hidden=""></section>';
@@ -46,8 +49,9 @@ export function serveWebsite(folder: string, live: Record<string, () => string |
   };
 
   return async (req, res, next) => {
-    // Programs that ask for JSON get the server's own answers.
-    if ((req.method !== "GET" && req.method !== "HEAD") || !req.accepts("html")) return next();
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    // Programs that ask for JSON get the server's own answers. A file asked for by name, such as the icon, is for anyone.
+    if (!files.has(req.path) && !req.accepts("html")) return next();
     const name = req.path.endsWith("/") ? `${req.path}index.html` : req.path;
     if (files.has(`${name}/index.html`)) {
       const query = req.originalUrl.indexOf("?");
@@ -57,6 +61,7 @@ export function serveWebsite(folder: string, live: Record<string, () => string |
     const body = files.get(name) ?? missing;
     if (!body) return next();
     res.status(files.has(name) ? 200 : 404).set(HEADERS).type(files.has(name) ? path.extname(name) : "html");
+    if (files.has(name) && name.endsWith(".woff2")) res.set("Cache-Control", KEEP);
     if (!req.acceptsEncodings("gzip")) return res.send(gunzipSync(body));
     res.set("Content-Encoding", "gzip").send(body);
   };

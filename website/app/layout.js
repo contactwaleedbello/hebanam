@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { preload } from "react-dom";
 import { Footer } from "../components/parts";
 import { copy } from "../lib/copy.mjs";
 
 const read = (...file) => readFileSync(path.resolve(process.cwd(), ...file), "utf8");
-// The styles sit inside the page, so nothing has to load before it can be read. The colours are the design system's own.
-const css = [read("..", "project", "design", "system", "tokens.css"), read("app", "site.css")].join("").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+// The styles sit inside the page, so nothing has to load before it can be read. Only the fonts come later.
+const css = [read("app", "brand.css"), read("app", "site.css")].join("").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
 const USED = ["copied", "copyFailed", "closed", "closesToday", "oneDay", "days", "countOpen", "countOne", "countFew", "countFewOne", "countNone", "countClosest", "countNothing", "counted", "notCounted", "notCountedAsked", "stopCounting", "startCounting",
   "fits", "fitsAnywhere", "fitsOutside", "fitsWho", "fitsPlace", "fitsUnknown", "fitsResearch", "fitsTeam", "fitsWork", "fitsJoin", "fitsSoon", "noAmount", "beyondCopied", "reading", "cvFailed", "siteOdd", "siteFailed", "siteBusy", "tooLittle", "aboutMe", "aboutPlace", "aboutTopics", "aboutWant", "request", "forWho", "forWomen", "forYoung"];
 const words = JSON.stringify(Object.fromEntries(USED.map((name) => [name, copy[name]]))).replaceAll("<", "\\u003c");
@@ -16,9 +17,13 @@ const script = `(words => {${code}})(${words});`;
 const inline = process.env.NODE_ENV === "development" ? `addEventListener("load", () => setTimeout(() => {${script}}, 500))` : script;
 
 export default function RootLayout({ children }) {
+  for (const weight of ["regular", "bold"]) preload(`/fonts/manrope-${weight}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en-GB" suppressHydrationWarning>
-      <head><style dangerouslySetInnerHTML={{ __html: css }} /></head>
+      <head>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <style dangerouslySetInnerHTML={{ __html: css }} />
+      </head>
       <body>
         <a className="skip" href="#main">{copy.skip}</a>
         {children}

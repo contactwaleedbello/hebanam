@@ -1,12 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ENDPOINT, REPO, copy } from "../lib/copy.mjs";
 
+const logo = readFileSync(path.resolve("logos", "hebanam.svg"), "utf8");
 const TABS = [["/browse/", copy.search], ["/numbers/", copy.numbers]];
 
 export const Header = ({ at }) => (
   <>
     <aside className="moved" id="posivio">{copy.moved}</aside>
     <header className="wrap header">
-      <a className="brand" href="/">{copy.brand}</a>
+      <a className="brand" href="/"><span className="hush">{copy.brand}</span><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: logo }} /></a>
       <nav aria-label="Main">{TABS.map(([address, name]) => <a key={address} href={address} aria-current={address === at ? "page" : undefined}>{name}</a>)}</nav>
     </header>
   </>

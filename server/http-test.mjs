@@ -92,6 +92,8 @@ writeFileSync(path.join(SITE_TMP, "browse", "index.html"), "<h1>Browse</h1>");
 writeFileSync(path.join(SITE_TMP, "404.html"), "<h1>Missing</h1>");
 mkdirSync(path.join(SITE_TMP, "read"));
 for (const name of ["cv.js", "pdf.worker.mjs"]) writeFileSync(path.join(SITE_TMP, "read", name), "export {};");
+mkdirSync(path.join(SITE_TMP, "fonts"));
+for (const name of ["icon.png", "favicon.svg", "fonts/manrope-regular.woff2"]) writeFileSync(path.join(SITE_TMP, name), Buffer.from([0, 255, 128, 10]));
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -191,8 +193,12 @@ try {
   assert.equal(await home.text(), "<h1>Home</h1>");
   assert.match(home.headers.get("content-type"), /^text\/html; charset=utf-8$/);
   assert.equal(home.headers.get("content-encoding"), "gzip");
-  assert.equal(home.headers.get("content-security-policy"), "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; worker-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"); // the pages may use this server, and nowhere else
+  assert.equal(home.headers.get("content-security-policy"), "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; worker-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"); // the pages may use this server, and nowhere else
   for (const name of ["cv.js", "pdf.worker.mjs"]) assert.match((await visit(`/read/${name}`, "*/*")).headers.get("content-type"), /^text\/javascript/, `a browser runs ${name} only if it is sent as a script`);
+  for (const [name, type, kept] of [["icon.png", "image/png", "no-cache"], ["favicon.svg", "image/svg+xml", "no-cache"], ["fonts/manrope-regular.woff2", "font/woff2", "public, max-age=31536000, immutable"]]) {
+    const file = await visit(`/${name}`, "image/png"); assert.deepEqual([file.status, file.headers.get("content-type").split(";")[0], file.headers.get("cache-control")], [200, type, kept], `${name} is sent to anyone who asks for it`);
+    assert.deepEqual([...Buffer.from(await file.arrayBuffer())], [0, 255, 128, 10], `${name} arrives unchanged`);
+  }
   const ask = (body, origin) => fetch(`${base}/read-site`, { method: "POST", headers: { origin }, body });
   assert.deepEqual([(await ask("http://127.0.0.1/", base)).status, (await ask("example.org", "https://example.org")).status, (await visit("/read-site")).status], [400, 400, 404], "only our own pages may name a website, and only a public one");
   const more = await visit("/more.json", "*/*"); assert.deepEqual([more.status, await more.json()], [200, []], "a server that reads no government lists has none"); assert.match(more.headers.get("content-type"), /json/);
@@ -332,6 +338,7 @@ try {
   );
   assert.equal(init.res.status, 200);
   assert.equal(init.json.result.serverInfo.name, "hebanam");
+  assert.deepEqual([init.json.result.serverInfo.title, init.json.result.serverInfo.icons.map((i) => i.src)], ["Hebanam", [`${base}/icon.png`]], "an assistant is told the name and the icon to show");
 
   await mcp("notifications/initialized", {}, tokens.access_token);
 

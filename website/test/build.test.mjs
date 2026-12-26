@@ -15,7 +15,7 @@ const plain = (html) => html.replace(/<(style|script)[\s\S]*?<\/\1>/g, " ").repl
 async function build(change, use) {
   const dir = mkdtempSync(join(tmpdir(), "hebanam-site-"));
   try {
-    for (const part of ["data", "project/design/system", "website"]) cpSync(join(repo, part), join(dir, part), { recursive: true, verbatimSymlinks: true, filter: (f) => !/website\/(out|\.next)$/.test(f) });
+    for (const part of ["data", "website"]) cpSync(join(repo, part), join(dir, part), { recursive: true, verbatimSymlinks: true, filter: (f) => !/website\/(out|\.next)$/.test(f) });
     const file = join(dir, "data/opportunities.json"), data = JSON.parse(readFileSync(file, "utf8")), text = change(data);
     writeFileSync(file, typeof text === "string" ? text : JSON.stringify(data));
     const result = await new Promise((done) => execFile("npm", ["run", "build"], { cwd: join(dir, "website"), maxBuffer: 1e8 }, (error, out, err) => done({ failed: !!error, log: out + err })));
