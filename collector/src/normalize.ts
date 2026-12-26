@@ -81,7 +81,9 @@ export function extractDeadline(text: string): string | null {
   if (km && km.index !== undefined) {
     const window = text.slice(km.index, km.index + 140);
     const d = parseDate(window);
-    if (d) return d;
+    // "Apply between 16 December 2026 and 17 February 2027" closes on the second day.
+    const range = window.match(/\b(?:between|from)\s+([^.]{6,30}?)\s+(?:and|to|until|till|–|-)\s+(.{6,30})/i), last = range && parseDate(range[1]) === d ? parseDate(range[2]) : null;
+    if (d) return last && last > d ? last : d;
   }
   return null;
 }
@@ -111,7 +113,7 @@ export function extractOrganization(
 export function inferType(title: string, desc: string): string {
   const t = `${title} ${desc}`.toLowerCase();
   if (/\binternships?\b/i.test(title)) return "internship";
-  if (/\bfellowship\b|\bscholars\b|\bscholarship\b|\bfellows\b|\bdoctoral\b|\bbursar(?:y|ies)\b/.test(t)) return "fellowship";
+  if (/\bfellowships?\b|\bscholars\b|\bscholarships?\b|\bfellows\b|\bdoctoral\b|\bbursar(?:y|ies)\b/.test(t)) return "fellowship";
   if (/\bsummit\b|\bconference\b|\bdelegation\b|\bsymposium\b/.test(t)) return "event";
   if (/\bseminar\b|\bworkshop\b|\bwebinar\b|\btraining\b|\bcourse\b|\binstitute\b/.test(t)) return "seminar";
   if (/\bgrant\b|\bgrants?\b|\bfunds?\b|\bfunding\b|\bcfas?\b|\brequest for (proposals|applications)\b|\bcompetition\b|\bcall for\b|\bawards?\b|\bprizes?\b/.test(t)) return "grant";

@@ -98,7 +98,7 @@ export function deadlineLabel(o: Opportunity): string {
 }
 
 export function scopeLabel(o: Opportunity): string {
-  if (o.scope === "unknown" && o.added_by === "government") return "some countries";
+  if (o.scope === "unknown" && (o.added_by === "government" || o.fit?.where?.length)) return "some countries";
   return o.scope === "unknown" ? "unknown — check the listing for who can apply" : o.scope;
 }
 

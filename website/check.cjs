@@ -173,7 +173,7 @@ async function view(b, { scheme, width, name, big }) {
     if (document.documentElement.scrollWidth > innerWidth) bad.push(`scrolls sideways: ${document.documentElement.scrollWidth}`);
     for (const e of document.querySelectorAll("body *")) {
       const s = getComputedStyle(e), r = e.getBoundingClientRect();
-      if (vis(e) && r.right > innerWidth + 1 && !e.closest(".skip, .hush") && !e.parentElement?.closest(".wide")) bad.push(`sticks out: ${e.className || e.tagName}`);
+      if (vis(e) && r.right > innerWidth + 1 && !e.closest(".skip, .hush") && !e.parentElement?.closest(".wide")) bad.push(`sticks out: ${e.getAttribute("class") || `${e.parentElement?.getAttribute("class") ?? ""} ${e.tagName}`}`);
       if (vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(s.fontSize) < 14) bad.push(`text under 14px: ${e.className}`);
       if (/Times/.test(s.fontFamily.split(",")[0])) bad.push(`wrong font: ${e.className || e.tagName}`);
     }
