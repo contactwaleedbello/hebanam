@@ -13737,6 +13737,1022 @@
           "Vietnam"
         ]
       }
+    },
+    {
+      "id": "waldensian-church-otto-per-mille-2027",
+      "title": "Waldensian Church Otto per Mille Grants",
+      "type": "grant",
+      "organization": "Waldensian Church of Italy",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "health",
+        "education",
+        "food",
+        "rights",
+        "climate"
+      ],
+      "category": "community development grant",
+      "description": "Italian tax money that the church gives to nonprofit projects around the world. It pays for work on health, schools, clean water, food, women's rights, children, jobs, human rights and nature. Your group doesn't need to be Italian or part of the church.",
+      "eligibility": [
+        "A nonprofit from any country, more than 2 years old",
+        "Approved accounts for 2024 and 2025",
+        "You run the project yourself",
+        "The project must not make a profit",
+        "No more than two projects outside Italy per group"
+      ],
+      "opens": "2027-01-07",
+      "deadline": "2027-01-29",
+      "application_link": "https://www.ottopermillevaldese.org/english-version/",
+      "funding_amount": "Up to €20,000 for groups it hasn't funded since 2022",
+      "tips": [
+        "Apply online in English or Italian. It closes at 11:59 in the morning, Rome time.",
+        "Get your 2024 and 2025 accounts, and the minutes that approved them, ready now."
+      ],
+      "tags": [
+        "health",
+        "education",
+        "water",
+        "women",
+        "girls",
+        "children",
+        "gender-based violence",
+        "food",
+        "human rights",
+        "environment",
+        "refugees",
+        "disability",
+        "small grants"
+      ],
+      "source": "https://www.ottopermillevaldese.org/english-version/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "new-england-biolabs-foundation-2027",
+      "title": "New England Biolabs Foundation Grants",
+      "type": "grant",
+      "organization": "New England Biolabs Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Ghana, Cameroon and seven countries in Latin America",
+      "theme": [
+        "climate",
+        "community",
+        "food"
+      ],
+      "category": "conservation grant",
+      "description": "Small grants for communities that look after their land, sea, wildlife, culture and food. January is only a first letter. If they invite you, a full proposal is due by 15 February 2027.",
+      "eligibility": [
+        "A registered charity in your own country",
+        "Work in Ghana, Cameroon, Belize, Guatemala, Nicaragua, Honduras, Peru, Bolivia or Ecuador",
+        "In Ghana: the Weto hills near Togo, or the Black Volta area in the Upper West. In Cameroon: the southwest highlands",
+        "Not for buildings, conferences, medical research or everyday running costs"
+      ],
+      "deadline": "2027-01-08",
+      "application_link": "https://www.nebf.org/step1submitanloi",
+      "funding_amount": "$5,000 to $15,000",
+      "tips": [
+        "Missed January? The next round takes letters from 15 June to 15 July 2027.",
+        "First-time groups are unlikely to get the top amount."
+      ],
+      "tags": [
+        "conservation",
+        "biodiversity",
+        "environment",
+        "indigenous",
+        "farming",
+        "small grants"
+      ],
+      "source": "https://www.nebf.org/step1submitanloi",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Ghana",
+          "Cameroon",
+          "Belize",
+          "Guatemala",
+          "Nicaragua",
+          "Honduras",
+          "Peru",
+          "Bolivia",
+          "Ecuador"
+        ]
+      }
+    },
+    {
+      "id": "wikimedia-rapid-fund-february-2027",
+      "title": "Wikimedia Rapid Fund",
+      "type": "grant",
+      "organization": "Wikimedia Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education",
+        "media",
+        "community"
+      ],
+      "category": "small grant",
+      "description": "Small, quick grants for projects that improve Wikipedia and its sister sites. Think editing workshops, photo walks, contests, or adding local culture and languages.",
+      "eligibility": [
+        "You are active on a Wikimedia project, or you work with people who are",
+        "People, groups and organisations can apply",
+        "The project lasts 1 to 12 months and has not started yet",
+        "Not for research papers or conference trips"
+      ],
+      "deadline": "2027-02-01",
+      "application_link": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund",
+      "funding_amount": "$500 to $5,000",
+      "tips": [
+        "You can apply in any language.",
+        "Missed February? The next deadline is 1 April 2027."
+      ],
+      "tags": [
+        "wikipedia",
+        "culture",
+        "languages",
+        "digital skills",
+        "small grants",
+        "women"
+      ],
+      "source": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "internet-society-research-grants-2027",
+      "title": "Internet Society Foundation Research Grants",
+      "type": "grant",
+      "organization": "Internet Society Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "media"
+      ],
+      "category": "research grant",
+      "description": "Money for research on how to make the internet open, safe and affordable for everyone. Start with a short letter of interest. Full proposals are by invitation.",
+      "eligibility": [
+        "A registered nonprofit with a matching mission",
+        "A public university",
+        "Or an independent researcher with a master's or PhD and published work",
+        "Not for AI rules, geopolitics or yearly indexes"
+      ],
+      "opens": "2027-02-02",
+      "deadline": "2027-02-25",
+      "application_link": "https://www.isocfoundation.org/grant-programme/research-grant-programme",
+      "funding_amount": "Up to $500,000 for organisations, up to $200,000 for one researcher",
+      "tips": [
+        "They want more applicants from Africa, Asia and Latin America.",
+        "Results come at the end of 2027."
+      ],
+      "tags": [
+        "internet",
+        "digital",
+        "technology",
+        "online safety",
+        "connectivity",
+        "research"
+      ],
+      "source": "https://www.isocfoundation.org/grant-programme/research-grant-programme",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "together-women-rise-grants-2028",
+      "title": "Together Women Rise Featured Grants",
+      "type": "grant",
+      "organization": "Together Women Rise",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "health",
+        "education",
+        "business"
+      ],
+      "category": "women's rights grant",
+      "description": "Two years of funding for groups that support women and girls in low-income communities in Africa, Asia and Latin America. It can start something new, grow what works or make your group stronger.",
+      "eligibility": [
+        "A US 501(c)(3) charity, or a group that has had a US fiscal sponsor for at least 12 months",
+        "At least 3 years of work in the community",
+        "You spend at least $100,000 a year",
+        "Not for buildings, elections or individuals"
+      ],
+      "opens": "2027-04-12",
+      "deadline": "2027-05-09",
+      "application_link": "https://togetherwomenrise.org/featured-grant-guidelines/",
+      "funding_amount": "$35,000 to $50,000 over two years",
+      "tips": [
+        "Free online information sessions run on 24 March, 1 April and 5 April 2027.",
+        "A fiscal sponsor is a US charity that receives the money for you."
+      ],
+      "tags": [
+        "women",
+        "girls",
+        "gender equality",
+        "gender-based violence",
+        "health",
+        "education"
+      ],
+      "source": "https://togetherwomenrise.org/featured-grant-guidelines/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "team": "abroad"
+      }
+    },
+    {
+      "id": "abilis-foundation-grants",
+      "title": "Abilis Foundation Grants",
+      "type": "grant",
+      "organization": "Abilis Foundation (Finland)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Ten countries in Africa, Asia and Europe",
+      "theme": [
+        "rights",
+        "community",
+        "business"
+      ],
+      "category": "disability rights grant",
+      "description": "Grants for projects that people with disabilities plan and run themselves. They cover rights, jobs, women and girls, and living independently.",
+      "eligibility": [
+        "A group run by and for people with disabilities",
+        "Based in Ethiopia, Malawi, Mozambique, Tanzania, Uganda, Myanmar, Nepal, Tajikistan, Ukraine or Vietnam"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.abilis.fi/hae-rahoitusta?lang=en",
+      "funding_amount": "€8,000 on average",
+      "tips": [
+        "Contact the Abilis office in your own country first. They give you the form and help you fill it in."
+      ],
+      "tags": [
+        "disability",
+        "disabled",
+        "inclusion",
+        "women",
+        "girls",
+        "small grants"
+      ],
+      "source": "https://www.abilis.fi/hae-rahoitusta?lang=en",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Ethiopia",
+          "Malawi",
+          "Mozambique",
+          "Tanzania",
+          "Uganda",
+          "Myanmar",
+          "Nepal",
+          "Tajikistan",
+          "Ukraine",
+          "Vietnam"
+        ]
+      }
+    },
+    {
+      "id": "world-diabetes-foundation-grants",
+      "title": "World Diabetes Foundation Grants",
+      "type": "grant",
+      "organization": "World Diabetes Foundation",
+      "scope": "global",
+      "country": null,
+      "region": "Developing countries",
+      "theme": [
+        "health"
+      ],
+      "category": "health grant",
+      "description": "Funding for local projects that prevent diabetes or improve care for people who live with it. Start with a short concept note at any time of year.",
+      "eligibility": [
+        "Work in a low- or middle-income country, with the project led locally",
+        "Experience with diabetes, or a partner who has it",
+        "Some funding of your own or from partners",
+        "Support from the local health authority",
+        "Not for China, India or Tanzania right now",
+        "Not for medicines, buildings or lab research"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://worlddiabetesfoundation.org/how-to-apply",
+      "funding_amount": null,
+      "tips": [
+        "Their page doesn't give an amount. Ask before you plan a budget.",
+        "Keep salaries and overheads low."
+      ],
+      "tags": [
+        "diabetes",
+        "health",
+        "noncommunicable diseases",
+        "prevention",
+        "nutrition"
+      ],
+      "source": "https://worlddiabetesfoundation.org/how-to-apply",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Africa",
+          "Afghanistan",
+          "Albania",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Belize",
+          "Bhutan",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Brazil",
+          "Cambodia",
+          "Colombia",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "El Salvador",
+          "Fiji",
+          "Georgia",
+          "Grenada",
+          "Guatemala",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Iraq",
+          "Jamaica",
+          "Jordan",
+          "Kazakhstan",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lebanon",
+          "Malaysia",
+          "Maldives",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Myanmar",
+          "Nepal",
+          "Nicaragua",
+          "North Macedonia",
+          "Pakistan",
+          "Palestine",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Saint Lucia",
+          "Samoa",
+          "Serbia",
+          "Solomon Islands",
+          "Sri Lanka",
+          "Suriname",
+          "Tajikistan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Türkiye",
+          "Ukraine",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vietnam",
+          "Yemen"
+        ],
+        "not_where": [
+          "Seychelles",
+          "India",
+          "Tanzania"
+        ]
+      }
+    },
+    {
+      "id": "fund-for-innovation-in-development",
+      "title": "Fund for Innovation in Development",
+      "type": "grant",
+      "organization": "Fund for Innovation in Development (French government)",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "education",
+        "climate",
+        "rights",
+        "community"
+      ],
+      "category": "innovation grant",
+      "description": "Money to test or grow new ways to fight poverty and inequality. It likes ideas in health, education, climate and gender equality. You can apply at any time.",
+      "eligibility": [
+        "A registered organisation of almost any kind: nonprofit, company, university or public body",
+        "The project is in a developing country",
+        "You can show how the idea could reach many people",
+        "Not for individuals or UN agencies",
+        "Not for emergency aid"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://fundinnovation.dev/en",
+      "funding_amount": "Up to €200,000 for a pilot, up to €4 million to grow",
+      "tips": [
+        "Expect a first answer in about 3 months.",
+        "Free online question session on 20 January 2027.",
+        "Apply in English or French."
+      ],
+      "tags": [
+        "innovation",
+        "poverty",
+        "education",
+        "health",
+        "gender equality",
+        "climate",
+        "pilot"
+      ],
+      "source": "https://fundinnovation.dev/en",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "business",
+          "public",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "wphf-women-peace-rapid-response",
+      "title": "Rapid Response Funding for Women in Peace Talks",
+      "type": "grant",
+      "organization": "UN Women's Peace and Humanitarian Fund",
+      "scope": "thematic",
+      "country": null,
+      "region": "Developing countries",
+      "theme": [
+        "rights",
+        "leadership"
+      ],
+      "category": "peacebuilding grant",
+      "description": "Fast support for women who want a say in a peace process or in how a peace deal is carried out. Registered groups can get a grant. Others can get help such as travel or training instead of money.",
+      "eligibility": [
+        "A local or national women's rights group, or a youth group led by young women",
+        "Registered, if you want a grant",
+        "Women peacebuilders and unregistered groups can ask for direct help",
+        "Linked to a real peace process or agreement",
+        "Not for international organisations, universities or companies"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://wphfund.org/rrw/",
+      "funding_amount": "Grants up to $100,000, or direct help worth up to $30,000",
+      "tips": [
+        "Projects last up to six months.",
+        "Send the form by email. It comes in several languages."
+      ],
+      "tags": [
+        "women",
+        "peace",
+        "conflict",
+        "peacebuilding",
+        "human rights"
+      ],
+      "source": "https://wphfund.org/rrw/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Afghanistan",
+          "Albania",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Belize",
+          "Bhutan",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Brazil",
+          "Cambodia",
+          "Colombia",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "El Salvador",
+          "Fiji",
+          "Georgia",
+          "Grenada",
+          "Guatemala",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Iraq",
+          "Jamaica",
+          "Jordan",
+          "Kazakhstan",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lebanon",
+          "Malaysia",
+          "Maldives",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Myanmar",
+          "Nepal",
+          "Nicaragua",
+          "North Macedonia",
+          "Pakistan",
+          "Palestine",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Saint Lucia",
+          "Samoa",
+          "Serbia",
+          "Solomon Islands",
+          "Sri Lanka",
+          "Suriname",
+          "Tajikistan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Türkiye",
+          "Ukraine",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vietnam",
+          "Yemen"
+        ],
+        "not_where": [
+          "Seychelles"
+        ],
+        "only": [
+          "women"
+        ]
+      }
+    },
+    {
+      "id": "wphf-philippines-2026",
+      "title": "Women, Climate and Peace Grants in the Philippines",
+      "type": "grant",
+      "organization": "UN Women's Peace and Humanitarian Fund",
+      "scope": "country",
+      "country": "Philippines",
+      "region": null,
+      "theme": [
+        "rights",
+        "climate",
+        "community"
+      ],
+      "category": "women's rights grant",
+      "description": "Funding for local women's groups that respond to climate disasters, build peace or help women earn a living. Smaller grants help the group itself stay strong.",
+      "eligibility": [
+        "A registered women's rights, women-led or young women's group in the Philippines"
+      ],
+      "deadline": "2026-12-31",
+      "application_link": "https://wphfund.org/call-for-proposals-in-the-philippines-3/",
+      "funding_amount": "$30,000 to $200,000 for projects, $2,500 to $30,000 for your group",
+      "tips": [
+        "Apply with the online form. They don't accept email."
+      ],
+      "tags": [
+        "women",
+        "climate",
+        "peace",
+        "disaster",
+        "philippines"
+      ],
+      "source": "https://wphfund.org/call-for-proposals-in-the-philippines-3/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Philippines"
+        ],
+        "only": [
+          "women"
+        ]
+      }
+    },
+    {
+      "id": "protectdefenders-support",
+      "title": "ProtectDefenders.eu Support for Human Rights Defenders",
+      "type": "grant",
+      "organization": "ProtectDefenders.eu",
+      "scope": "thematic",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights"
+      ],
+      "category": "protection grant",
+      "description": "Help for people and groups in danger because of their human rights work. It covers security, legal costs, medical care, moving to safety and training. You send a request, and they lead you to the right partner.",
+      "eligibility": [
+        "A person at risk because of human rights work, or a human rights group",
+        "Not for rent, university fees or office supplies"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://protectdefenders.eu/supporting-organisations/",
+      "funding_amount": "Up to €10,000 for a person, up to €15,000 for a group",
+      "tips": [
+        "Write in English, French, Spanish, Arabic or Russian.",
+        "They never ask for passwords. Beware of fakes."
+      ],
+      "tags": [
+        "human rights defenders",
+        "protection",
+        "emergency",
+        "security",
+        "relocation"
+      ],
+      "source": "https://protectdefenders.eu/supporting-organisations/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "lifeline-embattled-cso-fund",
+      "title": "Lifeline Fund for Civil Society Under Threat",
+      "type": "grant",
+      "organization": "Lifeline Embattled CSO Assistance Fund",
+      "scope": "thematic",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights"
+      ],
+      "category": "protection grant",
+      "description": "Emergency money for groups that are threatened because of their human rights work. Other grants help groups push back against unfair laws or stay safe and keep working.",
+      "eligibility": [
+        "A civil society group under threat, such as a rights group, journalists' association, student group or union"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.csolifeline.org/",
+      "funding_amount": null,
+      "tips": [
+        "We read about this fund on Freedom House's page. Check the amount and rules on the Lifeline site."
+      ],
+      "tags": [
+        "human rights",
+        "emergency",
+        "protection",
+        "civil society",
+        "security",
+        "advocacy"
+      ],
+      "source": "https://freedomhouse.org/programs/emergency-assistance-and-thematic-programs/lifeline-embattled-cso-assistance-fund",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "civicus-crisis-response-fund",
+      "title": "CIVICUS Crisis Response Fund",
+      "type": "grant",
+      "organization": "CIVICUS",
+      "scope": "thematic",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "community"
+      ],
+      "category": "civil society grant",
+      "description": "Quick grants for groups that face new limits on their right to meet, speak or organise. It is on pause and starts taking applications again in early 2027.",
+      "eligibility": [
+        "A civil society group or movement, registered or not",
+        "Facing a real threat to free speech, assembly or association",
+        "The work lasts 3 to 6 months",
+        "Not for individuals, medical costs or everyday services"
+      ],
+      "deadline": null,
+      "application_link": "https://www.civicus.org/index.php/engage-and-act/explore-resourcing-opportunities/crisis-response-fund",
+      "funding_amount": "About $10,000 for one group, $20,000 for two or more",
+      "tips": [
+        "No exact date yet. Check their page from January 2027."
+      ],
+      "tags": [
+        "civil society",
+        "human rights",
+        "advocacy",
+        "emergency",
+        "free speech"
+      ],
+      "source": "https://www.civicus.org/index.php/engage-and-act/explore-resourcing-opportunities/crisis-response-fund",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "common-good-cyber-fund-2027",
+      "title": "Common Good Cyber Fund",
+      "type": "grant",
+      "organization": "Internet Society Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "science"
+      ],
+      "category": "digital safety grant",
+      "description": "Running costs for nonprofits that keep people safe online, such as activists, journalists and women who face online abuse. The next round opens in 2027.",
+      "eligibility": [
+        "A nonprofit whose main work makes the internet safer",
+        "Groups in Africa, Asia and Latin America came first in 2026",
+        "Work on gender equality and online abuse counts in your favour"
+      ],
+      "deadline": null,
+      "application_link": "https://www.isocfoundation.org/grant-programme/common-good-cyber-fund/",
+      "funding_amount": "$100,000 to $300,000 over two years (2026 round)",
+      "tips": [
+        "No date yet. The 2026 round ran from 23 June to 4 August.",
+        "Register your group on their system before it opens."
+      ],
+      "tags": [
+        "cybersecurity",
+        "online safety",
+        "tfgbv",
+        "gender-based violence",
+        "digital",
+        "journalists",
+        "core funding"
+      ],
+      "source": "https://www.isocfoundation.org/grant-programme/common-good-cyber-fund/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "ea-animal-welfare-fund",
+      "title": "Animal Welfare Fund",
+      "type": "grant",
+      "organization": "Effective Altruism Funds",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "climate",
+        "food",
+        "science"
+      ],
+      "category": "animal welfare grant",
+      "description": "Money for work that makes life better for farmed animals, fish and other animals that few people help. It funds campaigns, research and new groups, with a strong interest in Africa, Asia and Latin America.",
+      "eligibility": [
+        "People, projects, nonprofits and institutions anywhere",
+        "The work helps many animals at a fair cost",
+        "Pet shelters are not the focus"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://funds.effectivealtruism.org/apply-for-funding",
+      "funding_amount": "$1,000 to $500,000",
+      "tips": [
+        "The form takes less than an hour."
+      ],
+      "tags": [
+        "animals",
+        "animal welfare",
+        "farming",
+        "fish",
+        "advocacy"
+      ],
+      "source": "https://funds.effectivealtruism.org/apply-for-funding",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "thriving-girls-fellowship-2027",
+      "title": "Thriving Girls Fellowship",
+      "type": "fellowship",
+      "organization": "AMPLIFY Girls",
+      "scope": "unknown",
+      "country": null,
+      "region": "Kenya, Malawi, Rwanda, Tanzania and Uganda",
+      "theme": [
+        "rights",
+        "education",
+        "leadership"
+      ],
+      "category": "research fellowship",
+      "description": "Nine months of support for five young African women to research what helps girls thrive. Topics include staying in school, body rights, money and online abuse. It runs from March to November 2027.",
+      "eligibility": [
+        "An African woman aged 18 to 35",
+        "Citizen of, and living in, Kenya, Malawi, Rwanda, Tanzania or Uganda",
+        "At least a bachelor's degree",
+        "Some research experience",
+        "Fluent English"
+      ],
+      "deadline": "2027-01-11",
+      "application_link": "https://www.amplifygirls.org/stories/call-for-applications-thriving-girls-fellowship-program",
+      "funding_amount": "$5,000 research grant",
+      "tips": [
+        "Pick one of their seven topics and say what is still not known about it.",
+        "You need a CV, two referees and proof of where you live."
+      ],
+      "tags": [
+        "women",
+        "girls",
+        "research",
+        "gender",
+        "tfgbv",
+        "education",
+        "africa"
+      ],
+      "source": "https://www.amplifygirls.org/stories/call-for-applications-thriving-girls-fellowship-program",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "researcher"
+        ],
+        "where": [
+          "Kenya",
+          "Malawi",
+          "Rwanda",
+          "Tanzania",
+          "Uganda"
+        ],
+        "only": [
+          "women",
+          "under-35"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "deltas-africa-platform-2027",
+      "title": "DELTAS Africa Platform",
+      "type": "grant",
+      "organization": "Science for Africa Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "science",
+        "climate"
+      ],
+      "category": "research grant",
+      "description": "Up to five years of funding for teams of African research institutions. Pick one track: climate and health, mental health, infectious disease, AI in health research, or heart disease and diabetes in East Africa.",
+      "eligibility": [
+        "An African university, research institute or similar organisation leads",
+        "Two to four partners from different African countries",
+        "For the heart disease and diabetes track, the lead is in Kenya, Uganda, Tanzania or Ethiopia"
+      ],
+      "deadline": "2027-02-19",
+      "application_link": "https://scienceforafrica.foundation/funding/deltas-africa-platform-expanding-african-led-research-and-accelerating-translation-impact",
+      "funding_amount": "Up to $6 million",
+      "tips": [
+        "The first step is an expression of interest. It closes at 14:00 East Africa Time."
+      ],
+      "tags": [
+        "health research",
+        "mental health",
+        "climate",
+        "infectious disease",
+        "diabetes",
+        "ai",
+        "africa"
+      ],
+      "source": "https://scienceforafrica.foundation/funding/deltas-africa-platform-expanding-african-led-research-and-accelerating-translation-impact",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "research": true
+      }
     }
   ]
 }

@@ -111,7 +111,13 @@ const grantRow = (g) => {
   return li;
 };
 let asked;
-const addGrants = async () => { const res = await fetch("/more.json"); if (res.ok) $("#results").append(...(await res.json()).filter((g) => !past(g.until)).map(grantRow)); };
+// The rows in their first order. A search moves them on the page, and that must not decide which of two equal matches comes first.
+const allRows = $$("#results > li");
+const addGrants = async () => {
+  const res = await fetch("/more.json"); if (!res.ok) return;
+  const more = (await res.json()).filter((g) => !past(g.until)).map(grantRow);
+  allRows.push(...more); $("#results").append(...more);
+};
 const government = () => (asked ??= addGrants().catch(() => {}));
 
 // What a listing says, as matching and searching read it.
@@ -136,7 +142,7 @@ if (ask) {
     place.value = you.place ?? ""; if (place.selectedIndex < 0) place.value = "";
     reword();
   };
-  const listings = () => $$("#results > li").filter((r) => !r.dataset.closed && !past(r.dataset.until)).map(factsOf);
+  const listings = () => allRows.filter((r) => !r.dataset.closed && !past(r.dataset.until)).map(factsOf);
 
   const card = (m) => {
     const li = document.createElement("li"), why = document.createElement("p"), [org, amount, day] = $$("p", m.l.row).filter((p) => !p.hidden).map((p) => p.cloneNode(true));
