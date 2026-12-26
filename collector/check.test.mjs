@@ -18,6 +18,13 @@ test("internships are collected and named as such, and jobs and lists are not", 
   assert.equal(buildOpportunity({ title: "Media Fellowship", link: "https://example.org/b", description: "Not an internship.", source: "https://example.org/" }).type, "fellowship");
 });
 
+test("a listing with two dates closes on the second", () => {
+  const made = (description) => buildOpportunity({ title: "ASEAN Undergraduate Scholarships", link: "https://example.org/c", description, source: "https://example.org/feed/" });
+  const o = made("Deadline: apply between 16 December 2026 and 17 February 2027."); assert.equal(o.deadline, "2027-02-17"); assert.equal(o.type, "fellowship");
+  assert.equal(made("Applications close soon. They are open from 1 December 2026 to 15 March 2027.").deadline, "2027-03-15");
+  assert.equal(made("Deadline: 17 February 2027. Interviews from 1 March 2027 to 5 March 2027.").deadline, "2027-02-17");
+});
+
 test("a UK grant that closes at midnight closes the day before, as its page shows", () => {
   assert.equal(ukClosingDay("2027-04-01T00:00"), "2027-03-31");
   assert.equal(ukClosingDay("2029-12-31T00:00+00:00"), "2029-12-30");

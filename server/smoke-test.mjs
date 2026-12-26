@@ -71,8 +71,8 @@ const byScope = ["unknown", "country", "thematic", "africa", "global"].map((scop
 for (const [query, first] of [[undefined, ["global", "africa"]], ["water", ["africa", "global"]]]) {
   assert.deepEqual(searchOpportunities(byScope, { query }).found.map((o) => o.scope), [...first, "thematic", "country", "unknown"]);
 }
-const unknownScope = await client.callTool({ name: "search_opportunities", arguments: { scope: "unknown", limit: 1 } });
-assert.match(unknownScope.content[0].text, /scope: unknown — check the listing for who can apply/);
+const unknownScope = await client.callTool({ name: "search_opportunities", arguments: { scope: "unknown", limit: 25 } });
+for (const words of [/scope: unknown — check the listing for who can apply/, /30x30 Southeast Asia Ocean Fund\n.*\n.*scope: some countries/]) assert.match(unknownScope.content[0].text, words); // a listing that names its countries is not a mystery
 
 // find_matches
 show("find_matches (nonprofit in Kenya, health)", await client.callTool({ name: "find_matches", arguments: { who: "nonprofit", country: "Kenya", topics: ["health"], women: true, limit: 3 } }));

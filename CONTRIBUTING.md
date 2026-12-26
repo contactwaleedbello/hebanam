@@ -59,7 +59,7 @@ entry looks like this:
 - **`theme`** starts with one to three of these words: `education`, `business`, `community`, `climate`, `health`, `arts`, `media`, `science`, `food`, `rights`, `leadership`. You can add others after them.
 - **`fit`** says who the listing is for, so that the website can match it to a visitor's answers. Leave out any part that the source does not state. The website then says "Check who can apply".
   - `who` — any of `person`, `student`, `researcher`, `nonprofit`, `business`, `public` (a government or public body).
-  - `where` — `Worldwide`, a group (`Africa`, `Sub-Saharan Africa`, `Southern Africa`, `European Union`, `Commonwealth`, `Latin America and the Caribbean`), or country names as in [`website/lib/fit.mjs`](website/lib/fit.mjs). England, Scotland, Wales and Northern Ireland have their own names.
+  - `where` — `Worldwide`, a group (`Africa`, `Sub-Saharan Africa`, `Southern Africa`, `Asia`, `South Asia`, `Southeast Asia`, `European Union`, `Commonwealth`, `Latin America and the Caribbean`), or country names as in [`website/lib/fit.mjs`](website/lib/fit.mjs). England, Scotland, Wales and Northern Ireland have their own names.
   - `not_where` — countries that are left out.
   - `research` — `true` if the funder pays mostly for research. Leave it out otherwise.
   - `only` — `women` or `under-35`, if nobody else can apply. Put the exact age in `eligibility`.

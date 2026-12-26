@@ -3587,16 +3587,16 @@
     {
       "id": "asean-undergraduate-scholarships-at-national-university-of-singapore",
       "title": "ASEAN Undergraduate Scholarships at National University of Singapore",
-      "type": "other",
+      "type": "fellowship",
       "organization": "National University of Singapore",
       "scope": "unknown",
       "country": null,
       "region": "ASEAN countries except Singapore",
       "theme": [],
-      "category": "other",
+      "category": "fellowship",
       "description": "2027 ASEAN Undergraduate Scholarships are open to citizens of ASEAN countries other than Singapore. The scholarships cover subsidised tuition fees plus living and accommodation allowances for a Bachelor's degree at the National University of Singapore. Apply for admission between 16 December 2026 and 17 February 2027. Read more » The post ASEAN Undergraduate Scholarships at National University of Singapore first appeared on Scholars4DeV.",
       "eligibility": [],
-      "deadline": "2026-12-16",
+      "deadline": "2027-02-17",
       "application_link": "https://www.scholars4dev.com/asean-undergraduate-scholarships-national-university-of-singapore/",
       "funding_amount": null,
       "tips": [],
@@ -12262,6 +12262,1479 @@
         ],
         "where": [
           "Nigeria"
+        ]
+      }
+    },
+    {
+      "id": "prince-claus-seed-award-2027",
+      "title": "Prince Claus Seed Award 2027",
+      "type": "grant",
+      "organization": "Prince Claus Fund",
+      "scope": "global",
+      "country": null,
+      "region": "Africa, Asia, Latin America and Eastern Europe",
+      "theme": [
+        "arts",
+        "community",
+        "rights"
+      ],
+      "category": "arts grant",
+      "description": "One hundred awards for artists and cultural workers early in their career, whose work speaks to social or political questions at home. You choose how to spend it.",
+      "eligibility": [
+        "In your first 1 to 5 years of professional work, not counting study",
+        "From, living in and working in a country on their list",
+        "An individual. Groups and organisations can't apply",
+        "You have not won this award before"
+      ],
+      "deadline": "2027-01-11",
+      "application_link": "https://princeclausfund.nl/awards-and-programmes/seed-award/2027-call-for-applications",
+      "funding_amount": "€5,000",
+      "tips": [
+        "It closes early if they reach 2,000 applications, so don't wait.",
+        "It can't pay for tuition."
+      ],
+      "tags": [
+        "artist",
+        "culture",
+        "creative",
+        "emerging artists",
+        "individual"
+      ],
+      "source": "https://princeclausfund.nl/awards-and-programmes/seed-award/2027-call-for-applications",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Afghanistan",
+          "Albania",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Belarus",
+          "Belize",
+          "Bhutan",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Brazil",
+          "Cambodia",
+          "China",
+          "Colombia",
+          "Costa Rica",
+          "Cuba",
+          "North Korea",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "El Salvador",
+          "Fiji",
+          "Georgia",
+          "Grenada",
+          "Guatemala",
+          "Guyana",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Jamaica",
+          "Jordan",
+          "Kazakhstan",
+          "Kiribati",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lebanon",
+          "Malaysia",
+          "Maldives",
+          "Marshall Islands",
+          "Mexico",
+          "Micronesia",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Myanmar",
+          "Nepal",
+          "Nicaragua",
+          "North Macedonia",
+          "Pakistan",
+          "Palau",
+          "Palestine",
+          "Panama",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Samoa",
+          "Serbia",
+          "Solomon Islands",
+          "Sri Lanka",
+          "Suriname",
+          "Syria",
+          "Tajikistan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Turkmenistan",
+          "Tuvalu",
+          "Türkiye",
+          "Ukraine",
+          "Uzbekistan",
+          "Vanuatu",
+          "Venezuela",
+          "Vietnam",
+          "Yemen"
+        ],
+        "not_where": [
+          "Seychelles"
+        ]
+      }
+    },
+    {
+      "id": "turkiye-scholarships-2027",
+      "title": "Türkiye Scholarships 2027",
+      "type": "fellowship",
+      "organization": "Türkiye Scholarships (Turkish government)",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "A full scholarship for a diploma, bachelor's, master's or PhD at a university in Türkiye. It includes a year of Turkish lessons.",
+      "eligibility": [
+        "Citizens of any country except Türkiye",
+        "Under 21 for a diploma or bachelor's, under 30 for a master's, under 35 for a PhD",
+        "Grades of at least 70%, or 75% for a master's or PhD, and 90% for medicine, dentistry or pharmacy",
+        "Not already studying at that level in Türkiye"
+      ],
+      "opens": "2027-01-10",
+      "deadline": "2027-02-20",
+      "application_link": "https://turkiyeburslari.gov.tr/",
+      "funding_amount": "Tuition, housing, flights, health insurance and a monthly stipend",
+      "tips": [
+        "Most courses are in Turkish. For one in English, you need a test such as TOEFL.",
+        "The same form covers a joint scholarship with the Islamic Development Bank. Tick Yes under Joint Scholarship Programs."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "turkey",
+        "fully funded"
+      ],
+      "source": "https://turkiyeburslari.gov.tr/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "Türkiye"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "taiwanicdf-scholarship-2027",
+      "title": "TaiwanICDF Scholarship 2027",
+      "type": "fellowship",
+      "organization": "TaiwanICDF",
+      "scope": "global",
+      "country": null,
+      "region": "52 countries in Africa, Asia, Latin America and Europe",
+      "theme": [
+        "education",
+        "health",
+        "food"
+      ],
+      "category": "scholarship",
+      "description": "A full scholarship in Taiwan, with 35 degrees taught in English. Subjects include farming, public health, engineering, business and education.",
+      "eligibility": [
+        "A citizen of one of 52 partner countries",
+        "In Africa: Côte d'Ivoire, Djibouti, Eswatini, Ethiopia, Kenya, Senegal, Somaliland, South Africa, Tanzania and Uganda",
+        "Bachelor's degrees are only for Taiwan's diplomatic allies, such as Eswatini",
+        "You also need a place at the university"
+      ],
+      "deadline": "2027-03-15",
+      "application_link": "https://www.icdf.org.tw/wSite/np?ctNode=31562&CtUnit=364&BaseDSD=7&mp=2",
+      "funding_amount": "Tuition, housing, flights, insurance and a monthly stipend",
+      "tips": [
+        "You apply twice: to TaiwanICDF and to the university.",
+        "Some universities close earlier, from 25 February. Check yours in their programme list."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "phd",
+        "undergraduate",
+        "taiwan",
+        "agriculture",
+        "public health",
+        "fully funded"
+      ],
+      "source": "https://www.icdf.org.tw/wSite/np?ctNode=31562&CtUnit=364&BaseDSD=7&mp=2",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Belize",
+          "Guatemala",
+          "Mexico",
+          "Haiti",
+          "Saint Kitts and Nevis",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Argentina",
+          "Bolivia",
+          "Brazil",
+          "Colombia",
+          "Ecuador",
+          "Paraguay",
+          "Peru",
+          "Uruguay",
+          "Albania",
+          "Bosnia and Herzegovina",
+          "Hungary",
+          "Kosovo",
+          "Latvia",
+          "Montenegro",
+          "North Macedonia",
+          "Poland",
+          "Serbia",
+          "Côte d'Ivoire",
+          "Djibouti",
+          "Eswatini",
+          "Ethiopia",
+          "Kenya",
+          "Senegal",
+          "South Africa",
+          "Tanzania",
+          "Uganda",
+          "Fiji",
+          "India",
+          "Indonesia",
+          "Laos",
+          "Malaysia",
+          "Marshall Islands",
+          "Myanmar",
+          "Palau",
+          "Philippines",
+          "Sri Lanka",
+          "Thailand",
+          "Timor-Leste",
+          "Tuvalu",
+          "Vietnam",
+          "Jordan",
+          "Mongolia",
+          "Russia",
+          "Türkiye"
+        ]
+      }
+    },
+    {
+      "id": "brunei-government-scholarship-2027",
+      "title": "Brunei Government Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Government of Brunei Darussalam",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "A scholarship to study in Brunei for a diploma, a bachelor's or a master's degree.",
+      "eligibility": [
+        "Citizens of any country except Brunei",
+        "It is your first time studying in Brunei",
+        "No older than 25 for a diploma or bachelor's, or 35 for a master's, on 1 July 2027",
+        "Good English, such as IELTS 6.0"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://www.mfa.gov.bn/scholarships/government",
+      "funding_amount": null,
+      "tips": [
+        "You also apply to the university for a place.",
+        "Have certified copies of your certificates, birth certificate and passport, and two referees."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "diploma",
+        "brunei"
+      ],
+      "source": "https://www.mfa.gov.bn/scholarships/government",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "Brunei"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "joint-japan-world-bank-scholarship-2027",
+      "title": "Joint Japan/World Bank Graduate Scholarship 2027",
+      "type": "fellowship",
+      "organization": "World Bank and Government of Japan",
+      "scope": "global",
+      "country": null,
+      "region": "Developing countries",
+      "theme": [
+        "education",
+        "business",
+        "health"
+      ],
+      "category": "scholarship",
+      "description": "A full scholarship for a master's in a development subject at one of 44 chosen programmes. It is for people who already work in development.",
+      "eligibility": [
+        "A citizen of an eligible developing country",
+        "A bachelor's degree from at least 3 years ago",
+        "At least 3 years of paid development work since then, and working full-time now",
+        "A firm offer from one of the 44 programmes, outside the country you live in",
+        "You go home after the degree"
+      ],
+      "opens": "2027-01-18",
+      "deadline": "2027-02-26",
+      "application_link": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+      "funding_amount": "Tuition, flights, health insurance and a monthly stipend",
+      "tips": [
+        "Get the university's offer first. Without it, you can't apply.",
+        "A second window, for other programmes, runs from 29 March to 21 May 2027."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "development",
+        "public policy",
+        "japan",
+        "fully funded"
+      ],
+      "source": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Angola",
+          "Bangladesh",
+          "Belize",
+          "Benin",
+          "Bhutan",
+          "Bolivia",
+          "Burkina Faso",
+          "Burundi",
+          "Cape Verde",
+          "Cambodia",
+          "Cameroon",
+          "Central African Republic",
+          "Chad",
+          "Comoros",
+          "Democratic Republic of the Congo",
+          "Republic of the Congo",
+          "Côte d'Ivoire",
+          "Djibouti",
+          "Dominica",
+          "Egypt",
+          "Eritrea",
+          "Eswatini",
+          "Ethiopia",
+          "Fiji",
+          "Gambia",
+          "Ghana",
+          "Grenada",
+          "Guinea",
+          "Guinea-Bissau",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Iraq",
+          "Kenya",
+          "Kiribati",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Madagascar",
+          "Malawi",
+          "Maldives",
+          "Mali",
+          "Marshall Islands",
+          "Mauritania",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Namibia",
+          "Nepal",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "Pakistan",
+          "Papua New Guinea",
+          "Rwanda",
+          "São Tomé and Príncipe",
+          "Senegal",
+          "Sierra Leone",
+          "Solomon Islands",
+          "Somalia",
+          "South Sudan",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Sudan",
+          "Suriname",
+          "Syria",
+          "Tajikistan",
+          "Tanzania",
+          "Timor-Leste",
+          "Togo",
+          "Tonga",
+          "Tunisia",
+          "Tuvalu",
+          "Uganda",
+          "Ukraine",
+          "Uzbekistan",
+          "Vanuatu",
+          "Venezuela",
+          "Palestine",
+          "Yemen",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "australia-awards-africa-masters-2028",
+      "title": "Australia Awards Africa: Master's Scholarships 2028",
+      "type": "fellowship",
+      "organization": "Australian Government",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education",
+        "climate",
+        "food"
+      ],
+      "category": "scholarship",
+      "description": "A full master's in Australia for African professionals. Last year's subjects were farming, climate, foreign policy, mining and energy, and gender and disability. They have not said when this round closes.",
+      "eligibility": [
+        "A citizen of one of 25 African countries, living there",
+        "At least 25 years old",
+        "A bachelor's degree, and no master's yet",
+        "At least 5 years of work since your degree, and in a job now",
+        "IELTS 6.5 or the same level"
+      ],
+      "opens": "2027-02-01",
+      "deadline": null,
+      "application_link": "https://australiaawardsafrica.org/awards/apply/",
+      "funding_amount": "Tuition, flights, health cover and living costs",
+      "tips": [
+        "These rules are from the last round, which closed on 30 April. Check them again in February.",
+        "Take your English test early."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "australia",
+        "agriculture",
+        "climate",
+        "gender",
+        "fully funded"
+      ],
+      "source": "https://australiaawardsafrica.org/awards/apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "person",
+          "student"
+        ],
+        "where": [
+          "Algeria",
+          "Angola",
+          "Botswana",
+          "Côte d'Ivoire",
+          "Democratic Republic of the Congo",
+          "Egypt",
+          "Ethiopia",
+          "Ghana",
+          "Guinea",
+          "Kenya",
+          "Madagascar",
+          "Malawi",
+          "Mauritius",
+          "Morocco",
+          "Mozambique",
+          "Namibia",
+          "Nigeria",
+          "Rwanda",
+          "Sierra Leone",
+          "South Africa",
+          "Tanzania",
+          "Gambia",
+          "Uganda",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "isdb-masters-scholarship-2027",
+      "title": "Islamic Development Bank Master's Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Islamic Development Bank",
+      "scope": "global",
+      "country": null,
+      "region": "20 least developed member countries",
+      "theme": [
+        "education",
+        "science",
+        "health"
+      ],
+      "category": "scholarship",
+      "description": "A two-year master's at home or in another member country. Subjects are science, engineering, technology, medicine, Islamic finance, project management, supply chains and public policy.",
+      "eligibility": [
+        "A citizen of one of the bank's 20 least developed member countries",
+        "No older than 30 when it closes",
+        "A science or technology degree with above-average grades",
+        "Some work experience in your field",
+        "A place at a recognised university"
+      ],
+      "deadline": null,
+      "application_link": "https://www.isdb.org/scholarships",
+      "funding_amount": "Tuition, a monthly stipend and medical costs, with flights if you study abroad",
+      "tips": [
+        "The bank's page gives no closing date. Other sites say 8 January 2027, so apply before then.",
+        "After the degree, you work in your country for twice as long as the scholarship."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "science",
+        "engineering",
+        "medicine",
+        "islamic finance",
+        "public policy"
+      ],
+      "source": "https://www.isdb.org/scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Benin",
+          "Burkina Faso",
+          "Chad",
+          "Comoros",
+          "Djibouti",
+          "Gambia",
+          "Guinea",
+          "Guinea-Bissau",
+          "Mali",
+          "Maldives",
+          "Mauritania",
+          "Mozambique",
+          "Niger",
+          "Palestine",
+          "Sierra Leone",
+          "Somalia",
+          "Togo",
+          "Uganda",
+          "Yemen"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "isdb-undergraduate-scholarship-2027",
+      "title": "Islamic Development Bank Undergraduate Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Islamic Development Bank",
+      "scope": "global",
+      "country": null,
+      "region": "21 least developed member countries",
+      "theme": [
+        "education",
+        "health",
+        "science"
+      ],
+      "category": "scholarship",
+      "description": "Pays for a bachelor's degree or technical diploma, mostly at a public university in your own country. It is an interest-free loan. You pay it back in small parts once you have a job.",
+      "eligibility": [
+        "A citizen of one of the bank's 21 least developed member countries, living there",
+        "No older than 24 when it closes",
+        "You finished secondary school with good science grades",
+        "You can't pay for your studies without help"
+      ],
+      "deadline": null,
+      "application_link": "https://www.isdb.org/scholarships",
+      "funding_amount": "Tuition, a monthly stipend, books and medical costs, as an interest-free loan",
+      "tips": [
+        "The bank's page gives no closing date. Other sites say 8 January 2027, so apply before then.",
+        "A place at a college or university helps."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "diploma",
+        "medicine",
+        "engineering",
+        "agriculture",
+        "loan"
+      ],
+      "source": "https://www.isdb.org/scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Bangladesh",
+          "Benin",
+          "Burkina Faso",
+          "Chad",
+          "Comoros",
+          "Djibouti",
+          "Gambia",
+          "Guinea",
+          "Guinea-Bissau",
+          "Mali",
+          "Mauritania",
+          "Mozambique",
+          "Niger",
+          "Senegal",
+          "Sierra Leone",
+          "Somalia",
+          "Sudan",
+          "Togo",
+          "Uganda",
+          "Yemen"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "isdb-muslim-communities-scholarship-2027",
+      "title": "Islamic Development Bank Scholarship for Muslim Students 2027/2028",
+      "type": "fellowship",
+      "organization": "Islamic Development Bank",
+      "scope": "global",
+      "country": null,
+      "region": "27 countries outside the bank's members",
+      "theme": [
+        "education",
+        "health",
+        "science"
+      ],
+      "category": "scholarship",
+      "description": "Pays for a first degree at a public university in your own country, for Muslim students where the bank has no membership. It is an interest-free loan. You pay it back in small parts once you have a job.",
+      "eligibility": [
+        "A Muslim student in one of 27 countries",
+        "In Africa: Ethiopia, Ghana, Kenya, Liberia, Malawi, Mauritius, Namibia, Rwanda, South Africa, Tanzania and Zambia",
+        "No older than 24",
+        "You finished secondary school with good science grades",
+        "You have a university place, and can't pay without help"
+      ],
+      "deadline": null,
+      "application_link": "https://www.isdb.org/scholarships",
+      "funding_amount": "Tuition, a monthly stipend, books and medical costs, as an interest-free loan",
+      "tips": [
+        "The bank's page gives no closing date. Other sites say 8 January 2027, so apply before then."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "muslim",
+        "medicine",
+        "engineering",
+        "agriculture",
+        "law",
+        "loan"
+      ],
+      "source": "https://www.isdb.org/scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Australia",
+          "Cambodia",
+          "Philippines",
+          "United States",
+          "Ethiopia",
+          "Fiji",
+          "Croatia",
+          "Ghana",
+          "India",
+          "Kenya",
+          "Liberia",
+          "North Macedonia",
+          "Zambia",
+          "Malawi",
+          "Mauritius",
+          "Myanmar",
+          "Namibia",
+          "Nepal",
+          "Vietnam",
+          "Russia",
+          "Rwanda",
+          "Singapore",
+          "South Africa",
+          "Sri Lanka",
+          "Tanzania",
+          "Thailand",
+          "Trinidad and Tobago"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "isdb-phd-postdoc-scholarship-2027",
+      "title": "Islamic Development Bank PhD and Postdoctoral Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Islamic Development Bank",
+      "scope": "global",
+      "country": null,
+      "region": "57 member countries",
+      "theme": [
+        "science",
+        "health",
+        "food"
+      ],
+      "category": "scholarship",
+      "description": "Three years for a PhD, or 6 to 12 months of postdoctoral research, in science and technology. Fields include AI, energy, climate, health, farming and water.",
+      "eligibility": [
+        "A citizen of a member country, such as Nigeria, Egypt, Uganda, Pakistan or Indonesia",
+        "You work at a university or research centre at home, and it nominates you",
+        "No older than 35 for a PhD, or 40 for postdoctoral research",
+        "2 years of experience for a PhD, or 5 for postdoctoral research, with publications",
+        "You already have an admission or invitation letter"
+      ],
+      "deadline": null,
+      "application_link": "https://www.isdb.org/scholarships",
+      "funding_amount": "Tuition, a monthly stipend, medical insurance and flights",
+      "tips": [
+        "The bank's page gives no closing date. Other sites say 8 January 2027, so apply before then.",
+        "Start with your institution. It has to back your research proposal."
+      ],
+      "tags": [
+        "scholarship",
+        "phd",
+        "postdoc",
+        "science",
+        "technology",
+        "research",
+        "ai"
+      ],
+      "source": "https://www.isdb.org/scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Benin",
+          "Brunei",
+          "Burkina Faso",
+          "Cameroon",
+          "Chad",
+          "Comoros",
+          "Côte d'Ivoire",
+          "Djibouti",
+          "Egypt",
+          "Gabon",
+          "Gambia",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guyana",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Jordan",
+          "Kazakhstan",
+          "Kuwait",
+          "Kyrgyzstan",
+          "Lebanon",
+          "Libya",
+          "Malaysia",
+          "Maldives",
+          "Mali",
+          "Mauritania",
+          "Morocco",
+          "Mozambique",
+          "Niger",
+          "Nigeria",
+          "Oman",
+          "Pakistan",
+          "Palestine",
+          "Qatar",
+          "Saudi Arabia",
+          "Senegal",
+          "Sierra Leone",
+          "Somalia",
+          "Sudan",
+          "Suriname",
+          "Syria",
+          "Tajikistan",
+          "Togo",
+          "Tunisia",
+          "Türkiye",
+          "Turkmenistan",
+          "Uganda",
+          "United Arab Emirates",
+          "Uzbekistan",
+          "Yemen"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "aga-khan-foundation-scholarship-2027",
+      "title": "Aga Khan Foundation International Scholarship",
+      "type": "fellowship",
+      "organization": "Aga Khan Foundation",
+      "scope": "global",
+      "country": null,
+      "region": "15 countries in Africa, Asia and Oceania",
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Helps strong students who have no other way to pay for a master's or PhD. Half is a grant and half is a loan. The next round opens in early 2027.",
+      "eligibility": [
+        "A citizen of one of 15 countries",
+        "In Africa: Egypt, Kenya, Madagascar, Mozambique, Tanzania and Uganda",
+        "Excellent grades and real financial need",
+        "You have a place on a course and have not started it",
+        "Not for study in the UK or Russia"
+      ],
+      "deadline": null,
+      "application_link": "https://the.akdn/en/international-scholarships",
+      "funding_amount": "Tuition and living costs, half of it as a loan",
+      "tips": [
+        "They prefer people under 30.",
+        "You apply through their office in your country. Their page shows you which one."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "phd",
+        "postgraduate",
+        "loan"
+      ],
+      "source": "https://the.akdn/en/international-scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Australia",
+          "Bangladesh",
+          "Egypt",
+          "India",
+          "Kenya",
+          "Kyrgyzstan",
+          "Madagascar",
+          "Mozambique",
+          "New Zealand",
+          "Pakistan",
+          "Syria",
+          "Tajikistan",
+          "Tanzania",
+          "Uganda"
+        ]
+      }
+    },
+    {
+      "id": "adb-japan-scholarship-program",
+      "title": "ADB–Japan Scholarship Program",
+      "type": "fellowship",
+      "organization": "Asian Development Bank",
+      "scope": "unknown",
+      "country": null,
+      "region": "Asia and the Pacific",
+      "theme": [
+        "education",
+        "business"
+      ],
+      "category": "scholarship",
+      "description": "A full master's scholarship at a chosen university in Asia or the Pacific, for people from the bank's developing member countries. Each university sets its own closing date.",
+      "eligibility": [
+        "A citizen of a listed country in Asia or the Pacific, living and working there",
+        "Admitted to an approved master's course",
+        "At least 2 years of full-time work since your degree",
+        "No older than 35",
+        "You go home for at least 2 years after"
+      ],
+      "deadline": null,
+      "application_link": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+      "funding_amount": "Tuition, housing, books, medical insurance, travel and a monthly allowance",
+      "tips": [
+        "You apply to the university, not to the bank.",
+        "Many close between November and January, and others in April or June. Their list of institutions shows each date."
+      ],
+      "tags": [
+        "scholarship",
+        "masters",
+        "japan",
+        "development",
+        "asia",
+        "pacific"
+      ],
+      "source": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Bhutan",
+          "Cambodia",
+          "Micronesia",
+          "Fiji",
+          "Georgia",
+          "India",
+          "Indonesia",
+          "Kazakhstan",
+          "Kiribati",
+          "Kyrgyzstan",
+          "Laos",
+          "Malaysia",
+          "Maldives",
+          "Marshall Islands",
+          "Mongolia",
+          "Myanmar",
+          "Nauru",
+          "Nepal",
+          "Pakistan",
+          "Palau",
+          "Papua New Guinea",
+          "Philippines",
+          "Samoa",
+          "Solomon Islands",
+          "Sri Lanka",
+          "Tajikistan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Turkmenistan",
+          "Tuvalu",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vietnam"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "adb-internship-program-2027",
+      "title": "Asian Development Bank Internship 2027",
+      "type": "internship",
+      "organization": "Asian Development Bank",
+      "scope": "unknown",
+      "country": null,
+      "region": "Countries that belong to the bank",
+      "theme": [
+        "business",
+        "climate",
+        "education"
+      ],
+      "category": "internship",
+      "description": "A summer research internship of 8 to 12 weeks for master's and PhD students, starting in June. The 2026 round closed on 16 March 2026, and the 2027 dates are not out yet.",
+      "eligibility": [
+        "A citizen of one of the bank's 69 member countries",
+        "Studying for a master's or PhD in a member country, for the whole internship",
+        "Excellent English"
+      ],
+      "deadline": null,
+      "application_link": "https://www.adb.org/work-with-us/careers/internship-program",
+      "funding_amount": null,
+      "tips": [
+        "They like 2 to 3 years of work experience.",
+        "Turn on job alerts on their page to hear when it opens."
+      ],
+      "tags": [
+        "internship",
+        "development",
+        "finance",
+        "masters",
+        "phd",
+        "asia"
+      ],
+      "source": "https://www.adb.org/work-with-us/careers/internship-program",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student"
+        ],
+        "where": [
+          "Afghanistan",
+          "Armenia",
+          "Australia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Bhutan",
+          "Brunei",
+          "Cambodia",
+          "Micronesia",
+          "Fiji",
+          "Georgia",
+          "Hong Kong",
+          "India",
+          "Indonesia",
+          "Japan",
+          "Kazakhstan",
+          "Kiribati",
+          "Kyrgyzstan",
+          "Laos",
+          "Malaysia",
+          "Maldives",
+          "Marshall Islands",
+          "Mongolia",
+          "Myanmar",
+          "Nauru",
+          "Nepal",
+          "New Zealand",
+          "Pakistan",
+          "Palau",
+          "Papua New Guinea",
+          "China",
+          "Philippines",
+          "South Korea",
+          "Samoa",
+          "Singapore",
+          "Solomon Islands",
+          "Sri Lanka",
+          "Taiwan",
+          "Tajikistan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Türkiye",
+          "Turkmenistan",
+          "Tuvalu",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vietnam",
+          "Austria",
+          "Belgium",
+          "Canada",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Ireland",
+          "Italy",
+          "Luxembourg",
+          "Netherlands",
+          "Norway",
+          "Portugal",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "United Kingdom",
+          "United States"
+        ]
+      }
+    },
+    {
+      "id": "asia-house-fellowship-2027",
+      "title": "Asia House Fellowship 2027/2028",
+      "type": "fellowship",
+      "organization": "Asia House",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "business",
+        "science",
+        "climate"
+      ],
+      "category": "research fellowship",
+      "description": "A year to write a piece of research on world politics, trade, technology or sustainability, with a mentor. You can do it all from home.",
+      "eligibility": [
+        "Any nationality, anywhere",
+        "A finished master's or PhD by October 2027",
+        "Early in your career",
+        "Fluent English"
+      ],
+      "deadline": "2027-01-31",
+      "application_link": "https://www.asiahouse.org/fellowship-programme/",
+      "funding_amount": "£24,000 for the year",
+      "tips": [
+        "Asia House works on Asia and the Middle East, so tie your idea to one of them."
+      ],
+      "tags": [
+        "fellowship",
+        "research",
+        "policy",
+        "trade",
+        "technology",
+        "asia",
+        "middle east",
+        "remote"
+      ],
+      "source": "https://www.asiahouse.org/fellowship-programme/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "eyaa-youth-volunteers-2027",
+      "title": "eYAA Youth Volunteers, Cohort 7",
+      "type": "fellowship",
+      "organization": "ASEAN Foundation and Maybank Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Southeast Asia",
+      "theme": [
+        "community",
+        "leadership",
+        "education"
+      ],
+      "category": "volunteering programme",
+      "description": "A fully funded volunteering programme. You join a local group in another Southeast Asian country and run a community project together.",
+      "eligibility": [
+        "Aged 19 to 35",
+        "A citizen of an ASEAN country",
+        "Living in Brunei, Cambodia, Indonesia, Laos, Malaysia, the Philippines, Singapore, Thailand or Vietnam",
+        "Some volunteering or community experience",
+        "Good English, and free to travel"
+      ],
+      "deadline": "2027-01-24",
+      "application_link": "https://aseanfoundation.org/call-for-application/calling-all-asean-youth-become-an-eyaa-cohort-7-youth-volunteer/",
+      "funding_amount": "Fully funded",
+      "tips": [
+        "Read the information package on their page for the dates."
+      ],
+      "tags": [
+        "youth",
+        "volunteering",
+        "asean",
+        "southeast asia",
+        "community",
+        "leadership"
+      ],
+      "source": "https://aseanfoundation.org/call-for-application/calling-all-asean-youth-become-an-eyaa-cohort-7-youth-volunteer/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Brunei",
+          "Cambodia",
+          "Indonesia",
+          "Laos",
+          "Malaysia",
+          "Philippines",
+          "Singapore",
+          "Thailand",
+          "Vietnam"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "eyaa-local-partners-2027",
+      "title": "eYAA Community Project Grants, Cohort 7",
+      "type": "grant",
+      "organization": "ASEAN Foundation and Maybank Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Southeast Asia",
+      "theme": [
+        "community",
+        "education",
+        "arts"
+      ],
+      "category": "community grant",
+      "description": "Money for a six-month community project in Southeast Asia, run with up to 11 young volunteers. The project can be about the arts, community, education or the environment.",
+      "eligibility": [
+        "A registered civil society group or social enterprise",
+        "Based in Brunei, Cambodia, Indonesia, Laos, Malaysia, the Philippines, Singapore, Thailand or Vietnam",
+        "Experience with young people or volunteers",
+        "A bank account in the group's name",
+        "No ties to a political party"
+      ],
+      "deadline": "2027-01-24",
+      "application_link": "https://aseanfoundation.org/call-for-application/eyaa-cohort-7-call-for-applications-become-a-local-implementing-partner/",
+      "funding_amount": "Up to $25,000",
+      "tips": [
+        "You mentor the volunteers, so plan staff time for it."
+      ],
+      "tags": [
+        "asean",
+        "southeast asia",
+        "youth",
+        "volunteers",
+        "community",
+        "environment",
+        "culture"
+      ],
+      "source": "https://aseanfoundation.org/call-for-application/eyaa-cohort-7-call-for-applications-become-a-local-implementing-partner/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "business"
+        ],
+        "where": [
+          "Brunei",
+          "Cambodia",
+          "Indonesia",
+          "Laos",
+          "Malaysia",
+          "Philippines",
+          "Singapore",
+          "Thailand",
+          "Vietnam"
+        ]
+      }
+    },
+    {
+      "id": "30x30-southeast-asia-ocean-fund",
+      "title": "30x30 Southeast Asia Ocean Fund",
+      "type": "grant",
+      "organization": "Asia Community Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Southeast Asia",
+      "theme": [
+        "climate",
+        "community",
+        "food"
+      ],
+      "category": "conservation grant",
+      "description": "Funding over several years to create, grow or look after protected areas of sea in Southeast Asia, with the people who live there. Send a short expression of interest at any time.",
+      "eligibility": [
+        "A nonprofit, civil society group or research institution working in Southeast Asia",
+        "Local people lead the work or take part in it",
+        "Not for individuals, businesses, social enterprises, government or religious bodies"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.asiacf.org/30x30fund/",
+      "funding_amount": "Up to $250,000",
+      "tips": [
+        "They decide three times a year, in March, July and November.",
+        "You can write in your own language."
+      ],
+      "tags": [
+        "ocean",
+        "marine",
+        "conservation",
+        "biodiversity",
+        "fishing communities",
+        "southeast asia",
+        "climate"
+      ],
+      "source": "https://www.asiacf.org/30x30fund/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "researcher"
+        ],
+        "where": [
+          "Southeast Asia"
+        ]
+      }
+    },
+    {
+      "id": "isif-asia-grants-2027",
+      "title": "ISIF Asia Internet Grants 2027",
+      "type": "grant",
+      "organization": "APNIC Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Asia and the Pacific",
+      "theme": [
+        "science",
+        "community",
+        "education"
+      ],
+      "category": "technology grant",
+      "description": "Grants for projects that bring better internet and digital skills to people in Asia and the Pacific. In 2026 it opened on 23 March and closed on 24 April. The 2027 dates are not out yet.",
+      "eligibility": [
+        "Any registered organisation: a nonprofit, company, university or government body",
+        "Registered in South, Southeast or East Asia, Australia, New Zealand or the Pacific",
+        "Not for individuals"
+      ],
+      "deadline": null,
+      "application_link": "https://apnic.foundation/grants/isif-asia/",
+      "funding_amount": "Up to $20,000, $50,000 or $75,000",
+      "tips": [
+        "The first step is a short concept note.",
+        "You need a bank account that takes US dollars."
+      ],
+      "tags": [
+        "internet",
+        "digital",
+        "technology",
+        "connectivity",
+        "digital skills",
+        "asia",
+        "pacific"
+      ],
+      "source": "https://apnic.foundation/grants/isif-asia/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "business",
+          "public",
+          "researcher"
+        ],
+        "where": [
+          "Afghanistan",
+          "Australia",
+          "Bangladesh",
+          "Bhutan",
+          "Brunei",
+          "Cambodia",
+          "China",
+          "Fiji",
+          "Hong Kong",
+          "India",
+          "Indonesia",
+          "Japan",
+          "Kiribati",
+          "Laos",
+          "Malaysia",
+          "Maldives",
+          "Marshall Islands",
+          "Micronesia",
+          "Mongolia",
+          "Myanmar",
+          "Nauru",
+          "Nepal",
+          "New Zealand",
+          "North Korea",
+          "Pakistan",
+          "Palau",
+          "Papua New Guinea",
+          "Philippines",
+          "Samoa",
+          "Singapore",
+          "Solomon Islands",
+          "South Korea",
+          "Sri Lanka",
+          "Taiwan",
+          "Thailand",
+          "Timor-Leste",
+          "Tonga",
+          "Tuvalu",
+          "Vanuatu",
+          "Vietnam"
         ]
       }
     }

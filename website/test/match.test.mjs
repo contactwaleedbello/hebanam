@@ -57,6 +57,8 @@ test("work in another country, and a partner needed only from outside, are said"
 
 test("a place has the groups it belongs to", () => {
   assert.equal(GROUPS["European Union"].length, 27); for (const [place, group, is] of [["Germany", "European Union", true], ["Norway", "European Union", false], ["England", "European Union", false], ["Kenya", "Sub-Saharan Africa", true], ["Egypt", "Sub-Saharan Africa", false], ["Sudan", "Sub-Saharan Africa", true]]) assert.equal(groupsOf(place).includes(group), is, `${place}, ${group}`);
+  for (const [place, group, is] of [["India", "South Asia", true], ["Vietnam", "Southeast Asia", true], ["Japan", "Asia", true], ["Cyprus", "Asia", false], ["Egypt", "Asia", false], ["Australia", "Asia", false]]) assert.equal(groupsOf(place).includes(group), is, `${place}, ${group}`);
+  for (const part of ["South Asia", "Southeast Asia"]) assert.ok(GROUPS[part].every((place) => GROUPS.Asia.includes(place)), part);
   assert.equal(GROUPS.Africa.length - GROUPS["Sub-Saharan Africa"].length, 5); assert.equal(reason(matches([listing("x", { where: ["European Union"] })], you({ place: "Germany" }), today)[0], copy), "For individuals in the European Union.");
 });
 
