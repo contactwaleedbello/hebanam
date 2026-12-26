@@ -160,11 +160,11 @@ one**, once, with both apps in the same Fly organization:
    ```
 
    ```bash
-   fly volumes snapshots create <volume ID>
+   fly volumes snapshots create <volume ID> -a posivio
    ```
 
    ```bash
-   fly volumes snapshots list <volume ID>
+   fly volumes snapshots list <volume ID> -a posivio
    ```
 
 2. Make the new app and its disk, and set the password for the numbers page.
@@ -187,9 +187,10 @@ one**, once, with both apps in the same Fly organization:
    fly deploy --ha=false
    ```
 
-4. Only then, switch the old app over. Anything counted at the old address between the
-   snapshot and this step is not in the new totals, and someone who connects there in
-   between has to connect again.
+4. Only then, and soon, switch the old app over. Anything counted at the old address
+   between the snapshot and this step is not in the new totals. An assistant that connects
+   there in between has to connect again, and so does one that renews its sign-in, which
+   happens about every hour while it is used.
 
    ```bash
    cd old-address

@@ -6,8 +6,16 @@
 > - The approved records in `project/`, `RELEASE_NOTES.md` for v0.1.1 and the dated notes below keep
 >   the old name. They record what was approved or done then.
 > - Calendar reminders keep "@posivio" in their ID, so nobody gets a second reminder.
+> - **The move is done.** The repository, the new app and its copied disk, and the old address were
+>   switched on 2026-12-26. Checked live: the totals matched, pages at the old address open the same
+>   page at the new one, and a new connection through the old link works, renews and signs out.
+>   Not checked: a real assistant that was connected before the move.
+> - To undo the last step, the old site's image was
+>   `registry.fly.io/posivio:deployment-01MASQQBCCP2K0HW9QP3HTXR91` (v17).
+> - Never delete the Fly app `posivio`, and never make a new repository called `posivio`: old links
+>   depend on both.
 
-## Status: v0.1.1 published; HTTP transport with OAuth 2.1 + DCR **deployed** at https://posivio.fly.dev/mcp and verified live; WorkBuddy agent test passed; Claude Desktop installation test deferred
+## Status: v0.1.1 published; HTTP transport with OAuth 2.1 + DCR **deployed** at https://hebanam.fly.dev/mcp and verified live; WorkBuddy agent test passed; Claude Desktop installation test deferred
 
 ## What this project is
 An open-source MCP server that surfaces fellowships, grants, seminars, and events
