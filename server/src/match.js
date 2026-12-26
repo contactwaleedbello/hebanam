@@ -37,9 +37,12 @@ export const rate = (l, you, today) => {
   return { score, misses, leads, team, as: l.who.length ? as ?? l.who[0] : null, at: at ?? (everywhere ? "Worldwide" : null) };
 };
 
+/** A grant that pays for research, or that only universities can get. Those come last for everyone else. */
+export const forLabs = (l) => l.type === "grant" && (l.research || (l.who.length > 0 && l.who.every((w) => w === "researcher")));
+
 /** Listings that meet every wish. When there are fewer than 3, those that miss the fewest follow. Nobody ever sees one that says no to them. */
 export const matches = (listings, you, today) => {
-  const better = (a, b) => a.misses - b.misses || b.score - a.score || (a.l.end || "9999").localeCompare(b.l.end || "9999");
+  const last = (m) => you.who !== "researcher" && forLabs(m.l), better = (a, b) => a.misses - b.misses || last(a) - last(b) || b.score - a.score || (a.l.end || "9999").localeCompare(b.l.end || "9999");
   const all = listings.map((l) => ({ l, ...rate(l, you, today) })).filter((m) => "score" in m).sort(better);
   // One funder with ten grants should not fill the page.
   const seen = {}; for (const m of all) { const n = seen[m.l.funder] = (seen[m.l.funder] ?? 0) + 1; if (m.l.funder) m.score -= 1.5 * (n - 1); }

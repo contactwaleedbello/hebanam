@@ -19,8 +19,26 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
     "gender based violence": "|||gender violence|", "GBV grants for NGOs in Kenya": "grant|nonprofit|Kenya|gender violence|", "scholarships for Nigerians": "fellowship||Nigeria||", "internships in health": "internship|||health|",
     "climate grants for nonprofits in Côte d'Ivoire": "grant|nonprofit|Côte d'Ivoire|climate|", "funding in the US": "grant||United States||", "help us find grants": "grant||||", "core funding": "|||core costs|", "peace building ethiopia": "||Ethiopia|peace|",
     "women's organisations": "|nonprofit||women|", "youth climate justice": "|||climate+youth|", "Mastercard": "||||mastercard", "small business grants": "grant|business|||",
+    "opportunities that come through embassies": "|||embassies|", "High Commission grants in Lesotho": "grant||Lesotho|embassies|", "study in Hungary": "fellowship||Hungary||", "Swiss funding": "grant||Switzerland||",
   })) assert.equal(means(query), meant, query);
+  const from = (query) => { const { giver, place } = understand(query, WHERE); return `${giver}|${place}`; };
+  for (const [query, meant] of Object.entries({ "Japanese embassy grants in Kenya": "Japan|Kenya", "us embassy grants": "United States|", "U.S. Embassy grants in Malawi": "United States|Malawi", "embassy of the Netherlands": "Netherlands|", "embassy grants in Kenya": "|Kenya" })) assert.equal(from(query), meant, query);
   pass("a search is read as a kind, an applicant, a place and a subject");
+}
+
+{
+  const ngo = { who: ["nonprofit"], where: ["Worldwide"] }, student = { who: ["student"], where: ["Worldwide"] }, kenyan = { who: ["nonprofit"], where: ["Kenya"] };
+  const set = [listing("japan", kenyan, { organization: "Embassy of Japan" }), listing("swiss", kenyan, { organization: "Embassy of Switzerland" }), listing("mission", kenyan, { organization: "U.S. Mission to Kenya" }), listing("other", ngo), listing("ghana", { ...kenyan, where: ["Ghana"] }, { tags: ["embassy"] })];
+  assert.deepEqual(ids(set, "embassy grants in Kenya").ids.slice(0, 3).sort(), ["japan", "mission", "swiss"]); assert.equal(ids(set, "embassy grants in Kenya").sure, true);
+  assert.equal(ids(set, "Japanese embassy grants").ids[0], "japan", "the country named is the one that gives"); assert.equal(ids(set, "us embassy grants in Kenya").ids[0], "mission");
+  assert.equal(ids(set, "Ghana embassy grants").ids[0], "ghana", "no Ghanaian embassy gives any, so it asks about embassies in Ghana");
+  pass("embassies are found by name, by who gives and by where they give");
+
+  const china = listing("China scholarship", { ...student, not_where: ["China"] }, { type: "fellowship" }), anywhere = listing("anywhere", student, { type: "fellowship" }), both = [anywhere, china];
+  for (const query of ["scholarships in China", "Chinese scholarships", "study in China"]) assert.equal(ids(both, query).ids[0], "China scholarship", query);
+  for (const query of ["scholarships for Chinese students", "scholarships for China"]) assert.deepEqual(ids(both, query).ids, ["anywhere"], query);
+  assert.deepEqual(ids([listing("China fund", { ...ngo, not_where: ["China"] })], "grants in China").ids, [], "money for work in a place still has to be open there");
+  pass("a search for where to study finds a country's own scholarship");
 }
 
 {
@@ -28,10 +46,11 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
     listing("clinics", ngo, { theme: ["health"] }), listing("schools", ngo, { theme: ["education"], description: "Grants for schools. Good health is a plus." }),
     listing("lab", { ...ngo, who: ["researcher"], research: true }, { theme: ["health"] }), listing("shelter", ngo, { theme: ["rights"], description: "For groups that end gender-based violence." }),
     listing("kenya", { who: ["nonprofit"], where: ["Kenya"] }, { theme: ["health"] }), listing("ghana", { who: ["nonprofit"], where: ["Ghana"] }, { theme: ["health"] }), listing("not-kenya", { ...ngo, not_where: ["Kenya"] }, { theme: ["health"] }),
+    listing("wards", ngo, { theme: ["health"] }),
     listing("shut", ngo, { theme: ["health"], deadline: day(-1) }), listing("course", { who: ["student"], where: ["Worldwide"] }, { type: "fellowship", theme: ["health"] }), listing("intern", { who: ["student"], where: ["Worldwide"] }, { type: "internship", theme: ["health"] }),
   ];
   const health = ids(set, "grants in health"); assert.equal(health.sure, true);
-  for (const id of ["clinics", "kenya", "ghana", "not-kenya", "lab"]) assert.ok(health.ids.includes(id), id); for (const id of ["shut", "course", "intern", "schools"]) assert.ok(!health.ids.includes(id), id);
+  for (const id of ["clinics", "wards", "kenya", "ghana", "not-kenya", "lab"]) assert.ok(health.ids.includes(id), id); for (const id of ["shut", "course", "intern", "schools"]) assert.ok(!health.ids.includes(id), id);
   assert.equal(health.ids.at(-1), "lab", "research money comes last, unless someone asks for research"); assert.equal(ids(set, "health grants for researchers").ids[0], "lab");
   pass("a subject finds what is about it, and the word \"grants\" alone finds nothing extra");
 
@@ -44,6 +63,8 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
   assert.ok(ids(set, "shut", { openOnly: false }).ids.includes("shut")); assert.deepEqual(ids(set, "shut").ids, [], "a closed listing is not offered as open");
   pass("when nothing has all of it, the closest are shown and called that");
 
+  const broad = listing("broad", ngo, { description: "For women.", tags: ["peace", "youth", "climate", "leadership"], deadline: day(5) }), focused = listing("focused", ngo, { description: "For women." });
+  assert.deepEqual(ids([broad, focused], "grants for tfgbv").ids, ["focused", "broad"], "of two that come close, the one about fewer other things comes first");
   const online = listing("online", ngo, { description: "Help after online violence." }), named = [...set, online]; assert.deepEqual(ids(named, "grants for tfgbv").ids.slice(0, 2), ["online", "shelter"], "one new listing must not hide the ones that come close"); assert.equal(ids(named, "grants for tfgbv").sure, true);
   assert.equal(added(named, "grants for tfgbv"), ids(named, "grants for tfgbv").ids.length - 1); assert.equal(added(named, "online"), 0, "a name asks for one listing"); assert.equal(added(set, "grants for tfgbv"), 0, "with no match there is nothing to add to");
   const five = Array.from({ length: 5 }, (_, i) => listing(`n${i}`, ngo, { description: "Help after online violence." })); assert.equal(added([...set, ...five], "grants for tfgbv"), 0, "enough matches need no help"); assert.equal(added([...set, ...five.slice(1)], "grants for tfgbv") > 0, true);
@@ -66,6 +87,16 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
   assert.deepEqual(ids([listing("schools", ngo, { theme: ["education"] }), listing("both", ngo, { theme: ["education"], description: "Ends domestic violence." })], "tfgbv education").ids, ["both"], "the closest are the closest, not all that share a word");
   pass("what fits better comes first");
 
+  // Money for research is of no use to most nonprofits. However well it fits the words, it waits until the end.
+  const lab = (id, more) => listing(id, { who: ["nonprofit", "researcher"], where: ["Worldwide"], research: true }, { ...health2, ...more }), campus = listing("campus", { who: ["researcher"], where: ["Worldwide"] }, health2), clinics = Array.from({ length: 5 }, (_, i) => listing(`c${i}`, { ...ngo, where: ["France"] }, health2)), order = (set, query) => ids(set, query).ids;
+  assert.deepEqual(order([lab("Health grants in Africa"), campus, ...clinics], "health").slice(0, 5).sort(), ["c0", "c1", "c2", "c3", "c4"], "the best research grant comes after the least of the others");
+  for (const asked of ["health research", "health grants for researchers"]) assert.equal(order([...clinics, lab("trial")], asked)[0], "trial", asked);
+  assert.equal(order([...clinics, lab("Healthy Hearts Research Award")], "healthy hearts research award")[0], "Healthy Hearts Research Award", "a grant's own name still finds it");
+  assert.equal(order([listing("fellows", { who: ["person", "researcher"], where: ["Worldwide"], research: true }, { ...health2, type: "fellowship" }), listing("other", { who: ["person"], where: ["France"] }, { ...health2, type: "fellowship", status: "upcoming" })], "health fellowships")[0], "fellows", "a research fellowship is for a person, and keeps its place");
+  const mix = [lab("Online violence study"), online, listing("close", ngo, { description: "Ends domestic violence." })]; assert.deepEqual(order(mix, "grants for tfgbv"), ["online", "close", "Online violence study"], "it does not push down what comes close"); assert.equal(added(mix, "grants for tfgbv"), 2);
+  assert.deepEqual(order([mix[0]], "grants for tfgbv"), ["Online violence study"], "alone, it is still found");
+  pass("money for research comes last, unless someone asks for it");
+
   const work = [listing("a-uganda", { who: ["nonprofit"], where: ["Uganda", "Africa"], work: "Uganda" }, { theme: ["health"] }), listing("b-any", { who: ["nonprofit"], where: ["Africa"] }, { theme: ["health"] })];
   assert.deepEqual(ids(work, "health grants in Kenya").ids, ["b-any", "a-uganda"]); assert.deepEqual(ids(work, "health grants in Uganda").ids, ["a-uganda", "b-any"]);
   pass("work in one country comes first for that country, and lower for the others");
@@ -74,8 +105,12 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
 {
   // The real listings. These are the searches that used to fail. A visitor sees 10 at first.
   const top = (query, n = 10) => ids(real, query).ids.slice(0, n), hits = (query, ...wanted) => { const found = top(query); for (const id of wanted) assert.ok(found.includes(id), `"${query}" should find ${id}, not only ${found}`); };
-  hits("grants for tfgbv", "west-african-feminist-fund-urgent-action", "african-womens-development-fund", "urgent-action-fund-africa", "front-line-defenders-protection-grants"); hits("gender based violence", "amplifychange-network-grant", "svri-early-career-research-fellowships-2027");
+  hits("grants for tfgbv", "west-african-feminist-fund-urgent-action", "african-womens-development-fund", "urgent-action-fund-africa", "front-line-defenders-protection-grants"); hits("gender based violence", "amplifychange-network-grant", "sonke-gender-justice-civil-society-funding-2027"); assert.equal(top("gender based violence research")[0], "svri-early-career-research-fellowships-2027", "research comes first for someone who asks for it");
   hits("grants in health", "medicor-foundation-grants", "beit-trust-grants"); hits("hiv grants in Zambia", "aidsfonds-nawena-hiv-advocacy-grants", "aidsfonds-bridging-fund"); hits("gender based violence malawi", "sonke-gender-justice-civil-society-funding-2027"); hits("scholarships for Zimbabweans", "beit-trust-postgraduate-scholarships-2027"); hits("internships", "who-internship-programme", "unicef-internship-programme", "african-union-internship-programme"); hits("grants for nonprofits in Uganda", "eu-women-and-girls-uganda"); hits("peace building ethiopia", "eu-peace-justice-gender-ethiopia");
+  // What comes through embassies.
+  hits("embassy grants", "canada-fund-for-local-initiatives-2027", "wanep-denmark-women-youth-peace-2027", "new-zealand-high-commission-fund-2027"); hits("embassy grants in Ghana", "wanep-denmark-women-youth-peace-2027", "canada-fund-for-local-initiatives-2027"); hits("scholarships through embassies", "mext-scholarship-embassy-2028", "chinese-government-scholarship-2027", "india-africa-maitri-scholarship-2027");
+  for (const [query, id] of Object.entries({ "Canadian embassy grants": "canada-fund-for-local-initiatives-2027", "Swiss embassy": "swiss-embassy-small-action-fund-2027", "High Commission of New Zealand": "new-zealand-high-commission-fund-2027", "Japanese embassy scholarship": "mext-scholarship-embassy-2028", "study in Hungary": "stipendium-hungaricum-2027", "training in India": "india-itec-training", "scholarship in Brunei": "brunei-government-scholarship-2027" })) assert.equal(top(query)[0], id, query);
+  for (const query of ["embassy grants in Nigeria", "embassy grants in Kenya"]) assert.ok(!top(query, 50).includes("canada-fund-for-local-initiatives-2027"), "Canada's list does not have that country"); assert.ok(!top("scholarships for Kenyans", 50).includes("chinese-government-scholarship-2027"), "Kenya's round has closed");
   // Asia, and its parts under any of their names. People who name no place still see what Africans can apply for first.
   hits("grants in Southeast Asia", "30x30-southeast-asia-ocean-fund", "eyaa-local-partners-2027"); assert.deepEqual(top("grants for ngos in ASEAN"), top("grants for ngos in south-east Asia")); hits("youth volunteering in Southeast Asia", "eyaa-youth-volunteers-2027"); hits("scholarships for South Asians", "adb-japan-scholarship-program"); hits("scholarships for Kenyans", "taiwanicdf-scholarship-2027", "joint-japan-world-bank-scholarship-2027"); hits("grants for artists in Nigeria", "prince-claus-seed-award-2027"); hits("internships in Asia", "adb-internship-program-2027"); hits("ocean conservation grants Indonesia", "30x30-southeast-asia-ocean-fund");
   assert.ok(!top("scholarships for Nigerians").includes("taiwanicdf-scholarship-2027"), "Taiwan's scholarship is not open to Nigerians");

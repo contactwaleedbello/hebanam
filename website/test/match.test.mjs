@@ -37,6 +37,7 @@ test("the closest fit comes first", () => {
   first({ where: ["Kenya"] }, { where: ["Africa"] }, you()); first({ where: ["Africa"] }, { where: ["Worldwide"] }, you()); first({}, { where: [] }, you()); first({}, { who: [] }, you());
   first({ who: ["student"] }, { who: ["person"] }, you({ who: "student" })); first({ only: ["women"] }, {}, you({ only: ["women"] })); first({}, { who: ["person", "researcher"] }, you());
   first({}, { checked: false }, you()); first({}, { soon: true }, you()); first({ where: ["Kenya"] }, { where: ["Kenya"], region: "Nairobi" }, you()); first({ topics: ["food", "health"] }, { topics: ["health", "food"] }, you({ topics: ["food"] }));
+  first({ where: ["Worldwide"], checked: false }, { research: true, where: ["Kenya"] }, you()); first({ research: true }, { checked: false }, you({ who: "researcher" })); first({ type: "fellowship", research: true, where: ["Kenya"] }, { type: "fellowship", checked: false, soon: true }, you());
   first({ end: "2027-02-01" }, { end: "2027-06-01" }, you()); first({ end: "2027-06-01" }, {}, you()); first({ end: "2027-02-01" }, { end: "2027-01-11" }, you());
 });
 
