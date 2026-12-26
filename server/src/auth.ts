@@ -71,14 +71,14 @@ function selectScopes(requested?: string[]): string[] {
 }
 
 /**
- * Self-contained OAuth 2.1 authorization server for Posivio's public, read-only dataset.
+ * Self-contained OAuth 2.1 authorization server for Hebanam's public, read-only dataset.
  *
  * There are no user accounts: every authorization request is approved immediately
  * (PKCE is still enforced by the SDK's /authorize and /token handlers). Clients are
  * registered through Dynamic Client Registration. With a folder to save in, a restart
  * keeps every assistant signed in. Without one, a restart makes clients re-authorize.
  */
-export class PosivioAuthProvider implements OAuthServerProvider {
+export class HebanamAuthProvider implements OAuthServerProvider {
   private readonly file: JsonFile<SignIns>;
   private readonly clients: Map<string, OAuthClientInformationFull>;
   private readonly codes = new Map<string, AuthorizationCodeRecord>();
@@ -266,8 +266,8 @@ export class PosivioAuthProvider implements OAuthServerProvider {
   }
 }
 
-export function createPosivioAuthProvider(...args: ConstructorParameters<typeof PosivioAuthProvider>): PosivioAuthProvider {
-  const provider = new PosivioAuthProvider(...args);
+export function createHebanamAuthProvider(...args: ConstructorParameters<typeof HebanamAuthProvider>): HebanamAuthProvider {
+  const provider = new HebanamAuthProvider(...args);
   const timer = setInterval(() => provider.pruneExpired(), 10 * 60 * 1000);
   timer.unref?.();
   return provider;

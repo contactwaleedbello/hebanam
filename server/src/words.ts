@@ -25,10 +25,10 @@ export const WORDS = {
   "C-02": "Few listings fit every answer, so these come close.",
   "C-03": "Also open, but only to women or under-35s, or to groups they lead: {n}. Say if that applies.",
   "C-04": "A listing fits when nothing in it rules the applicant out. Read the funder's full rules before you apply.",
-  "C-05": "Posivio looked through the {n} open listings it has. Other funders have more.",
-  "C-06": "Posivio does not know the place “{requested}”. Use a country's full name, or England, Scotland, Wales or Northern Ireland.",
-  "C-08": "Read from the official page by our system on {readDate}. Nobody at Posivio has checked it. Read who can apply on that page first.",
-  "C-09": "Posivio looked through {n} open listings: {own} of its own, and {government} read on {readDate} from Grants.gov (United States), Find a grant (United Kingdom) and the EU Funding Portal (European Union). Other funders have more.",
+  "C-05": "Hebanam looked through the {n} open listings it has. Other funders have more.",
+  "C-06": "Hebanam does not know the place “{requested}”. Use a country's full name, or England, Scotland, Wales or Northern Ireland.",
+  "C-08": "Read from the official page by our system on {readDate}. Nobody at Hebanam has checked it. Read who can apply on that page first.",
+  "C-09": "Hebanam looked through {n} open listings: {own} of its own, and {government} read on {readDate} from Grants.gov (United States), Find a grant (United Kingdom) and the EU Funding Portal (European Union). Other funders have more.",
   "C-10": "Not yet checked by a person. An AI assistant read the funder's own page on {readDate}. Confirm the deadline, amount and eligibility before you apply.",
   "C-11": "No listing has all of “{term}”. These are the closest.",
   "C-13": "Listings that match all of “{term}”: {n}. The others come close.",
@@ -36,7 +36,7 @@ export const WORDS = {
   "C-14": "It opens on {date}.",
   "C-15": "It opens in {month}.",
   "C-16": "It may be open now. The funder said {month}.",
-  "C-07": "None of Posivio's {n} open listings is open to {who} in {country}. Other funders have more.",
+  "C-07": "None of Hebanam's {n} open listings is open to {who} in {country}. Other funders have more.",
 } as const;
 
 /** Why a listing fits, in the website's words. match-test.mjs checks that they are the same. */
@@ -60,9 +60,9 @@ export const REASONS = {
 /** The request that also searches the web. A person chooses it. It is the same as on the website. */
 export const REQUEST = `Find funding I can apply for.
 
-1. If you have Posivio, use its find_matches first. Ask me who is applying and where, if I haven't said.
-2. Then search the web for open calls that fit me and that Posivio doesn't have. Read each funder's own page. Leave out any that has closed, or that I can't apply for.
-3. List those apart, under "Not checked by Posivio". Give each one's link, deadline, amount and who can apply. Say so when you can't find one of these.
+1. If you have Hebanam, use its find_matches first. Ask me who is applying and where, if I haven't said.
+2. Then search the web for open calls that fit me and that Hebanam doesn't have. Read each funder's own page. Leave out any that has closed, or that I can't apply for.
+3. List those apart, under "Not checked by Hebanam". Give each one's link, deadline, amount and who can apply. Say so when you can't find one of these.
 
 If you can't search the web, tell me.`;
 

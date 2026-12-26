@@ -1,6 +1,6 @@
 # Launch checklist
 
-What is left before people are sent to Posivio, in order. Tick each line as you go.
+What is left before people are sent to Hebanam, in order. Tick each line as you go.
 
 ## 1. Put the new version online
 
@@ -10,7 +10,7 @@ Each later change needs a new deploy. One deploy updates the website, the connec
 
 ## 2. Try the install steps
 
-On the homepage, each logo opens a window that says how to add Posivio to that assistant. Nobody has followed these steps on a real account. Do this before launch, because a wrong step here loses the visitor.
+On the homepage, each logo opens a window that says how to add Hebanam to that assistant. Nobody has followed these steps on a real account. Do this before launch, because a wrong step here loses the visitor.
 
 For each assistant, click its logo and do exactly what the window says. Then ask: **"Find leadership fellowships and tell me when they close."**
 

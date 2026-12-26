@@ -13,7 +13,7 @@ const repo = fileURLToPath(new URL("../../", import.meta.url)), json = (file) =>
 const plain = (html) => html.replace(/<(style|script)[\s\S]*?<\/\1>/g, " ").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 async function build(change, use) {
-  const dir = mkdtempSync(join(tmpdir(), "posivio-site-"));
+  const dir = mkdtempSync(join(tmpdir(), "hebanam-site-"));
   try {
     for (const part of ["data", "project/design/system", "website"]) cpSync(join(repo, part), join(dir, part), { recursive: true, verbatimSymlinks: true, filter: (f) => !/website\/(out|\.next)$/.test(f) });
     const file = join(dir, "data/opportunities.json"), data = JSON.parse(readFileSync(file, "utf8")), text = change(data);

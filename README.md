@@ -1,4 +1,4 @@
-# Posivio
+# Hebanam
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-orange.svg)](https://modelcontextprotocol.io)
@@ -35,8 +35,8 @@ a Claude Code / Cursor stdio server, and (Phase 2) connectors for ChatGPT and Ge
 | `refresh_data` | Pull the latest dataset from the repo |
 
 `find_funding` is a request that people pick for themselves. It asks the assistant to look in
-Posivio first, then to search the web and keep what it finds apart, as "Not checked by Posivio".
-Posivio itself never searches the web.
+Hebanam first, then to search the web and keep what it finds apart, as "Not checked by Hebanam".
+Hebanam itself never searches the web.
 
 ## Quick start
 
@@ -54,7 +54,7 @@ npm run build
 Then add to your MCP client (example for Claude Code):
 
 ```bash
-claude mcp add posivio -- node "$PWD/server/build/index.js"
+claude mcp add hebanam -- node "$PWD/server/build/index.js"
 ```
 
 ### Install in Claude Desktop (`.mcpb` extension)
@@ -62,7 +62,7 @@ claude mcp add posivio -- node "$PWD/server/build/index.js"
 ```bash
 cd server
 npm run build
-npx @anthropic-ai/mcpb pack   # produces posivio.mcpb
+npx @anthropic-ai/mcpb pack   # produces hebanam.mcpb
 ```
 
 Double-click the `.mcpb` file, or add it via Claude Desktop → Settings → Extensions.

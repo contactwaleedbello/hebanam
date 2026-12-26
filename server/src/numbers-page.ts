@@ -1,11 +1,11 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { RequestHandler } from "express";
-import type { PosivioAuthProvider } from "./auth.js";
+import type { HebanamAuthProvider } from "./auth.js";
 import { limiter } from "./limiter.js";
 import { ASSISTANTS, FROM_PAGES, type Numbers } from "./numbers.js";
 
 export const NAMES: Record<string, string> = { claude: "Claude", chatgpt: "ChatGPT", gemini: "Gemini", "claude-code": "Claude Code", cursor: "Cursor", other: "Other" };
-const RELEASES = "https://api.github.com/repos/contactwaleedbello/posivio/releases?per_page=100";
+const RELEASES = "https://api.github.com/repos/contactwaleedbello/hebanam/releases?per_page=100";
 const MIN_PASSWORD = 12;
 
 /** Takes one word from one of our own pages. It always answers the same, so it tells nobody what was counted. */
@@ -37,7 +37,7 @@ export const downloads = (() => {
   return async (): Promise<number | undefined> => {
     if (known && Date.now() - known.at < 60 * 60 * 1000) return known.n;
     try {
-      const answer = await fetch(RELEASES, { headers: { "User-Agent": "posivio" }, signal: AbortSignal.timeout(3_000) });
+      const answer = await fetch(RELEASES, { headers: { "User-Agent": "hebanam" }, signal: AbortSignal.timeout(3_000) });
       const releases = (await answer.json()) as { assets: { download_count: number }[] }[];
       known = { n: releases.flatMap((r) => r.assets).reduce((sum, a) => sum + a.download_count, 0), at: Date.now() };
     } catch {
@@ -48,9 +48,9 @@ export const downloads = (() => {
 })();
 
 /** The owner's page, behind a password. It has more than the public one: how assistants are used, and what finds nothing. */
-export function numbersPage(numbers: Numbers, provider: PosivioAuthProvider, password = ""): RequestHandler {
+export function numbersPage(numbers: Numbers, provider: HebanamAuthProvider, password = ""): RequestHandler {
   const limit = limiter(20);
-  const page = (body: string) => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Numbers · Posivio</title><style>${CSS}</style></head><body><main>${body}</main></body></html>`;
+  const page = (body: string) => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Numbers · Hebanam</title><style>${CSS}</style></head><body><main>${body}</main></body></html>`;
 
   return async (req, res) => {
     res.set({
@@ -71,7 +71,7 @@ export function numbersPage(numbers: Numbers, provider: PosivioAuthProvider, pas
     const right = !!given && timingSafeEqual(hash(Buffer.from(given, "base64").toString().replace(/^[^:]*:/, "")), hash(password)); // any user name will do
     if (!right) {
       if (given) limit.spend(req);
-      res.status(401).set("WWW-Authenticate", 'Basic realm="Posivio numbers", charset="UTF-8"').send(page("<h1>Numbers</h1><p>Enter the password to see them.</p>"));
+      res.status(401).set("WWW-Authenticate", 'Basic realm="Hebanam numbers", charset="UTF-8"').send(page("<h1>Numbers</h1><p>Enter the password to see them.</p>"));
       return;
     }
 

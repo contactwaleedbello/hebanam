@@ -1,16 +1,17 @@
 // Every word on the site, except the labels on the numbers: those are in server/src/public-numbers.ts. Keep it short: one idea in a sentence, and no sentence that repeats another.
-export const ENDPOINT = "https://posivio.fly.dev/mcp";
-export const REPO = "https://github.com/contactwaleedbello/posivio";
+export const ENDPOINT = "https://hebanam.fly.dev/mcp";
+export const REPO = "https://github.com/contactwaleedbello/hebanam";
 
 export const copy = {
-  brand: "Posivio",
+  brand: "Hebanam",
   skip: "Skip to content",
+  moved: "Posivio is now Hebanam.", // only for someone who followed the old address
   footer: "Check the funder's page before you apply.",
   source: "Source code",
   privacy: "Privacy",
 
   // Home
-  homeTitle: "Posivio: ask your AI for funding",
+  homeTitle: "Hebanam: ask your AI for funding",
   headline: "Ask your AI for funding.",
   lede: ["One free link gives it ", " grants, fellowships and more."],
   worksWith: "Works with",
@@ -38,7 +39,7 @@ export const copy = {
   deck: ["mo-ibrahim-leadership-fellowship", "global-innovation-fund", "music-export-growth-scheme", "global-greengrants-fund"],
 
   // Copy
-  linkName: "Posivio link",
+  linkName: "Hebanam link",
   copyLink: "Copy link",
   copy: "Copy",
   copyCommand: "Copy command",
@@ -46,7 +47,7 @@ export const copy = {
   copyFailed: "Press Ctrl+C or ⌘C to copy.",
 
   // Search
-  searchTitle: "Find funding · Posivio",
+  searchTitle: "Find funding · Hebanam",
   searchHeading: "Find funding",
   searchLabel: "Search funding",
   searchHint: "Try health, Kenya or PhD",
@@ -112,9 +113,9 @@ export const copy = {
   // server/src/words.ts has the same words. server/match-test.mjs checks it.
   request: `Find funding I can apply for.
 
-1. If you have Posivio, use its find_matches first. Ask me who is applying and where, if I haven't said.
-2. Then search the web for open calls that fit me and that Posivio doesn't have. Read each funder's own page. Leave out any that has closed, or that I can't apply for.
-3. List those apart, under "Not checked by Posivio". Give each one's link, deadline, amount and who can apply. Say so when you can't find one of these.
+1. If you have Hebanam, use its find_matches first. Ask me who is applying and where, if I haven't said.
+2. Then search the web for open calls that fit me and that Hebanam doesn't have. Read each funder's own page. Leave out any that has closed, or that I can't apply for.
+3. List those apart, under "Not checked by Hebanam". Give each one's link, deadline, amount and who can apply. Say so when you can't find one of these.
 
 If you can't search the web, tell me.`,
   // Why a listing is there: "For nonprofits in Kenya".
@@ -167,18 +168,18 @@ If you can't search the web, tell me.`,
 
   // Numbers
   numbers: "Numbers",
-  numbersTitle: "Numbers · Posivio",
-  numbersAbout: "How many people use Posivio, day by day.",
+  numbersTitle: "Numbers · Hebanam",
+  numbersAbout: "How many people use Hebanam, day by day.",
 
   // Privacy
-  privacyTitle: "Privacy · Posivio",
+  privacyTitle: "Privacy · Hebanam",
   privacyText: [
     "We count visits, copies and searches to learn what to improve. Anyone can see the totals.",
     "We don't record who you are or what you type.",
     "If you answer our five questions, your answers stay in your browser. We only count that someone finished them. “Forget me” deletes them.",
     "If you use your CV, your browser reads it, and we never get it. If you type your website, our server reads it once to suggest your answers. We don't keep the address or what it says. We only count that one was used.",
     "Your browser remembers the day of your last visit, so we can count people who come back. That note stays with you.",
-    "When your assistant asks Posivio something, we count it and note the day. We don't keep the question.",
+    "When your assistant asks Hebanam something, we count it and note the day. We don't keep the question.",
   ],
   counted: "Your visits are counted.",
   notCounted: "Your visits are not counted.",
@@ -186,7 +187,7 @@ If you can't search the web, tell me.`,
   stopCounting: "Stop counting me",
   startCounting: "Count me again",
 
-  missingTitle: "Page not found · Posivio",
+  missingTitle: "Page not found · Hebanam",
   missing: "This page doesn't exist.",
 };
 
@@ -197,13 +198,13 @@ const encoded = encodeURIComponent;
 // How each assistant takes the link. `ready` means that it opens with the link already filled in.
 export const ASSISTANTS = [
   { id: "claude", name: "Claude", ready: true, how: "The link is already filled in. Just confirm.",
-    open: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Posivio&connectorUrl=${encoded(ENDPOINT)}` },
+    open: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Hebanam&connectorUrl=${encoded(ENDPOINT)}` },
   { id: "chatgpt", name: "ChatGPT", how: "Select +, then Add custom MCP server. Paste the link.", limit: "Not available on every plan.",
     open: "https://chatgpt.com/plugins" },
   { id: "gemini", name: "Gemini", how: "In Settings, open Connected Apps. Paste the link under Custom apps.", limit: "On the web, in the US, 18 and over.",
     open: "https://gemini.google.com/" },
   { id: "claude-code", name: "Claude Code", how: "Run this in your terminal. Then type /mcp to sign in.",
-    command: `claude mcp add --transport http posivio ${ENDPOINT}` },
+    command: `claude mcp add --transport http hebanam ${ENDPOINT}` },
   { id: "cursor", name: "Cursor", ready: true, how: "The link is already filled in. Just confirm.", limit: "You need the Cursor app.",
-    open: `cursor://anysphere.cursor-deeplink/mcp/install?name=posivio&config=${encoded(Buffer.from(JSON.stringify({ url: ENDPOINT })).toString("base64"))}` },
+    open: `cursor://anysphere.cursor-deeplink/mcp/install?name=hebanam&config=${encoded(Buffer.from(JSON.stringify({ url: ENDPOINT })).toString("base64"))}` },
 ];

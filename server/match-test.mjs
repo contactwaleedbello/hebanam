@@ -33,7 +33,7 @@ pass("a place is known by the names people use, and never guessed");
 
 /** What an assistant sees when it uses the connector with these listings. */
 async function open(listings) {
-  const counted = [], server = new McpServer({ name: "posivio", version: "0" }), client = new Client({ name: "match-test", version: "0" }), [a, b] = InMemoryTransport.createLinkedPair();
+  const counted = [], server = new McpServer({ name: "hebanam", version: "0" }), client = new Client({ name: "match-test", version: "0" }), [a, b] = InMemoryTransport.createLinkedPair();
   registerReadTools(server, () => listings, (what) => counted.push(what)); await Promise.all([server.connect(a), client.connect(b)]);
   const find = async (args) => { const r = await client.callTool({ name: "find_matches", arguments: args }), text = r.content[0].text; return { text, error: !!r.isError, ids: [...text.matchAll(/^ {4}id: (.+)$/gm)].map((m) => m[1]), fits: [...text.matchAll(/^ {4}fits: (.+)$/gm)].map((m) => m[1]) }; };
   return { client, find, counted };

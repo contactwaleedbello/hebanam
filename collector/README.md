@@ -1,6 +1,6 @@
-# Posivio Collector
+# Hebanam Collector
 
-The ingestion pipeline that grows the Posivio dataset from the internet. It's a
+The ingestion pipeline that grows the Hebanam dataset from the internet. It's a
 **separate** program from the MCP server: you run it (or schedule it), it fetches
 opportunities and merges them into `data/opportunities.json`, and the MCP server
 reads the refreshed dataset.

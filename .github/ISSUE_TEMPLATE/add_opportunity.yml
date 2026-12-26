@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing to Posivio! Fill this out and a maintainer will add it to `data/opportunities.json` — or open a pull request yourself (see [CONTRIBUTING.md](https://github.com/contactwaleedbello/posivio/blob/main/CONTRIBUTING.md)).
+        Thanks for contributing to Hebanam! Fill this out and a maintainer will add it to `data/opportunities.json` — or open a pull request yourself (see [CONTRIBUTING.md](https://github.com/contactwaleedbello/hebanam/blob/main/CONTRIBUTING.md)).
   - type: input
     id: title
     attributes:

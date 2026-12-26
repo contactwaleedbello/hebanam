@@ -1,4 +1,4 @@
-# Contributing to Posivio
+# Contributing to Hebanam
 
 Thanks for helping non-profits find funding and development opportunities! 🎉
 
@@ -70,7 +70,7 @@ entry looks like this:
 - **`opens`** is when applications open, if that is still to come: `YYYY-MM-DD`, or `YYYY-MM` if the funder gives only the month. Set `status` to `upcoming` too. On that day the listing becomes open by itself. With only a month, it says that it may be open. Leave `opens` out if the funder gives neither.
 - **`application_link`** must be the official portal (not a blog or news article).
 - **`source`** is where you found it (official site preferred).
-- **`added_by`** is `null` if a person read the funder's page. Use `"assistant"` if an AI assistant read it, so that Posivio can say so.
+- **`added_by`** is `null` if a person read the funder's page. Use `"assistant"` if an AI assistant read it, so that Hebanam can say so.
 - Keep descriptions concise and eligibility as short bullet strings.
 
 ### How to submit
@@ -79,7 +79,7 @@ entry looks like this:
 2. Keep the file valid JSON (run `node -e "JSON.parse(require('fs').readFileSync('data/opportunities.json'))"` to check).
 3. Open a pull request with a short description of what you added and your source.
 
-You can also [open an issue](https://github.com/contactwaleedbello/posivio/issues/new)
+You can also [open an issue](https://github.com/contactwaleedbello/hebanam/issues/new)
 with the title "Add opportunity: <name>" and paste the details — a maintainer will
 add it.
 

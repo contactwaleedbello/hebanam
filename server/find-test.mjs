@@ -74,7 +74,7 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
 
   // One difference at a time. The first of each pair must win, though it comes second in the file.
   const health2 = { theme: ["health"] }, wins = (query, better, worse, why) => assert.deepEqual(ids([worse, better], query).ids, [better.id, worse.id], why);
-  wins("health grants", listing("ours", ngo, health2), listing("theirs", ngo, { ...health2, added_by: "government", deadline: day(9) }), "Posivio's own come before a government's");
+  wins("health grants", listing("ours", ngo, health2), listing("theirs", ngo, { ...health2, added_by: "government", deadline: day(9) }), "Hebanam's own come before a government's");
   wins("health grants", listing("africa", { ...ngo, where: ["Africa"] }, health2), listing("anywhere", ngo, health2), "what people in Africa can apply for comes first"); wins("health grants", listing("anywhere", ngo, health2), listing("france", { ...ngo, where: ["France"] }, health2));
   wins("health grants", listing("open", ngo, health2), listing("waiting", ngo, { ...health2, status: "upcoming" }), "one that nobody can start on yet comes later"); wins("health grants", listing("open", ngo, health2), listing("Health fund", ngo, { ...health2, status: "upcoming" }), "even with a better name");
   wins("health grants", listing("clinic", ngo, health2), listing("trial", { who: ["nonprofit", "researcher"], where: ["Worldwide"], research: true }, health2), "money for research comes later for everyone else");

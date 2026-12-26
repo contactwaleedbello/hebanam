@@ -81,7 +81,7 @@ export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}
   }
 
   results.sort((a, b) => {
-    // Posivio's own listings first. There are many more government grants.
+    // Hebanam's own listings first. There are many more government grants.
     const own = +(a.added_by === "government") - +(b.added_by === "government");
     if (own !== 0) return own;
     const pa = SCOPE_PRIORITY[a.scope] ?? 4;

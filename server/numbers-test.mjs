@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assistantOf } from "./build/numbers.js";
 
-const here = path.dirname(fileURLToPath(import.meta.url)), tmp = mkdtempSync(path.join(tmpdir(), "posivio-numbers-"));
+const here = path.dirname(fileURLToPath(import.meta.url)), tmp = mkdtempSync(path.join(tmpdir(), "hebanam-numbers-"));
 const port = await new Promise((done) => { const s = createServer().listen(0, "127.0.0.1", () => { const { port } = s.address(); s.close(() => done(port)); }); });
 const base = `http://127.0.0.1:${port}`, PASSWORD = "a long enough password", PERSON = "Mozilla/5.0 (Windows NT 10.0) Chrome/140.0 Safari/537.36";
 const pass = (label) => console.log(`ok - ${label}`), wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -62,7 +62,7 @@ try {
   await ask({ access_token: "wrong" }, "search_opportunities"); await ask(claude.tokens, "search_opportunities", { limit: 900 }); await ask(claude.tokens, "no_such_tool");
   r = await rows();
   assert.deepEqual([r.a.Connections, r.a["In use"], r.a["Matches for a person"], r.a["Matches with nothing that fits"], r.a.Searches, r.a["Listings read"], r.a["Tips given"]].map((x) => x[0]), ["2", "1", "1", "0", "2", "1", "1"]);
-  assert.deepEqual([["Claude", "claude"], ["Claude Code (posivio)", "claude-code"], ["ChatGPT", "chatgpt"], ["Google Gemini", "gemini"], ["Cursor", "cursor"], ["Something", "other"]].map(([client_name]) => assistantOf({ client_name })), ["claude", "claude-code", "chatgpt", "gemini", "cursor", "other"]);
+  assert.deepEqual([["Claude", "claude"], ["Claude Code (hebanam)", "claude-code"], ["ChatGPT", "chatgpt"], ["Google Gemini", "gemini"], ["Cursor", "cursor"], ["Something", "other"]].map(([client_name]) => assistantOf({ client_name })), ["claude", "claude-code", "chatgpt", "gemini", "cursor", "other"]);
   assert.equal(assistantOf({ redirect_uris: ["https://chatgpt.com/connector_platform_oauth_redirect"] }), "chatgpt"); assert.equal(assistantOf(undefined), "other");
   pass("connections and answers are counted, and questions that got no answer are not");
 
