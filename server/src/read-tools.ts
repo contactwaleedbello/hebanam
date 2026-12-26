@@ -94,7 +94,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       title: "Find what fits an applicant",
       description:
         "Find open fellowships, grants, internships, seminars and events that one applicant can apply for. " +
-        "It leaves out every listing that rules the applicant out, by who can apply or where, and puts the closest fit first. " +
+        "It leaves out every listing that rules the applicant out, by who can apply or where, and puts the closest fit first. Grants that pay for research come last, unless the applicant is a researcher. " +
         "Each result says why it fits, or what the listing does not state. " +
         "Use it when someone asks what they are eligible for, or wants funding for themselves or their organisation. " +
         "It covers the listings that Posivio holds: its own, and where the server reads them each day, open grants from the United States and United Kingdom governments and the European Union.",
@@ -160,7 +160,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       title: "Search opportunities",
       description:
         "Look up Posivio's fellowships, grants, internships, seminars and events by words, type, country, theme or deadline. " +
-        "With words, the closest fit comes first, and what people in Africa can apply for comes before the rest unless the words name another place. It reads a subject, a place, a kind of applicant and a kind of funding, such as 'health grants for NGOs in Kenya', and says so when nothing has all of them. " +
+        "With words, the closest fit comes first, and what people in Africa can apply for comes before the rest unless the words name another place. It reads a subject, a place, a kind of applicant and a kind of funding, such as 'health grants for NGOs in Kenya' or 'embassy grants in Ghana', and says so when nothing has all of them. Grants that pay for research come last, unless the words ask for research. " +
         "Without words, results come in priority order: global → africa → thematic → country → unknown, so a user is never limited to their own country. " +
         "To check what one applicant can apply for, find_matches is more exact. " +
         "Scope 'unknown' means Posivio could not tell from the listing who can apply: tell the user to check before applying. " +

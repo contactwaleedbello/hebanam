@@ -170,12 +170,13 @@
       "application_link": "https://foreign.fulbrightonline.org/",
       "funding_amount": "Tuition + stipend + health insurance",
       "tips": [
-        "Apply through your home country's Fulbright Commission; deadlines vary by country."
+        "Apply through your home country's Fulbright Commission, or the US embassy if there isn't one; deadlines vary by country."
       ],
       "tags": [
         "usa",
         "graduate",
-        "research"
+        "research",
+        "embassy"
       ],
       "source": "https://foreign.fulbrightonline.org/",
       "added_by": null,
@@ -14752,6 +14753,1001 @@
           "Africa"
         ],
         "research": true
+      }
+    },
+    {
+      "id": "wanep-denmark-women-youth-peace-2027",
+      "title": "Women, Youth, Peace and Security Grants (Denmark and WANEP)",
+      "type": "grant",
+      "organization": "West Africa Network for Peacebuilding, funded by the Government of Denmark",
+      "scope": "unknown",
+      "country": null,
+      "region": "Eight countries in West Africa",
+      "theme": [
+        "rights",
+        "leadership",
+        "community"
+      ],
+      "category": "peacebuilding grant",
+      "description": "Danish money for groups that prevent conflict in border communities and give women and young people a real say in peace. The first step is a short concept note. Projects last 12 to 24 months.",
+      "eligibility": [
+        "A civil society organisation, not an individual",
+        "Work in Benin, Burkina Faso, Côte d'Ivoire, Ghana, Mali, Niger, Nigeria or Togo",
+        "In Burkina Faso, Mali and Niger: only the southern border areas",
+        "One application per organisation, alone or with partners"
+      ],
+      "deadline": "2027-01-12",
+      "application_link": "https://gms.wanepsystems.net/",
+      "funding_amount": "DKK 500,000 to 5 million",
+      "tips": [
+        "Local groups can ask for up to DKK 1 million, NGOs for 1 to 3 million, and regional groups for 3 to 5 million.",
+        "Register on the website first. Applications by email don't count.",
+        "Give your budget in Danish kroner and your own currency."
+      ],
+      "tags": [
+        "embassy",
+        "peacebuilding",
+        "women",
+        "youth",
+        "conflict",
+        "grassroots",
+        "west africa"
+      ],
+      "source": "https://gms.wanepsystems.net/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Benin",
+          "Burkina Faso",
+          "Côte d'Ivoire",
+          "Ghana",
+          "Mali",
+          "Niger",
+          "Nigeria",
+          "Togo"
+        ]
+      }
+    },
+    {
+      "id": "swiss-embassy-small-action-fund-2027",
+      "title": "Swiss Embassy Small Action Fund 2027",
+      "type": "grant",
+      "organization": "Embassy of Switzerland to India and Bhutan",
+      "scope": "unknown",
+      "country": null,
+      "region": "India and Bhutan",
+      "theme": [
+        "community",
+        "rights",
+        "climate"
+      ],
+      "category": "small grant",
+      "description": "Small grants for training, workshops and other short projects on peace, human rights, inclusion, poverty or the environment. The work must finish by the end of October 2027.",
+      "eligibility": [
+        "A civil society organisation in India or Bhutan",
+        "Not funded by the embassy last year",
+        "Not only for salaries or supplies"
+      ],
+      "deadline": "2027-02-01",
+      "application_link": "https://www.schweiz-indien.eda.admin.ch/en/call-for-small-action-funds-2027",
+      "funding_amount": "CHF 3,000 to 5,000",
+      "tips": [
+        "Use the embassy's own template and send it by email.",
+        "New ideas and green projects are welcome."
+      ],
+      "tags": [
+        "embassy",
+        "small grants",
+        "peace",
+        "gender",
+        "migration",
+        "environment",
+        "poverty"
+      ],
+      "source": "https://www.schweiz-indien.eda.admin.ch/en/call-for-small-action-funds-2027",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "India",
+          "Bhutan"
+        ]
+      }
+    },
+    {
+      "id": "canada-fund-for-local-initiatives-2027",
+      "title": "Canada Fund for Local Initiatives 2027",
+      "type": "grant",
+      "organization": "Government of Canada, through its embassies and high commissions",
+      "scope": "unknown",
+      "country": null,
+      "region": "More than 100 countries",
+      "theme": [
+        "community",
+        "rights",
+        "climate"
+      ],
+      "category": "small grant",
+      "description": "Small grants for local groups, picked by the Canadian embassy or high commission in each country. They pay for work on women's rights, democracy, peace, jobs, climate, health and education.",
+      "eligibility": [
+        "A local nonprofit, community group or academic institution",
+        "International groups and public bodies can apply too, but most of the money goes to local groups",
+        "Your country is on Canada's list"
+      ],
+      "deadline": null,
+      "application_link": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/index.aspx?lang=eng",
+      "funding_amount": "CAD 31,000 on average",
+      "tips": [
+        "Each country has its own call, and some skip a year. In 2026, most closed in March, April or May.",
+        "Open the page and find your country in the table."
+      ],
+      "tags": [
+        "embassy",
+        "small grants",
+        "women",
+        "gender equality",
+        "human rights",
+        "democracy",
+        "peace",
+        "environment",
+        "grassroots"
+      ],
+      "source": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/index.aspx?lang=eng",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Albania",
+          "Algeria",
+          "Angola",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Belize",
+          "Benin",
+          "Bhutan",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Burkina Faso",
+          "Burundi",
+          "Cambodia",
+          "Cape Verde",
+          "China",
+          "Colombia",
+          "Costa Rica",
+          "Côte d'Ivoire",
+          "Cuba",
+          "Democratic Republic of the Congo",
+          "Djibouti",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Eswatini",
+          "Ethiopia",
+          "Fiji",
+          "Gambia",
+          "Georgia",
+          "Ghana",
+          "Grenada",
+          "Guatemala",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guyana",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Jamaica",
+          "Jordan",
+          "Kazakhstan",
+          "Kiribati",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lesotho",
+          "Liberia",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Marshall Islands",
+          "Mauritania",
+          "Mauritius",
+          "Mexico",
+          "Micronesia",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Namibia",
+          "Nauru",
+          "Nepal",
+          "Nicaragua",
+          "North Macedonia",
+          "Pakistan",
+          "Palau",
+          "Palestine",
+          "Panama",
+          "Paraguay",
+          "Philippines",
+          "Republic of the Congo",
+          "Rwanda",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Samoa",
+          "São Tomé and Príncipe",
+          "Senegal",
+          "Serbia",
+          "Sierra Leone",
+          "South Africa",
+          "South Sudan",
+          "Sudan",
+          "Suriname",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Timor-Leste",
+          "Togo",
+          "Tonga",
+          "Türkiye",
+          "Turkmenistan",
+          "Tuvalu",
+          "Ukraine",
+          "Uzbekistan",
+          "Venezuela",
+          "Vietnam",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "new-zealand-high-commission-fund-2027",
+      "title": "New Zealand High Commission Fund",
+      "type": "grant",
+      "organization": "New Zealand High Commission, Pretoria",
+      "scope": "unknown",
+      "country": null,
+      "region": "Twelve countries in Southern Africa and Tanzania",
+      "theme": [
+        "community",
+        "rights",
+        "climate"
+      ],
+      "category": "small grant",
+      "description": "Money for small, short projects that teach skills in local communities. The last round chose work that supports women, ends gender-based violence, helps young people earn, or helps people cope with climate change.",
+      "eligibility": [
+        "A community group, registered NGO, school, local government agency, or a women's or small business association",
+        "Work in South Africa, Angola, Botswana, Eswatini, Lesotho, Malawi, Mauritius, Mozambique, Namibia, Tanzania, Zambia or Zimbabwe"
+      ],
+      "deadline": null,
+      "application_link": "https://www.mfat.govt.nz/en/countries-and-regions/africa/south-africa/new-zealand-high-commission-to-south-africa/new-zealand-high-commission-fund",
+      "funding_amount": "Up to NZ$50,000",
+      "tips": [
+        "The 2026 round has closed. They expect the next one in late 2027.",
+        "It starts with a short online form."
+      ],
+      "tags": [
+        "embassy",
+        "high commission",
+        "small grants",
+        "women",
+        "gender-based violence",
+        "youth",
+        "livelihoods",
+        "climate"
+      ],
+      "source": "https://www.mfat.govt.nz/en/countries-and-regions/africa/south-africa/new-zealand-high-commission-to-south-africa/new-zealand-high-commission-fund",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "South Africa",
+          "Angola",
+          "Botswana",
+          "Eswatini",
+          "Lesotho",
+          "Malawi",
+          "Mauritius",
+          "Mozambique",
+          "Namibia",
+          "Tanzania",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "stipendium-hungaricum-2027",
+      "title": "Stipendium Hungaricum Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Government of Hungary",
+      "scope": "unknown",
+      "country": null,
+      "region": "99 countries, 30 of them in Africa",
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study in Hungary for a bachelor's, master's or PhD, mostly in English. There are about 900 bachelor's and master's courses to pick from.",
+      "eligibility": [
+        "Your own government must nominate you, so your country has to be a partner",
+        "At least 18 years old on 31 August 2027",
+        "Not a Hungarian citizen",
+        "You meet the language and entry rules of the course"
+      ],
+      "deadline": "2027-02-01",
+      "application_link": "https://apply.stipendiumhungaricum.hu/",
+      "funding_amount": "Free tuition, medical insurance, a room or HUF 40,000 a month towards rent, and from HUF 43,700 a month to live on",
+      "tips": [
+        "You apply twice: on this website, and to the partner office in your own country. Some offices still close in January, so check yours today.",
+        "The monthly money doesn't cover all your costs. Plan to add some of your own."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "hungary"
+      ],
+      "source": "https://apply.stipendiumhungaricum.hu/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Albania",
+          "Algeria",
+          "Angola",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Belarus",
+          "Belize",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Brunei",
+          "Burkina Faso",
+          "Burundi",
+          "Cambodia",
+          "Cape Verde",
+          "Chad",
+          "Chile",
+          "China",
+          "Colombia",
+          "Costa Rica",
+          "Cuba",
+          "Democratic Republic of the Congo",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Eritrea",
+          "Ethiopia",
+          "Gambia",
+          "Georgia",
+          "Ghana",
+          "Guinea-Bissau",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Israel",
+          "Japan",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kosovo",
+          "Kyrgyzstan",
+          "Laos",
+          "Lebanon",
+          "Liberia",
+          "Libya",
+          "Madagascar",
+          "Malaysia",
+          "Maldives",
+          "Marshall Islands",
+          "Mauritius",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Morocco",
+          "Mozambique",
+          "Nigeria",
+          "North Macedonia",
+          "Oman",
+          "Pakistan",
+          "Palestine",
+          "Panama",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Russia",
+          "Rwanda",
+          "Saint Lucia",
+          "Serbia",
+          "Seychelles",
+          "Sierra Leone",
+          "Singapore",
+          "South Korea",
+          "Sri Lanka",
+          "Sudan",
+          "Syria",
+          "Taiwan",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Tunisia",
+          "Türkiye",
+          "Turkmenistan",
+          "Uganda",
+          "Ukraine",
+          "United Arab Emirates",
+          "Uruguay",
+          "Uzbekistan",
+          "Venezuela",
+          "Vietnam",
+          "Yemen"
+        ]
+      }
+    },
+    {
+      "id": "chinese-government-scholarship-south-africa-2027",
+      "title": "Chinese Government Scholarship 2027/2028 for South Africans",
+      "type": "fellowship",
+      "organization": "Government of China, with South Africa's Department of Higher Education and Training",
+      "scope": "country",
+      "country": "South Africa",
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study in China from September 2027 for a bachelor's, master's or PhD, or learn Chinese. South Africa's government picks the names and sends them to the Chinese embassy.",
+      "eligibility": [
+        "A South African citizen in good health",
+        "An average of at least 60%",
+        "Under 25 for a bachelor's, under 35 for a master's, under 40 for a PhD",
+        "For a bachelor's, you already speak Chinese at HSK level 3"
+      ],
+      "deadline": "2027-01-15",
+      "application_link": "https://www.internationalscholarships.dhet.gov.za/index.php/scholarships/undergraduate-scholarships/384-china-chinese-government-scholarship-2027-28",
+      "funding_amount": "Tuition, housing, insurance, a return flight and CNY 2,500 to 3,500 a month",
+      "tips": [
+        "Aim for 6 January. The page gives 15 January, but says 6 January in one place.",
+        "Use agency number 7101 and programme category Type A. A wrong number means nobody reads your form.",
+        "You need a letter from a Chinese university first."
+      ],
+      "tags": [
+        "embassy",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "china",
+        "language",
+        "fully funded"
+      ],
+      "source": "https://www.internationalscholarships.dhet.gov.za/index.php/scholarships/undergraduate-scholarships/384-china-chinese-government-scholarship-2027-28",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "South Africa"
+        ]
+      }
+    },
+    {
+      "id": "chinese-government-scholarship-south-sudan-2027",
+      "title": "Chinese Government Scholarship 2027/2028 for South Sudanese",
+      "type": "fellowship",
+      "organization": "Embassy of China in South Sudan",
+      "scope": "country",
+      "country": "South Sudan",
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study at a university in China from September 2027. Apply online, then take paper copies to the Chinese embassy in Juba.",
+      "eligibility": [
+        "A citizen of South Sudan, living at home or abroad",
+        "A high school graduate or a university student",
+        "A letter from the Chinese university you want",
+        "For a bachelor's, a CSCA exam result"
+      ],
+      "deadline": "2027-02-05",
+      "application_link": "https://ss.china-embassy.gov.cn/eng/zytx/202611/t20261103_12052502.htm",
+      "funding_amount": "Tuition, housing, insurance and a living allowance, but not flights",
+      "tips": [
+        "Use agency number 7371 on the online form.",
+        "The next CSCA exam is on 23 and 24 January 2027.",
+        "Interviews are at the embassy in mid-February."
+      ],
+      "tags": [
+        "embassy",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "china"
+      ],
+      "source": "https://ss.china-embassy.gov.cn/eng/zytx/202611/t20261103_12052502.htm",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "South Sudan"
+        ]
+      }
+    },
+    {
+      "id": "chinese-government-scholarship-2027",
+      "title": "Chinese Government Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Government of China, through its embassies",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study at a university in China from September 2027. You apply online, then through the Chinese embassy or consulate in your home country.",
+      "eligibility": [
+        "Not a Chinese citizen",
+        "A letter from the Chinese university you want",
+        "For a bachelor's, a CSCA exam result"
+      ],
+      "deadline": null,
+      "application_link": "https://www.campuschina.org/",
+      "funding_amount": "Tuition, housing, insurance and a living allowance",
+      "tips": [
+        "Each country has its own closing date, often in January or February. Ask the Chinese embassy in your country now.",
+        "The embassy also gives you the agency number for the form.",
+        "Check the age limits too. For South Africans, it's under 25 for a bachelor's, 35 for a master's and 40 for a PhD."
+      ],
+      "tags": [
+        "embassy",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "china"
+      ],
+      "source": "https://ss.china-embassy.gov.cn/eng/zytx/202611/t20261103_12052502.htm",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "China",
+          "Hong Kong",
+          "Taiwan",
+          "South Africa",
+          "South Sudan",
+          "Kenya"
+        ]
+      }
+    },
+    {
+      "id": "india-africa-maitri-scholarship-2027",
+      "title": "India-Africa Maitri Scholarship 2027/2028",
+      "type": "fellowship",
+      "organization": "Indian Council for Cultural Relations, through Indian embassies",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study in India for a bachelor's, master's or PhD. The Indian embassy or high commission for your country picks who gets a place.",
+      "eligibility": [
+        "A citizen of an African country",
+        "Aged 18 to 40 for a bachelor's or master's, up to 50 for a PhD",
+        "School or university certificates in English, or translated",
+        "A valid passport"
+      ],
+      "deadline": null,
+      "application_link": "https://a2ascholarships.iccr.gov.in/",
+      "funding_amount": null,
+      "tips": [
+        "The 2027 dates aren't out yet. The last round ran from 27 February to 15 April 2026.",
+        "The age limits come from the notice for Uganda and Burundi. Check with the Indian embassy in your country."
+      ],
+      "tags": [
+        "embassy",
+        "high commission",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "india",
+        "africa"
+      ],
+      "source": "https://hcikampala.gov.in/public_files/assets/pdf/ICCR_SCHOALRSHIP_2026_2027_10_03_2026.pdf",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Africa"
+        ]
+      }
+    },
+    {
+      "id": "india-itec-training",
+      "title": "ITEC Training Courses in India",
+      "type": "seminar",
+      "organization": "Government of India, through its embassies",
+      "scope": "unknown",
+      "country": null,
+      "region": "153 countries, 54 of them in Africa",
+      "theme": [
+        "leadership",
+        "business",
+        "health",
+        "climate",
+        "food",
+        "science",
+        "education"
+      ],
+      "category": "training",
+      "description": "Free short courses in India, usually two weeks, for people already at work. Subjects change each month: public health, farming, green business, data, child care, enterprise and more.",
+      "eligibility": [
+        "Aged 25 to 45, with work experience",
+        "You work in government, a company, a university or a similar body",
+        "Your employer signs your form, and your government nominates you",
+        "Good enough English to follow the course"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.itecgoi.in/",
+      "funding_amount": "Flights, visa, course fees, a room and a daily allowance",
+      "tips": [
+        "Pick a course that starts at least 3 months from now. Forms should reach the Indian embassy that early.",
+        "Ask the Indian embassy which government office in your country signs the forms."
+      ],
+      "tags": [
+        "embassy",
+        "high commission",
+        "training",
+        "short courses",
+        "india",
+        "public health",
+        "agriculture",
+        "leadership",
+        "fully funded"
+      ],
+      "source": "https://www.itecgoi.in/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "Angola",
+          "Antigua and Barbuda",
+          "Argentina",
+          "Armenia",
+          "Azerbaijan",
+          "Bahamas",
+          "Bahrain",
+          "Bangladesh",
+          "Barbados",
+          "Belarus",
+          "Belize",
+          "Benin",
+          "Bhutan",
+          "Bolivia",
+          "Bosnia and Herzegovina",
+          "Botswana",
+          "Brazil",
+          "Brunei",
+          "Bulgaria",
+          "Burkina Faso",
+          "Burundi",
+          "Cambodia",
+          "Cameroon",
+          "Cape Verde",
+          "Central African Republic",
+          "Chad",
+          "Chile",
+          "Colombia",
+          "Comoros",
+          "Costa Rica",
+          "Côte d'Ivoire",
+          "Croatia",
+          "Cuba",
+          "Democratic Republic of the Congo",
+          "Djibouti",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "Egypt",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Eritrea",
+          "Eswatini",
+          "Ethiopia",
+          "Fiji",
+          "Gabon",
+          "Gambia",
+          "Georgia",
+          "Ghana",
+          "Grenada",
+          "Guatemala",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guyana",
+          "Haiti",
+          "Honduras",
+          "Hungary",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Jamaica",
+          "Jordan",
+          "Kazakhstan",
+          "Kenya",
+          "Kiribati",
+          "Kyrgyzstan",
+          "Laos",
+          "Latvia",
+          "Lebanon",
+          "Lesotho",
+          "Liberia",
+          "Libya",
+          "Lithuania",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Maldives",
+          "Mali",
+          "Marshall Islands",
+          "Mauritania",
+          "Mauritius",
+          "Mexico",
+          "Micronesia",
+          "Moldova",
+          "Mongolia",
+          "Montenegro",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Namibia",
+          "Nauru",
+          "Nepal",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "North Korea",
+          "North Macedonia",
+          "Oman",
+          "Palau",
+          "Palestine",
+          "Panama",
+          "Papua New Guinea",
+          "Paraguay",
+          "Peru",
+          "Philippines",
+          "Poland",
+          "Qatar",
+          "Republic of the Congo",
+          "Romania",
+          "Russia",
+          "Rwanda",
+          "Saint Kitts and Nevis",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Samoa",
+          "São Tomé and Príncipe",
+          "Senegal",
+          "Serbia",
+          "Seychelles",
+          "Sierra Leone",
+          "Slovakia",
+          "Solomon Islands",
+          "Somalia",
+          "South Africa",
+          "South Sudan",
+          "Sri Lanka",
+          "Sudan",
+          "Suriname",
+          "Syria",
+          "Tajikistan",
+          "Tanzania",
+          "Thailand",
+          "Timor-Leste",
+          "Togo",
+          "Tonga",
+          "Trinidad and Tobago",
+          "Tunisia",
+          "Türkiye",
+          "Turkmenistan",
+          "Tuvalu",
+          "Uganda",
+          "Ukraine",
+          "Uruguay",
+          "Uzbekistan",
+          "Vanuatu",
+          "Venezuela",
+          "Vietnam",
+          "Yemen",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "mext-scholarship-embassy-2028",
+      "title": "Japanese Government (MEXT) Scholarship",
+      "type": "fellowship",
+      "organization": "Government of Japan, through its embassies",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study in Japan for a bachelor's, a master's, a PhD or teacher training. The Japanese embassy in your country runs the exam and interview, and puts your name forward.",
+      "eligibility": [
+        "Citizens of any country except Japan",
+        "Under 25 for a bachelor's or college course",
+        "Under 35 for a master's, PhD or teacher training",
+        "For teacher training, five years as a teacher"
+      ],
+      "deadline": null,
+      "application_link": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+      "funding_amount": "Tuition, flights and ¥117,000 to ¥145,000 a month",
+      "tips": [
+        "Each embassy sets its own dates. Ask the Japanese embassy in your country when the next round opens.",
+        "Not every country has every type of place."
+      ],
+      "tags": [
+        "embassy",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "teachers",
+        "japan",
+        "fully funded"
+      ],
+      "source": "https://www.studyinjapan.go.jp/en/planning/scholarships/mext-scholarships/",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "Japan"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "taiwan-scholarship-2027",
+      "title": "Taiwan Scholarship 2027",
+      "type": "fellowship",
+      "organization": "Government of Taiwan, through its embassies and offices abroad",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study in Taiwan for a bachelor's, master's or PhD. You apply to the Taiwan embassy or office that covers your country, and separately to a university.",
+      "eligibility": [
+        "Not a citizen of Taiwan, mainland China, Hong Kong or Macao",
+        "You finished secondary school, with very good grades",
+        "For a course in Chinese, a TOCFL language certificate at level 3"
+      ],
+      "deadline": null,
+      "application_link": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=8",
+      "funding_amount": "NT$15,000 to 20,000 a month, and up to NT$40,000 a semester for tuition",
+      "tips": [
+        "The official page has no 2027 dates yet. Ask the Taiwan office for your country.",
+        "Citizens of Taiwan's allies, such as Eswatini, can get a bigger scholarship that includes flights."
+      ],
+      "tags": [
+        "embassy",
+        "scholarship",
+        "undergraduate",
+        "masters",
+        "phd",
+        "taiwan"
+      ],
+      "source": "https://taiwanscholarship.moe.gov.tw/web/pages.aspx?p=7",
+      "added_by": "assistant",
+      "added_at": "2026-12-26",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "Taiwan",
+          "China",
+          "Hong Kong"
+        ]
       }
     }
   ]
