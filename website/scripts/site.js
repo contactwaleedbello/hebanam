@@ -140,6 +140,9 @@ const offer = (box, describe) => {
   return clear;
 };
 
+// What the button under a list says. Grants for research wait behind it, because few people here can use them.
+const moreWord = (labs) => (labs ? fill(labs === 1 ? words.moreLab : words.moreLabs, { n: labs }) : words.more);
+
 // Five questions, and the listings that fit. The answers stay in this browser, under one name, until someone clears them.
 const ask = $("#ask");
 if (ask) {
@@ -163,8 +166,8 @@ if (ask) {
     li.append($("a", m.l.row).cloneNode(true), org, why, amount, day);
     return li;
   };
-  let found = [], shown = 0;
-  const showMore = (n) => { cards.append(...found.slice(shown, shown + n).map(card)); shown += n; moreFits.hidden = shown >= found.length; };
+  let found = [], shown = 0, end = 0; // the grants for research come after `end`
+  const showMore = (n) => { const to = Math.min(shown + n, end); cards.append(...found.slice(shown, to).map(card)); shown = to; moreFits.hidden = shown >= found.length; moreFits.textContent = moreWord(shown < end ? 0 : found.length - end); };
 
   // "": nobody has answered. "asking": a question is open. "known": the listings that fit.
   const state = (to) => { main.dataset.you = to; list.hidden = to !== "known"; close.hidden = to !== "asking"; };
@@ -176,7 +179,7 @@ if (ask) {
     if (mine !== turn) return;
     list.classList.remove("wait");
     found = matches(listings(), { ...answers(), groups: place.selectedOptions[0]?.dataset.in?.split("|") ?? [] }, today);
-    shown = 0; cards.replaceChildren(); showMore(3); $("#you-none").hidden = found.length > 0; $("#you-close").hidden = !found.some((m) => m.misses);
+    shown = 0; end = beforeLabs(found, answers().who); cards.replaceChildren(); showMore(3); $("#you-none").hidden = found.length > 0; $("#you-close").hidden = !found.some((m) => m.misses);
   };
   const step = (i) => {
     turn++; government();
@@ -238,7 +241,7 @@ if (ask) {
     return lines.filter(Boolean).map((line) => line.replace(/\.?$/, ".")).join(" ");
   };
   const fresh = offer($("#beyond"), () => []);
-  moreFits.addEventListener("click", () => { const at = shown; showMore(6); $("a", cards.children[at]).focus(); });
+  moreFits.addEventListener("click", () => { const at = shown; if (at >= end) end = found.length; showMore(6); $("a", cards.children[at]).focus(); });
   $("#change").addEventListener("click", () => { sure = []; step(1); });
   $("#forget").addEventListener("click", forget);
   const you = kept(); if (you) { put(you); know(); } else state("");
@@ -258,7 +261,7 @@ if (results) {
   for (const { place, groups: names } of places) for (const name of names) (groups[name] ??= []).push(place);
   // Our list is only a part of what exists. When it has little or nothing that fits, the search can go on elsewhere.
   const wider = $("#beyond-search"), unsaid = offer(wider, () => [fill(words.lookingFor, { term: q.value.trim() })]);
-  let every = false, all = false, last, shown = STEP, timer, matched = false, counted, settled;
+  let every = false, all = false, last, shown = STEP, total = 0, research = false, timer, matched = false, counted, settled;
   // A search counts once it has settled, not at each letter.
   const settle = () => { clearTimeout(settled); const term = asWords(q.value); if (term.length < 4 || term === counted) return; counted = term; report("search"); if (!matched) report("search-none"); };
   const draw = () => {
@@ -266,17 +269,18 @@ if (results) {
     main.dataset.view = start ? "start" : "results"; clear.hidden = !q.value;
     if (!start && !every) { every = true; government().then(() => { all = true; const had = new Set(rows.map((l) => l.row)); $$("li", results).filter((r) => !had.has(r)).forEach(enter); draw(); }); }
     if (start) { count.textContent = ""; more.hidden = true; return; }
-    const { list, near, sure, open } = lookUp(rows, term, { places, groups, you: kept() }, today);
+    const { list: useful, labs, near, sure, open } = lookUp(rows, term, { places, groups, you: kept() }, today);
+    const list = research ? [...useful, ...labs] : useful, n = research && !near ? open + labs.length : open; total = list.length;
     for (const { row } of rows) row.hidden = true;
     list.forEach(({ row }, i) => { row.hidden = i >= shown; }); results.prepend(...list.map((l) => l.row));
-    count.textContent = fill(near ? (open === 1 ? words.countFewOne : words.countFew) : open === 1 ? words.countOne : open ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n: open, term });
-    more.hidden = shown >= list.length; matched = sure;
+    count.textContent = fill(near ? (n === 1 ? words.countFewOne : words.countFew) : n === 1 ? words.countOne : n ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n, term });
+    const left = shown < total || research ? 0 : labs.length; more.hidden = shown >= total && !left; more.textContent = moreWord(left); matched = sure;
     wider.hidden = !all || (sure && open > 0 && !near); if (term !== last) unsaid(); last = term;
   };
   // The address holds the search, so it can be shared, and Back works.
-  const read = () => { q.value = new URLSearchParams(location.search).get("q") ?? ""; shown = STEP; draw(); };
+  const read = () => { q.value = new URLSearchParams(location.search).get("q") ?? ""; shown = STEP; research = false; draw(); };
   const search = () => {
-    clearTimeout(timer); shown = STEP; draw();
+    clearTimeout(timer); shown = STEP; research = false; draw();
     const term = q.value.trim(), next = term.length < 2 ? location.pathname : `?${new URLSearchParams({ q: term })}`, was = new URLSearchParams(location.search).get("q");
     clearTimeout(settled); settled = setTimeout(settle, 1500);
     if (next !== (location.search || location.pathname)) history[was ? "replaceState" : "pushState"](null, "", next);
@@ -284,7 +288,7 @@ if (results) {
   q.addEventListener("input", () => { clear.hidden = !q.value; clearTimeout(timer); timer = setTimeout(search, 120); });
   q.form.addEventListener("submit", (e) => { e.preventDefault(); search(); if (matchMedia("(pointer: coarse)").matches) q.blur(); }); // puts a phone's keyboard away
   clear.addEventListener("click", () => { q.value = ""; search(); q.focus(); });
-  more.addEventListener("click", () => { const next = shown; shown += STEP; draw(); $$("li", results)[next]?.querySelector("a").focus(); });
+  more.addEventListener("click", () => { const next = Math.min(shown, total); research ||= shown >= total; shown = next + STEP; draw(); $$("li", results)[next]?.querySelector("a").focus(); });
   addEventListener("pagehide", () => { if (settled) settle(); });
   addEventListener("popstate", read);
   read();

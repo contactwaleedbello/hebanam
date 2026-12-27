@@ -171,6 +171,7 @@ const FEW = 5, PAGE = 10;
 /**
  * The listings that fit a search, the best first. `sure` is false when none has all of it, and these are only the closest.
  * `list` has the open ones, or the closed ones when nothing is open. `all` has both. The last `near` of each don't have all of it, but come close.
+ * `labs` has the grants for research that match too. They stay out of the lists and out of `open`, unless someone asks for research or nothing else fits.
  */
 export const lookUp = (listings, query, where, today) => {
   const asks = understand(query, where), judges = asks.map((ask) => judge(ask, listings, where, today)), researching = judges.some((j) => j.researching), money = judges.every((j) => j.money), asked = judges.some((j) => j.asked);
@@ -183,8 +184,8 @@ export const lookUp = (listings, query, where, today) => {
     for (const m of some) m.score += 10 * m.close;
     return some;
   };
-  // Money for research comes after the rest, unless someone asks for it or types its name.
-  const last = (m) => !researching && !m.exact && forLabs(m.l);
+  // Money for research waits, unless someone asks for it or types its name. "Mental health" is a subject, and no name.
+  const byName = asks.some((ask) => ask.rest.length), last = (m) => !researching && !(m.exact && byName) && forLabs(m.l);
   // Of two that only come close, the closer one wins, then the one about fewer other things.
   const wide = (m) => (m.full ? 0 : m.l.about.length);
   const better = (a, b) => last(a) - last(b) || b.score - a.score || (a.full || b.full ? 0 : b.close - a.close) || wide(a) - wide(b) || (a.l.end || "9999").localeCompare(b.l.end || "9999"), seen = {};
@@ -194,10 +195,11 @@ export const lookUp = (listings, query, where, today) => {
     return some.sort(better).map((m) => m.l);
   };
   const plain = open.filter((m) => !last(m)), few = plain.length > 0 && plain.length < FEW && asks.every((ask) => (ask.about.length > 0 || ask.to) && !ask.rest.length) && !open.some((m) => m.exact);
-  // Few listings name a narrow subject. The closest follow them, up to a page, so that one new listing never hides the rest. Research that nobody asked for comes after those.
-  const labs = new Set(few ? open.filter(last).map((m) => m.l) : []), all = sorted(sure.length ? sure : closest()).filter((l) => !labs.has(l)), list = open.length ? all.filter((l) => !l.closed) : all;
-  const near = few ? [...sorted(closest().filter((m) => !last(m))).slice(0, PAGE - plain.length), ...labs] : [];
-  return { list: [...list, ...near], all: [...all, ...near], near: near.length, sure: sure.length > 0, open: few ? plain.length : open.length, asks };
+  const waits = new Set(found.filter(last).map((m) => m.l)), every = sorted(sure.length ? sure : closest()), shown = open.length ? every.filter((l) => !l.closed) : every, some = shown.some((l) => !waits.has(l));
+  const without = (list) => (some ? list.filter((l) => !waits.has(l)) : list), labs = some ? shown.filter((l) => waits.has(l)) : [];
+  // Few listings name a narrow subject. The closest follow them, up to a page, so that one new listing never hides the rest.
+  const near = few ? sorted(closest().filter((m) => !last(m))).slice(0, PAGE - plain.length) : [];
+  return { list: [...without(shown), ...near], all: [...without(every), ...near], labs, near: near.length, sure: sure.length > 0, open: plain.length || open.length, asks };
 };
 
 /** How well a listing fits one reading of a search. */
@@ -215,6 +217,7 @@ const judge = (ask, listings, where, today) => {
     const off = topic && l.topics.length && !l.topics.includes(topic); // "Animal health" is about food and farming
     if (holds(words, l.name)) return off ? 1 : 3;
     if (name === "women" && l.only.includes("women")) return 3;
+    if (name === "research" && forLabs(l)) return 1; // not every one says the word
     if (topic && l.topics.length) return l.topics[0] === topic ? 2 : l.topics.includes(topic) ? 1.5 : 0; // a funder's name, such as "Department of Health", is not what a grant is about
     return l.about.includes(name) || holds(words, l.text) ? 1 : 0;
   }

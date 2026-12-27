@@ -63,6 +63,8 @@ export const copy = {
   countClosest: "Nothing matches all of “{term}”. These are the closest.",
   countNothing: "No matches for “{term}”. Try a single word, like health.",
   more: "Show more",
+  moreLab: "Show 1 research grant",
+  moreLabs: "Show {n} research grants",
 
   // Five questions, then the listings that fit. `value` is what a listing's "fit" and "theme" say.
   ask: "Not sure what to search?",
