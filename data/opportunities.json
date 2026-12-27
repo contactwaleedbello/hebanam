@@ -27,7 +27,7 @@
       "funding_amount": "Full tuition + living stipend",
       "tips": [
         "Applications open again in 2027. The dates depend on your country, so check yours on their page.",
-        "Demonstrate a clear through-line between your past work and your future vision for social impact."
+        "Each region has its own dates. West Africa's last round ran from 1 June to 27 August 2026."
       ],
       "tags": [
         "oxford",
@@ -160,17 +160,18 @@
         "science"
       ],
       "category": "postgraduate scholarship",
-      "description": "Grants for graduate study or research in the United States for international students from participating countries.",
+      "description": "Study for a graduate degree, or do research, in the United States. Each country runs its own round, with its own dates and rules.",
       "eligibility": [
-        "Citizen of a participating country",
-        "Bachelor's degree",
-        "English proficiency"
+        "Not a US citizen",
+        "Your country is on the program's list",
+        "Meet your own country's rules"
       ],
       "deadline": null,
-      "application_link": "https://foreign.fulbrightonline.org/",
+      "application_link": "https://foreign.fulbrightonline.org/about/foreign-student-program",
       "funding_amount": "Tuition + stipend + health insurance",
       "tips": [
-        "Apply through your home country's Fulbright Commission, or the US embassy if there isn't one; deadlines vary by country."
+        "Apply through the Fulbright office in your country, or the US embassy if there isn't one.",
+        "Find your country on this page first. If it isn't listed, you can't apply."
       ],
       "tags": [
         "usa",
@@ -178,9 +179,9 @@
         "research",
         "embassy"
       ],
-      "source": "https://foreign.fulbrightonline.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://foreign.fulbrightonline.org/about/foreign-student-program",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -305,25 +306,26 @@
         "business"
       ],
       "category": "social entrepreneurship fellowship",
-      "description": "Seed funding and leadership support for emerging social entrepreneurs with bold ideas for social change.",
+      "description": "Money and support for people who start something new to fix a social problem. You first join the free Talent Platform, with three short questions. Only its members are invited to apply for the Fellowship.",
       "eligibility": [
-        "Founder or co-founder of an early-stage social enterprise",
-        "Full-time commitment",
-        "Proficiency in English"
+        "You have started something, not only an idea",
+        "You are ready to work on it full-time",
+        "You don't need to have raised money"
       ],
       "deadline": null,
-      "application_link": "https://echoinggreen.org/fellowship/",
-      "funding_amount": "Up to $90,000 over 18 months",
+      "application_link": "https://echoinggreen.org/fellowship/talent-platform/",
+      "funding_amount": "$100,000 over 18 months",
       "tips": [
-        "Show a tested idea with early traction, not just a concept."
+        "Ask to join by 31 March 2027 to be in the first group. The next groups are due in July and October 2027.",
+        "Businesses get the money as a recoverable grant."
       ],
       "tags": [
         "social-entrepreneurship",
         "seed-funding"
       ],
-      "source": "https://echoinggreen.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://echoinggreen.org/fellowship/talent-platform/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -334,7 +336,8 @@
         "where": [
           "Worldwide"
         ]
-      }
+      },
+      "rolling": true
     },
     {
       "id": "acumen-academy-fellowship",
@@ -357,7 +360,7 @@
         "Two or more years of experience",
         "Based in a region where Acumen operates"
       ],
-      "deadline": null,
+      "deadline": "2026-12-22",
       "application_link": "https://acumenacademy.org/fellowships",
       "funding_amount": "Program support (no direct grant)",
       "tips": [
@@ -370,7 +373,7 @@
       "source": "https://acumenacademy.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -391,25 +394,26 @@
         "business"
       ],
       "category": "lifetime fellowship",
-      "description": "A lifetime fellowship and global network for leading social entrepreneurs with system-changing ideas.",
+      "description": "Lifelong support for people whose new idea is changing how a whole system works. You can put your own name forward.",
       "eligibility": [
-        "Founder of a proven, system-changing social innovation",
-        "Full-time dedication",
-        "Nominated or identified by Ashoka"
+        "A new idea that can change a whole field",
+        "Proof that it works",
+        "You lead it yourself"
       ],
       "deadline": null,
-      "application_link": "https://www.ashoka.org/en-us/program/ashoka-fellowship",
-      "funding_amount": "Living stipend for up to 3 years",
+      "application_link": "https://www.ashoka.org/en-us/program/venture-selecting-our-ashoka-fellows",
+      "funding_amount": "A living stipend for up to 3 years, if you need it",
       "tips": [
-        "Ashoka is nomination-based; build a track record and network in your field first."
+        "Others put most people forward, but Ashoka welcomes your own nomination.",
+        "Interviews and a visit follow, so expect it to take time."
       ],
       "tags": [
         "systems-change",
         "lifetime"
       ],
-      "source": "https://www.ashoka.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://www.ashoka.org/en-us/program/venture-selecting-our-ashoka-fellows",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -440,7 +444,7 @@
         "Demonstrated impact in community",
         "English proficiency"
       ],
-      "deadline": null,
+      "deadline": "2026-12-04",
       "application_link": "https://www.obama.org/programs/leaders/",
       "funding_amount": "Program support (no direct grant)",
       "tips": [
@@ -453,7 +457,7 @@
       "source": "https://www.obama.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -527,27 +531,27 @@
         "leadership"
       ],
       "category": "women entrepreneur fellowship",
-      "description": "A one-year accelerator for women business owners running established small and medium enterprises.",
+      "description": "Training for women who own a business. Its page has named no new round since the one for 2023.",
       "eligibility": [
         "Woman business owner",
         "Business operating 3+ years",
         "Annual revenue of at least $40,000"
       ],
       "deadline": null,
-      "application_link": "https://www.vitalvoices.org/program/grow-fellowship/",
+      "application_link": "https://www.vitalvoices.org/program/vv-grow-fellowship/",
       "funding_amount": "Training + network (no direct grant)",
       "tips": [
-        "Demonstrate a clear growth plan and readiness to scale."
+        "Try Vital Voices' Visionaries programme."
       ],
       "tags": [
         "women",
         "sme",
         "accelerator"
       ],
-      "source": "https://www.vitalvoices.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.vitalvoices.org/program/vv-grow-fellowship/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -575,27 +579,30 @@
         "climate"
       ],
       "category": "seed grant",
-      "description": "Small seed grants for grassroots changemakers and early-stage projects in any country.",
+      "description": "Small first grants for volunteers who help their community. It closes only for the last weeks of the year.",
       "eligibility": [
-        "Individual or small grassroots group",
-        "Project with a clear social or environmental benefit",
-        "Early stage"
+        "One person, an informal group or a young nonprofit, in any country",
+        "Led by volunteers, and not for private gain",
+        "The whole project costs less than $10,000",
+        "A group's yearly budget is under $50,000"
       ],
       "deadline": null,
-      "application_link": "https://thepollinationproject.org/",
-      "funding_amount": "Up to $1,000 seed grant",
+      "application_link": "https://thepollinationproject.org/apply/",
+      "funding_amount": "Up to $500",
       "tips": [
-        "Keep the application simple and concrete; show what the grant will enable."
+        "Outside the United States, you need someone who can vouch for you.",
+        "Apply before the end of a month, and they read it the next month. You hear back in 6 to 12 weeks.",
+        "English only."
       ],
       "tags": [
         "seed",
         "grassroots",
         "microgrant"
       ],
-      "source": "https://thepollinationproject.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://thepollinationproject.org/apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "person",
@@ -604,7 +611,9 @@
         "where": [
           "Worldwide"
         ]
-      }
+      },
+      "opens": "2027-01-01",
+      "rolling": true
     },
     {
       "id": "awesome-foundation-grant",
@@ -620,24 +629,26 @@
         "arts"
       ],
       "category": "microgrant",
-      "description": "Monthly micro-grants of $1,000 awarded by local chapters to awesome projects in any field.",
+      "description": "$1,000 for a good idea in any field. Small groups of volunteers, called chapters, each choose a project to pay for.",
       "eligibility": [
-        "Anyone with a project or idea",
-        "No formal non-profit status required"
+        "Anyone with a project or an idea",
+        "A person, a group or an organisation",
+        "Most chapters prefer work near them"
       ],
       "deadline": null,
-      "application_link": "https://www.awesomefoundation.org/en/apply",
+      "application_link": "https://www.awesomefoundation.org/en/submissions/new",
       "funding_amount": "$1,000",
       "tips": [
-        "Apply to your local chapter; be concise and fun while showing the project's value."
+        "No African chapter is on its list now. Pick a worldwide one, such as Disability, or Conservation and Climate.",
+        "You can apply to more than one chapter. Say so in each form."
       ],
       "tags": [
         "microgrant",
         "community"
       ],
-      "source": "https://www.awesomefoundation.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://www.awesomefoundation.org/en/submissions/new",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -665,27 +676,26 @@
         "community"
       ],
       "category": "summit",
-      "description": "Annual global summit gathering young leaders to discuss and act on the world's most pressing issues.",
+      "description": "Fully paid places at a yearly meeting of young leaders: travel, a room and meals. New scholarships are added during the year, each with its own rules and deadline.",
       "eligibility": [
-        "Aged 18–30",
-        "Demonstrated leadership or impact",
-        "Scholarships available for some regions"
+        "A young person who already leads change",
+        "Each scholarship sets its own age, country and topic"
       ],
       "deadline": null,
-      "application_link": "https://www.oneyoungworld.com/",
-      "funding_amount": "Scholarships cover attendance (varies)",
+      "application_link": "https://www.oneyoungworld.com/scholarships",
+      "funding_amount": "Travel, a room and meals",
       "tips": [
-        "Apply early and check for regional scholarships that cover travel and attendance."
+        "On 27 December 2026, the only one open was for Canada and the United States. Look again in the new year."
       ],
       "tags": [
         "summit",
         "youth",
         "leadership"
       ],
-      "source": "https://www.oneyoungworld.com/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.oneyoungworld.com/scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "person",
@@ -713,27 +723,23 @@
         "business"
       ],
       "category": "impact award",
-      "description": "Core support funding for proven social entrepreneurs tackling the world's most pressing problems.",
+      "description": "$2 million for organisations that have already changed many lives. You can't apply. The foundation's own partners put names forward.",
       "eligibility": [
-        "Organization led by a social entrepreneur",
-        "Proven, scalable impact",
-        "Nomination required"
+        "You can't apply. The foundation's partners nominate."
       ],
       "deadline": null,
-      "application_link": "https://skoll.org/",
-      "funding_amount": "Up to $2 million core support",
-      "tips": [
-        "Skoll is invitation/nomination based; focus on demonstrable systems-level impact."
-      ],
+      "application_link": "https://skoll.org/about/skoll-awards/",
+      "funding_amount": "$2 million",
+      "tips": [],
       "tags": [
         "impact",
         "scale",
         "award"
       ],
-      "source": "https://skoll.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://skoll.org/about/skoll-awards/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit",
@@ -746,8 +752,8 @@
     },
     {
       "id": "halcyon-incubator",
-      "title": "Halcyon Incubator Fellowship",
-      "type": "fellowship",
+      "title": "Halcyon Accelerator",
+      "type": "other",
       "organization": "Halcyon",
       "scope": "global",
       "country": null,
@@ -758,27 +764,31 @@
         "business",
         "community"
       ],
-      "category": "incubator",
-      "description": "Residential incubator in Washington, D.C. for early-stage social enterprises, with climate and general cohorts.",
+      "category": "accelerator",
+      "description": "One short form, open all year, for young businesses that do good. If you fit, Halcyon invites you to apply when a programme opens. The one for farming and food businesses in Africa closed on 23 October 2026.",
       "eligibility": [
-        "Early-stage for-profit or hybrid social enterprise",
-        "Full-time commitment",
-        "Scalable solution"
+        "A for-profit business with a social or climate goal at its heart",
+        "You have at least a first working product",
+        "Many programmes take businesses from outside the United States"
       ],
       "deadline": null,
-      "application_link": "https://halcyonhouse.org/",
-      "funding_amount": "Residency + $10,000 stipend",
+      "application_link": "https://halcyonaccelerator.org/applicants/",
+      "funding_amount": null,
       "tips": [
-        "Be ready to relocate for the residency; show a working prototype or traction."
+        "Fill in the form once. It counts for every programme.",
+        "Send one form for each business."
       ],
       "tags": [
-        "incubator",
-        "residency",
-        "social-enterprise"
+        "accelerator",
+        "social enterprise",
+        "africa",
+        "food",
+        "farming",
+        "health"
       ],
-      "source": "https://halcyonhouse.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://halcyonaccelerator.org/applicants/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -787,7 +797,8 @@
         "where": [
           "Worldwide"
         ]
-      }
+      },
+      "rolling": true
     },
     {
       "id": "tony-elumelu-foundation",
@@ -855,7 +866,7 @@
         "Proficiency in English",
         "Track record of promoting innovation and positive impact"
       ],
-      "deadline": null,
+      "deadline": "2026-10-13",
       "application_link": "https://www.mandelawashingtonfellowship.org/",
       "funding_amount": "Fully-funded program",
       "tips": [
@@ -869,7 +880,7 @@
       "source": "https://www.mandelawashingtonfellowship.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -895,26 +906,27 @@
         "leadership"
       ],
       "category": "scholarship",
-      "description": "Fully-funded secondary and tertiary education and leadership development for academically talented young Africans.",
+      "description": "Full support for a degree, for talented young people with little money, most of them African. You apply to a partner university, not to the foundation.",
       "eligibility": [
-        "African citizen",
-        "Academic talent and financial need",
-        "Commitment to giving back"
+        "Each partner university sets its own rules",
+        "Good results at school",
+        "You can't pay for it yourself"
       ],
       "deadline": null,
-      "application_link": "https://mastercardfdn.org/all/scholars/",
+      "application_link": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/",
       "funding_amount": "Full tuition + living costs",
       "tips": [
-        "Apply through partner universities; each university runs its own admissions cycle."
+        "Pick a partner on this page, then follow its own deadline.",
+        "Never pay anyone who offers you a place. The foundation doesn't ask for money, and gives back a university's application fee if you are chosen."
       ],
       "tags": [
         "africa",
         "scholarship",
         "education"
       ],
-      "source": "https://mastercardfdn.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -945,8 +957,8 @@
         "Master's degree",
         "7–10 years of relevant experience"
       ],
-      "deadline": null,
-      "application_link": "https://mifellowships.org/",
+      "deadline": "2026-11-20",
+      "application_link": "https://mo.ibrahim.foundation/fellowships",
       "funding_amount": "$100,000 stipend",
       "tips": [
         "Demonstrate senior-level experience and a clear interest in governance and development."
@@ -956,10 +968,10 @@
         "governance",
         "leadership"
       ],
-      "source": "https://mifellowships.org/",
+      "source": "https://mo.ibrahim.foundation/fellowships",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -971,12 +983,12 @@
     },
     {
       "id": "yali-regional-leadership-centers",
-      "title": "YALI Regional Leadership Centers",
+      "title": "Regional Leadership Center East Africa (once YALI)",
       "type": "fellowship",
-      "organization": "Young African Leaders Initiative (YALI)",
+      "organization": "Kenyatta University",
       "scope": "africa",
       "country": null,
-      "region": "Africa",
+      "region": "East and Central Africa",
       "theme": [
         "leadership",
         "civic-engagement",
@@ -985,34 +997,50 @@
         "business"
       ],
       "category": "leadership training",
-      "description": "Free leadership training at regional centers across Africa in business, civic engagement, and public management.",
+      "description": "4 weeks of free leadership training from Kenyatta University in Nairobi, in person, online or both. It began as the YALI center for East Africa. New dates are still to come.",
       "eligibility": [
-        "African citizen aged 18–35",
-        "Proficiency in English, French, or Portuguese",
-        "Demonstrated leadership potential"
+        "Aged 18 to 35, when you apply and when you take part",
+        "A citizen or resident of one of 14 countries in East and Central Africa",
+        "Good English. A middle level is enough if you speak French.",
+        "Free for all 4 weeks"
       ],
       "deadline": null,
-      "application_link": "https://yali.state.gov/",
-      "funding_amount": "Free training (some cohorts fully funded)",
+      "application_link": "https://www.rlceastafrica.org/public/admissions.php",
+      "funding_amount": "Free training",
       "tips": [
-        "Apply to the regional center serving your country; online and in-person cohorts vary."
+        "It's free. Never pay anyone for a place."
       ],
       "tags": [
         "africa",
+        "east africa",
         "leadership",
-        "training"
+        "training",
+        "yali"
       ],
-      "source": "https://yali.state.gov/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.rlceastafrica.org/public/admissions.php",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "person",
           "student"
         ],
         "where": [
-          "Africa"
+          "Burundi",
+          "Central African Republic",
+          "Republic of the Congo",
+          "Democratic Republic of the Congo",
+          "Djibouti",
+          "Eritrea",
+          "Ethiopia",
+          "Kenya",
+          "Rwanda",
+          "Somalia",
+          "South Sudan",
+          "Sudan",
+          "Tanzania",
+          "Uganda"
         ],
         "only": [
           "under-35"
@@ -1021,7 +1049,7 @@
     },
     {
       "id": "anzisha-prize",
-      "title": "Anzisha Prize",
+      "title": "Anzisha Fellowship",
       "type": "grant",
       "organization": "African Leadership Academy",
       "scope": "africa",
@@ -1033,14 +1061,14 @@
         "business"
       ],
       "category": "youth entrepreneurship award",
-      "description": "Award and fellowship for Africa's youngest entrepreneurs aged 15–22 running ventures that create jobs.",
+      "description": "Several years of support for very young Africans who already run a business. Applications for 2027 closed on 17 November 2026.",
       "eligibility": [
-        "African national aged 15–22",
-        "Founder of a venture with measurable impact",
-        "Venture based in Africa"
+        "Aged 15 to 22",
+        "You already run a business that is growing",
+        "Applying is free"
       ],
-      "deadline": null,
-      "application_link": "https://anzishaprize.org/",
+      "deadline": "2026-11-17",
+      "application_link": "https://anzisha.org/apply/",
       "funding_amount": "Up to $140,000 in prizes + fellowship",
       "tips": [
         "Show job creation and revenue, not just an idea."
@@ -1050,10 +1078,10 @@
         "youth",
         "entrepreneurship"
       ],
-      "source": "https://anzishaprize.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://anzisha.org/apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1089,9 +1117,9 @@
         "Working prototype or pilot",
         "Engineering-based solution"
       ],
-      "deadline": null,
-      "application_link": "https://www.raeng.org.uk/global/international-partnerships/africa-prize",
-      "funding_amount": "Up to £25,000 (winner)",
+      "deadline": "2026-09-08",
+      "application_link": "https://africaprize.raeng.org.uk/",
+      "funding_amount": "£50,000 for the winner",
       "tips": [
         "Demonstrate a working prototype and a credible route to market."
       ],
@@ -1100,10 +1128,10 @@
         "engineering",
         "innovation"
       ],
-      "source": "https://www.raeng.org.uk/",
+      "source": "https://africaprize.raeng.org.uk/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1127,33 +1155,54 @@
         "orphans"
       ],
       "category": "scholarship",
-      "description": "Fully-funded undergraduate study abroad for high-achieving African students who have lost one or both parents.",
+      "description": "A full first degree abroad, for African students who have lost one or both parents. You promise to go home and use what you learn.",
       "eligibility": [
-        "African citizen who has lost one or both parents",
-        "Completed secondary school",
-        "Outstanding academic record and financial need"
+        "You have lost one or both parents",
+        "A citizen of one of 20 countries, most of them French-speaking",
+        "Over 14 out of 20 in the baccalauréat, or over 75% in the state exam",
+        "Portuguese-speaking countries have their own form"
       ],
       "deadline": null,
-      "application_link": "https://ashinaga.org/en/africa-initiative/",
-      "funding_amount": "Full tuition + living costs",
+      "application_link": "https://www.ashinaga.org/en/our-work/ashinaga-africa-initiative/apply-to-the-aai/",
+      "funding_amount": "Fees, a room and travel",
       "tips": [
-        "Apply early; the selection includes academic testing and a study camp."
+        "From an English-speaking country? You can't apply yourself. Since August 2024, Ashinaga chooses students through partner high schools.",
+        "Applying is free. Never pay anyone to do it for you."
       ],
       "tags": [
         "africa",
         "undergraduate",
         "scholarship"
       ],
-      "source": "https://ashinaga.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.ashinaga.org/en/our-work/ashinaga-africa-initiative/apply-to-the-aai/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "student"
         ],
         "where": [
-          "Africa"
+          "Benin",
+          "Burkina Faso",
+          "Burundi",
+          "Cameroon",
+          "Central African Republic",
+          "Comoros",
+          "Republic of the Congo",
+          "Democratic Republic of the Congo",
+          "Côte d'Ivoire",
+          "Djibouti",
+          "Gabon",
+          "Guinea",
+          "Equatorial Guinea",
+          "Madagascar",
+          "Mali",
+          "Niger",
+          "Senegal",
+          "Seychelles",
+          "Chad",
+          "Togo"
         ]
       }
     },
@@ -1162,43 +1211,44 @@
       "title": "Westerwelle Foundation Young Founders Programme",
       "type": "fellowship",
       "organization": "Westerwelle Foundation",
-      "scope": "africa",
+      "scope": "global",
       "country": null,
-      "region": "Africa",
+      "region": null,
       "theme": [
         "entrepreneurship",
         "startups",
         "business"
       ],
       "category": "startup fellowship",
-      "description": "A six-month fellowship for young startup founders in emerging markets, with mentoring and networking.",
+      "description": "6 months of online help for 50 young founders: a mentor, expert sessions and meetings with investors. The top 10 get a paid week in Berlin.",
       "eligibility": [
-        "Founder of a startup in an emerging market",
-        "Early traction or MVP",
-        "Aged under 40"
+        "A young founder of a startup",
+        "From an emerging market, such as those in Africa, Asia or Latin America"
       ],
       "deadline": null,
-      "application_link": "https://westerwelle-foundation.com/",
-      "funding_amount": "Program support (no direct grant)",
+      "application_link": "https://westerwelle-foundation.com/programmes/young-founders-program/",
+      "funding_amount": "Free training. No grant.",
       "tips": [
-        "Show early traction and a scalable business model."
+        "Its page says applications open in January, but not which year. Check it from January 2027."
       ],
       "tags": [
         "startup",
         "emerging-markets",
         "fellowship"
       ],
-      "source": "https://westerwelle-foundation.com/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://westerwelle-foundation.com/programmes/young-founders-program/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "person",
           "business"
         ],
         "where": [
-          "Africa"
+          "Africa",
+          "Asia",
+          "Latin America and the Caribbean"
         ]
       }
     },
@@ -1216,26 +1266,27 @@
         "leadership"
       ],
       "category": "climate leadership training",
-      "description": "Free intensive training to become a Climate Reality Leader and join a global network of climate activists.",
+      "description": "Free climate training with Al Gore, in Budapest from 19 to 21 February 2027. It looks at Hungary and its neighbours most of all.",
       "eligibility": [
-        "Open to all (no age or country restriction)",
-        "Commitment to climate action",
-        "English or local-language trainings"
+        "Aged 16 or older",
+        "You can stay for the whole training",
+        "Under 18? A parent or guardian applies for you."
       ],
       "deadline": null,
-      "application_link": "https://www.climaterealityproject.org/training",
-      "funding_amount": "Free training",
+      "application_link": "https://www.climaterealityproject.org/training/budapest",
+      "funding_amount": "Free training. No travel money.",
       "tips": [
-        "Attend a training in your region; the network is a strong base for climate advocacy."
+        "You pay for your own travel and room.",
+        "Places fill as people apply, so go early."
       ],
       "tags": [
         "climate",
         "training",
         "activism"
       ],
-      "source": "https://www.climaterealityproject.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://www.climaterealityproject.org/training/budapest",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -1245,7 +1296,8 @@
         "where": [
           "Worldwide"
         ]
-      }
+      },
+      "rolling": true
     },
     {
       "id": "youth-climate-justice-fund",
@@ -1267,9 +1319,9 @@
         "Climate justice focus",
         "Grassroots or movement-based work"
       ],
-      "deadline": null,
-      "application_link": "https://www.youthclimatejusticefund.org/",
-      "funding_amount": "Up to $10,000",
+      "deadline": "2026-03-01",
+      "application_link": "https://ycjf.org/how-to-apply",
+      "funding_amount": "Up to $20,000 for a local group, $40,000 for a national one",
       "tips": [
         "Prioritize groups and movements over individuals; show community grounding."
       ],
@@ -1278,10 +1330,10 @@
         "youth",
         "justice"
       ],
-      "source": "https://www.youthclimatejusticefund.org/",
+      "source": "https://ycjf.org/how-to-apply",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit"
@@ -1308,27 +1360,23 @@
         "rights"
       ],
       "category": "women's rights grant",
-      "description": "Flexible funding for women-led organizations advancing gender justice worldwide.",
+      "description": "Pays for women's groups around the world, but takes no applications. It finds the groups itself, through people it already knows.",
       "eligibility": [
-        "Women-led organization",
-        "Gender justice focus",
-        "Based outside the United States"
+        "You can't apply. The fund chooses."
       ],
       "deadline": null,
-      "application_link": "https://www.globalfundforwomen.org/",
+      "application_link": "https://www.globalfundforwomen.org/faqs/",
       "funding_amount": "Varies (flexible core support)",
-      "tips": [
-        "Show how your work is led by and for women and girls in your community."
-      ],
+      "tips": [],
       "tags": [
         "women",
         "gender",
         "grant"
       ],
-      "source": "https://www.globalfundforwomen.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.globalfundforwomen.org/faqs/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit"
@@ -1362,9 +1410,9 @@
         "Proven contribution to education",
         "Global or national impact"
       ],
-      "deadline": null,
+      "deadline": "2026-06-27",
       "application_link": "https://www.wise-qatar.org/",
-      "funding_amount": "$500,000 prize",
+      "funding_amount": "From a pool of $1 million",
       "tips": [
         "Nominate a strong candidate with demonstrated, measurable educational impact."
       ],
@@ -1375,7 +1423,7 @@
       "source": "https://www.wise-qatar.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1407,7 +1455,7 @@
         "Technology-enabled solution",
         "Regional eligibility varies by challenge"
       ],
-      "deadline": null,
+      "deadline": "2026-04-17",
       "application_link": "https://www.google.org/impact-challenge/",
       "funding_amount": "Varies by challenge (often $500k+)",
       "tips": [
@@ -1421,7 +1469,7 @@
       "source": "https://www.google.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit",
@@ -1442,27 +1490,27 @@
         "women"
       ],
       "category": "journalism grant",
-      "description": "Grants and emergency support for women and nonbinary journalists worldwide.",
+      "description": "This fund for women journalists closed after 10 years.",
       "eligibility": [
         "Woman or nonbinary journalist",
         "Demonstrated professional journalism work",
         "Project or emergency need"
       ],
       "deadline": null,
-      "application_link": "https://www.iwmf.org/programs/",
+      "application_link": "https://www.iwmf.org/programs/fund-for-women-journalists/",
       "funding_amount": "Varies",
       "tips": [
-        "Match your proposal to the specific fund (reporting, safety, or emergency)."
+        "Look at the foundation's other programmes for women journalists."
       ],
       "tags": [
         "media",
         "women",
         "journalism"
       ],
-      "source": "https://www.iwmf.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://www.iwmf.org/programs/fund-for-women-journalists/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -1497,7 +1545,7 @@
         "Innovation targeting poverty",
         "Evidence of potential impact"
       ],
-      "deadline": null,
+      "deadline": "2025-01-15",
       "application_link": "https://www.globalinnovation.fund/",
       "funding_amount": "$50,000 to $15 million",
       "tips": [
@@ -1511,7 +1559,7 @@
       "source": "https://www.globalinnovation.fund/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "researcher",
@@ -1537,7 +1585,7 @@
         "business"
       ],
       "category": "sme financing",
-      "description": "Loans and grants supporting Lagos-based SMEs and startups with training and access to finance.",
+      "description": "Loans and training for small businesses in Lagos. Its website was suspended on 27 December 2026, so we couldn't check if it's open.",
       "eligibility": [
         "Business registered and operating in Lagos State",
         "SME or startup",
@@ -1545,9 +1593,9 @@
       ],
       "deadline": null,
       "application_link": "https://lsetf.ng/",
-      "funding_amount": "Varies (loans and grants)",
+      "funding_amount": "Varies",
       "tips": [
-        "Complete LSETF's training programs; they improve access to funding."
+        "If the website is still down, ask at an LSETF office. Never pay anyone who promises you the loan."
       ],
       "tags": [
         "nigeria",
@@ -1557,7 +1605,7 @@
       "source": "https://lsetf.ng/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "upcoming",
       "fit": {
         "who": [
           "business"
@@ -1588,7 +1636,7 @@
         "Agribusiness or tech-enabled venture",
         "Based in Ghana"
       ],
-      "deadline": null,
+      "deadline": "2026-05-24",
       "application_link": "https://www.kosmosinnovationcenter.com/",
       "funding_amount": "Seed funding + accelerator",
       "tips": [
@@ -1602,7 +1650,7 @@
       "source": "https://www.kosmosinnovationcenter.com/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1637,8 +1685,8 @@
         "Prototype or early-stage venture",
         "Social or economic impact in South Africa"
       ],
-      "deadline": null,
-      "application_link": "https://www.sabfoundation.co.za/",
+      "deadline": "2026-03-16",
+      "application_link": "https://sabfoundation.co.za/social-innovation-awards",
       "funding_amount": "Up to R1.3 million",
       "tips": [
         "Demonstrate a working prototype and a viable path to sustainability."
@@ -1648,10 +1696,10 @@
         "social-innovation",
         "award"
       ],
-      "source": "https://www.sabfoundation.co.za/",
+      "source": "https://sabfoundation.co.za/social-innovation-awards",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1675,26 +1723,28 @@
         "leadership"
       ],
       "category": "secondary school scholarship",
-      "description": "Full scholarships for academically gifted but economically disadvantaged Kenyan students to attend a residential leadership academy.",
+      "description": "3 years at a boarding school in Kenya, for bright students whose families can't pay. School starts in January 2028.",
       "eligibility": [
-        "Kenyan citizen",
-        "Academic excellence",
-        "Financial need"
+        "In Grade 9 in Kenya, and sitting the KJSEA exam in November 2027",
+        "Aged 14 to 16 when school starts",
+        "From a family with little money",
+        "Refugee students registered in Kenya can apply"
       ],
-      "deadline": null,
-      "application_link": "https://www.mpesafoundationacademy.ac.ke/",
+      "deadline": "2027-04-30",
+      "application_link": "https://mpesafoundationacademy.ac.ke/our-admissions/",
       "funding_amount": "Full scholarship",
       "tips": [
-        "Applications open through county-level assessments; watch for announcements."
+        "The student must fill in the form, by hand.",
+        "Use the 2027 form. They refuse old ones."
       ],
       "tags": [
         "kenya",
         "education",
         "scholarship"
       ],
-      "source": "https://www.mpesafoundationacademy.ac.ke/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://mpesafoundationacademy.ac.ke/our-admissions/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -1719,14 +1769,13 @@
         "rights"
       ],
       "category": "women's rights grant",
-      "description": "Grants for African women-led organisations working on women's rights, peace and security, and economic justice.",
+      "description": "Grants for women's rights and feminist groups in Africa. The last call closed on 27 May 2025, and no new one is open.",
       "eligibility": [
-        "Women-led African organisation",
-        "Registered non-profit in an African country",
-        "Work advancing women's rights"
+        "A women's rights or feminist group in Africa",
+        "Unregistered groups could apply last time"
       ],
-      "deadline": null,
-      "application_link": "https://awdf.org/",
+      "deadline": "2025-05-27",
+      "application_link": "https://awdf.org/grants/",
       "funding_amount": "Varies",
       "tips": [
         "Show strong women-led governance and community grounding."
@@ -1736,10 +1785,10 @@
         "women",
         "gender"
       ],
-      "source": "https://awdf.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://awdf.org/grants/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit"
@@ -1766,26 +1815,26 @@
         "business"
       ],
       "category": "climate enterprise support",
-      "description": "Incubation, financing, and technical support for Kenyan enterprises addressing climate change.",
+      "description": "Training, advice and help to find money for climate businesses in Kenya. It runs several programmes at once, each with its own form.",
       "eligibility": [
-        "Enterprise based in Kenya",
-        "Climate-focused business model",
-        "Early-stage to growth-stage SME"
+        "A business or farmers' cooperative in Kenya",
+        "Work that helps with climate change",
+        "Each programme sets its own rules"
       ],
       "deadline": null,
-      "application_link": "https://www.kenyacic.org/",
-      "funding_amount": "Financing + support (varies)",
+      "application_link": "https://www.kenyacic.org/programmes",
+      "funding_amount": null,
       "tips": [
-        "Show a viable climate solution and a credible route to scale."
+        "Open \"Active programmes\" on this page, and check each one's dates."
       ],
       "tags": [
         "kenya",
         "climate",
         "sme"
       ],
-      "source": "https://www.kenyacic.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://www.kenyacic.org/programmes",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -1816,7 +1865,7 @@
         "Business based in Africa",
         "Demonstrated growth and impact"
       ],
-      "deadline": null,
+      "deadline": "2026-08-03",
       "application_link": "https://www.awieforum.org/",
       "funding_amount": "Awards + accelerator support",
       "tips": [
@@ -1830,7 +1879,7 @@
       "source": "https://www.awieforum.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -1905,26 +1954,27 @@
         "business"
       ],
       "category": "climate enterprise support",
-      "description": "Business incubation and financing for Ghanaian green enterprises.",
+      "description": "Training, a mentor and sometimes a grant, for climate-friendly businesses in Ghana. You can register your interest now, but that isn't an application.",
       "eligibility": [
-        "Enterprise based in Ghana",
-        "Climate or green business focus"
+        "A business in Ghana",
+        "Work in farming, energy, waste, water or greening",
+        "Each programme sets its own rules"
       ],
       "deadline": null,
-      "application_link": "https://www.ghanacic.org/",
-      "funding_amount": "Incubation + financing (varies)",
+      "application_link": "https://ghanacic.ashesi.edu.gh/apply-to-incubator/",
+      "funding_amount": null,
       "tips": [
-        "Demonstrate an environmentally sustainable business model."
+        "Register your interest, and it tells you when a programme opens."
       ],
       "tags": [
         "ghana",
         "climate",
         "sme"
       ],
-      "source": "https://www.ghanacic.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://ghanacic.ashesi.edu.gh/apply-to-incubator/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
       "fit": {
         "who": [
           "business"
@@ -1949,17 +1999,15 @@
         "rights"
       ],
       "category": "grassroots environmental grant",
-      "description": "Flexible grants to grassroots environmental justice groups and movements worldwide.",
+      "description": "Small grants for local environment groups, but it takes no applications. Its advisers around the world choose the groups.",
       "eligibility": [
-        "Grassroots environmental group or movement",
-        "Community-led",
-        "Working on environmental justice"
+        "You can't apply. The fund's advisers choose."
       ],
       "deadline": null,
       "application_link": "https://www.greengrants.org/",
       "funding_amount": "Varies (flexible small grants)",
       "tips": [
-        "Prioritise groups and movements; show community leadership."
+        "The fund warns of scammers on Facebook and WhatsApp who say they're its agents."
       ],
       "tags": [
         "climate",
@@ -1969,7 +2017,7 @@
       "source": "https://www.greengrants.org/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "nonprofit"
@@ -1994,18 +2042,14 @@
         "arts"
       ],
       "category": "innovation fellowship",
-      "description": "A fellowship for remarkable thinkers and doers working on world-changing ideas, with a TED conference experience.",
+      "description": "A programme for people doing new work in any field. Since 2024, you can't apply. Someone must put your name forward.",
       "eligibility": [
-        "Open by application or nomination",
-        "Aged 18+",
-        "A bold, original idea or body of work"
+        "You can't apply. Someone in its network must nominate you."
       ],
       "deadline": null,
       "application_link": "https://www.ted.com/about/programs-initiatives/ted-fellows-program",
       "funding_amount": "Fellowship (conference + network)",
-      "tips": [
-        "Be concise and distinctive; TED looks for originality and a clear 'idea worth spreading'."
-      ],
+      "tips": [],
       "tags": [
         "innovation",
         "fellowship",
@@ -2014,7 +2058,7 @@
       "source": "https://www.ted.com/",
       "added_by": null,
       "added_at": "2026-12-16",
-      "status": "active",
+      "status": "closed",
       "fit": {
         "who": [
           "person"
@@ -2038,14 +2082,13 @@
         "business"
       ],
       "category": "social entrepreneurship fellowship",
-      "description": "A 12-month leadership development fellowship for young social entrepreneurs.",
+      "description": "12 months of coaching for leaders of social businesses. Applications for 2027 are closed.",
       "eligibility": [
-        "Founder of a social enterprise",
-        "Under 40 years old",
-        "Enterprise in operation for 2+ years"
+        "You lead a social business, in any country",
+        "It has run for 3 to 5 years"
       ],
       "deadline": null,
-      "application_link": "https://globalgoodfund.org/",
+      "application_link": "https://globalgoodfund.org/fellowship-program/",
       "funding_amount": "Leadership development + network",
       "tips": [
         "Show a proven operating model and your personal leadership growth areas."
@@ -2055,10 +2098,10 @@
         "leadership",
         "fellowship"
       ],
-      "source": "https://globalgoodfund.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
-      "status": "active",
+      "source": "https://globalgoodfund.org/fellowship-program/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "closed",
       "fit": {
         "who": [
           "person",
@@ -2083,26 +2126,27 @@
         "business"
       ],
       "category": "core support grant",
-      "description": "Three years of unrestricted core funding for early-stage social enterprises with proven impact.",
+      "description": "Money and a hands-on board member for 3 years, for young organisations with a tested idea. Nonprofits and businesses can apply.",
       "eligibility": [
-        "Early-stage social enterprise",
-        "Proven pilot with measurable impact",
-        "Full-time founder"
+        "Past the pilot, but not yet big",
+        "Works in Africa, Europe, India or the United States",
+        "Can grow to help many more people"
       ],
       "deadline": null,
-      "application_link": "https://www.drkfoundation.org/",
-      "funding_amount": "$300,000 over three years",
+      "application_link": "https://www.drkfoundation.org/apply/",
+      "funding_amount": "Up to $300,000 over 3 years",
       "tips": [
-        "Demonstrate measurable impact and a model ready to scale beyond the pilot."
+        "The form takes 30 to 60 minutes. Attach a pitch deck or business plan, and a CV for each leader.",
+        "They read nearly 3,000 applications a year."
       ],
       "tags": [
         "social-entrepreneurship",
         "core-funding",
         "scale"
       ],
-      "source": "https://www.drkfoundation.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "source": "https://www.drkfoundation.org/apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -2112,7 +2156,8 @@
         "where": [
           "Worldwide"
         ]
-      }
+      },
+      "rolling": true
     },
     {
       "id": "safaricom-foundation",
@@ -2128,17 +2173,16 @@
         "education"
       ],
       "category": "community development grant",
-      "description": "Grants for community projects in Kenya in health, education, and economic empowerment.",
+      "description": "Money for community projects in Kenya, in health, education or earning a living.",
       "eligibility": [
-        "Registered Kenyan organisation",
-        "Project based in Kenya",
-        "Aligned to foundation focus areas"
+        "A project in Kenya",
+        "Health, education or earning a living"
       ],
       "deadline": null,
       "application_link": "https://www.safaricomfoundation.org/",
-      "funding_amount": "Varies",
+      "funding_amount": null,
       "tips": [
-        "Show community ownership and a sustainable project plan."
+        "Look for \"Partner With Us\" on its site. The online form didn't open on 27 December 2026, but there is one to download."
       ],
       "tags": [
         "kenya",
@@ -2146,8 +2190,8 @@
         "grant"
       ],
       "source": "https://www.safaricomfoundation.org/",
-      "added_by": null,
-      "added_at": "2026-12-16",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
@@ -2308,7 +2352,7 @@
     },
     {
       "id": "nominations-open-for-macrobert-award-united-kingdom",
-      "title": "Nominations Open for MacRobert Award (United Kingdom)",
+      "title": "MacRobert Award 2027",
       "type": "grant",
       "organization": "Royal Academy of Engineering",
       "scope": "country",
@@ -2318,26 +2362,31 @@
         "science",
         "business"
       ],
-      "category": "grant",
-      "description": "The MacRobert Award, presented by the Royal Academy of Engineering, is a prestigious accolade recognizing outstanding engineering innovation in the UK. The award honors groundbreaking achievements with significant potential for commercial success and societal impact. Applications are currently open, offering the winning team or individual a substantial prize to support further innovation. The post Nominations... [Read More] The post Nominations Open for MacRobert Award (United Kingdom) first appeared on fundsforNGOs - Grants and Resources for Sustainability.",
+      "category": "engineering prize",
+      "description": "A prize for a team behind a new piece of engineering that already sells well and helps people.",
       "eligibility": [
-        "Teams or individuals behind an engineering innovation developed in the UK",
-        "The innovation is already a commercial success"
+        "The organisation is registered in the UK",
+        "Usually a team of at least 5 people",
+        "The product is already a commercial success"
       ],
-      "deadline": null,
-      "application_link": "https://www.fundsforngos.org/how-to-apply/nominations-open-for-macrobert-award-united-kingdom/",
-      "funding_amount": "£50,000 (2026 prize)",
-      "tips": [],
+      "deadline": "2027-01-31",
+      "application_link": "https://macrobertaward.raeng.org.uk/about-the-award/how-to-apply/",
+      "funding_amount": "£50,000 for the team members",
+      "tips": [
+        "You can nominate your own team.",
+        "It closes at 5pm on 31 January."
+      ],
       "tags": [
-        "How to Apply"
+        "engineering",
+        "innovation",
+        "prize"
       ],
-      "source": "https://www.fundsforngos.org/feed/",
-      "added_by": "collector",
-      "added_at": "2026-12-16",
+      "source": "https://macrobertaward.raeng.org.uk/about-the-award/how-to-apply/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
       "status": "active",
       "fit": {
         "who": [
-          "person",
           "business"
         ],
         "where": [
@@ -15963,6 +16012,52 @@
         ],
         "where": [
           "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "vital-voices-visionaries-2027",
+      "title": "VV Visionaries 2027",
+      "type": "fellowship",
+      "organization": "Vital Voices",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "business",
+        "community"
+      ],
+      "category": "leadership training",
+      "description": "7 weeks of online leadership training for women, in groups of 50. It's for founders, activists and nonprofit leaders, or anyone with a big plan for change.",
+      "eligibility": [
+        "A woman over 18",
+        "Free for 7 weeks, in one of three groups between April and September 2027"
+      ],
+      "deadline": "2027-01-04",
+      "application_link": "https://www.vitalvoices.org/program/visionaries/",
+      "funding_amount": "Training. No grant.",
+      "tips": [
+        "It closes at 10am in New York, which is 4pm in Lagos and 6pm in Nairobi."
+      ],
+      "tags": [
+        "women",
+        "leadership",
+        "online",
+        "training"
+      ],
+      "source": "https://www.vitalvoices.org/program/visionaries/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "nonprofit",
+          "business"
+        ],
+        "only": [
+          "women"
         ]
       }
     }

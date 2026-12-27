@@ -29,15 +29,15 @@ export const copy = {
   // What someone may ask, and listings that fit it. The page shows the first 3 that are still open.
   questions: [
     { chip: "Study abroad", ask: "I want to study abroad.", finds: ["gates-cambridge-scholarship", "rotary-peace-fellowship", "rhodes-scholarship", "schwarzman-scholars"] },
-    { chip: "A wild idea", ask: "I have a wild idea.", finds: ["awesome-foundation-grant", "pollination-project", "halcyon-incubator", "global-innovation-fund"] },
-    { chip: "Women in business", ask: "I'm a woman with a business in Africa.", finds: ["awief-awards", "cartier-womens-initiative", "tony-elumelu-foundation"] },
+    { chip: "A wild idea", ask: "I have a wild idea.", finds: ["awesome-foundation-grant", "pollination-project", "echoing-green-fellowship", "halcyon-incubator"] },
+    { chip: "Women in business", ask: "I'm a woman with a business in Africa.", finds: ["tony-elumelu-foundation", "cartier-womens-initiative", "vital-voices-visionaries-2027"] },
     { chip: "Plant trees", ask: "I want to plant trees in England.", finds: ["england-woodland-creation-offer-ewco", "trees-woodlands-and-forestry-woodland-creation-planning-grant", "pollination-project"] },
   ],
   browseTitle: "Rather look yourself?",
   browseText: "Search every listing here. No AI needed.",
   browse: "Browse funding",
   // The cards beside it. The page shows the first 3 that are still open.
-  deck: ["mo-ibrahim-leadership-fellowship", "global-innovation-fund", "music-export-growth-scheme", "global-greengrants-fund"],
+  deck: ["draper-richards-kaplan", "mastercard-foundation-scholars", "abilis-foundation-grants", "tony-elumelu-foundation"],
 
   // Copy
   linkName: "Hebanam link",

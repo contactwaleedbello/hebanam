@@ -355,7 +355,7 @@ try {
   const searchText = search.json.result.content.map((c) => c.text).join("\n");
   assert.match(searchText, /^Showing 3 of (\d+) matching listings\.\n/);
   assert.ok(Number(searchText.match(/of (\d+)/)[1]) > 3, "the count must be of every match, not of those shown");
-  assert.match(searchText, /^ {4}verification: (Not yet checked|Matches the official page)\. /m);
+  assert.match(searchText, /^ {4}verification: (Not yet checked( by a person)?|Matches the official page)\. /m);
   assert.ok(searchText.endsWith(WORDS["K-65"]));
   assert.ok(!searchText.includes("Private Local Save"), "local save must be hidden");
   pass("search_opportunities works and hides local saves");
