@@ -50,11 +50,11 @@ export const downloads = (() => {
 /** The owner's page, behind a password. It has more than the public one: how assistants are used, and what finds nothing. */
 export function numbersPage(numbers: Numbers, provider: HebanamAuthProvider, password = ""): RequestHandler {
   const limit = limiter(20);
-  const page = (body: string) => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Numbers · Hebanam</title><style>${CSS}</style></head><body><main>${body}</main></body></html>`;
+  const page = (body: string) => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Numbers · Hebanam</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style></head><body><main>${body}</main></body></html>`;
 
   return async (req, res) => {
     res.set({
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
       "X-Robots-Tag": "noindex",
@@ -115,11 +115,13 @@ ${table("Website", [
   };
 }
 
-const CSS = `:root{color-scheme:light dark;--ink:#102c23;--muted:#56635e;--rule:#dde3e0;--bg:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#eef2f0;--muted:#a3b0aa;--rule:#2b3632;--bg:#0f1412}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
-main{max-width:820px;margin:auto;padding:48px 20px 80px}h1{margin:0;font-size:2.5rem;letter-spacing:-.04em;line-height:1.1}h2{margin:48px 0 8px;font-size:1.25rem}
+// The same colours and font as website/app/brand.css.
+const CSS = `@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/fonts/manrope-regular.woff2)}@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/fonts/manrope-bold.woff2)}
+:root{color-scheme:light dark;--ink:#1b254b;--muted:#606e66;--rule:#e4e2da;--bg:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f1e7;--muted:#d0d0c8;--rule:#293a68;--bg:#0b1226}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Manrope,system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:48px 20px 80px}h1{margin:0;font-size:2.5rem;letter-spacing:-.02em;line-height:1.1}h2{margin:48px 0 8px;font-size:1.25rem}
 p{max-width:38em;color:var(--muted)}strong{color:var(--ink)}.wide{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:10px 0 10px 16px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}thead th{font-weight:400;color:var(--muted)}
-tbody th{padding-left:0;text-align:left;font-weight:600}.inner th{padding-left:20px;font-weight:400}.inner{color:var(--muted)}
+tbody th{padding-left:0;text-align:left;font-weight:700}.inner th{padding-left:20px;font-weight:400}.inner{color:var(--muted)}
 @media(max-width:560px){th{white-space:normal}th,td{padding-left:12px}}`;

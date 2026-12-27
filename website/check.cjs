@@ -4,11 +4,11 @@
 // Needs playwright and axe-core.
 const { chromium } = require("playwright");
 const { readFileSync, readdirSync, existsSync } = require("node:fs");
-const { join, normalize } = require("node:path");
+const { extname, join, normalize } = require("node:path");
 const http = require("node:http"), os = require("node:os"), zlib = require("node:zlib");
 const axe = readFileSync(process.env.AXE || require.resolve("axe-core/axe.min.js"), "utf8");
 const out = join(__dirname, "out"), pictures = process.argv[2];
-const LINK = "https://hebanam.fly.dev/mcp", BUDGET = 200_000;
+const LINK = "https://hebanam.fly.dev/mcp", BUDGET = 200_000, FONTS = 40_000;
 
 const json = (file) => JSON.parse(readFileSync(join(__dirname, "..", file), "utf8"));
 // The site shows the sign that a code such as "&ndash;" stands for.
@@ -47,6 +47,8 @@ const server = http.createServer((q, s) => {
   let file = normalize(join(out, decodeURIComponent(q.url.split(/[?#]/)[0]))), code = 200;
   if (file.endsWith("/")) file += "index.html";
   if (!file.startsWith(out) || !existsSync(file) || !/\.\w+$/.test(file)) { file = join(out, "404.html"); code = 404; }
+  const other = { ".woff2": "font/woff2", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".png": "image/png" }[extname(file)];
+  if (other) { s.writeHead(code, { "content-type": other }).end(readFileSync(file)); return; }
   const body = zlib.gzipSync(readFileSync(file, "utf8").replace(SLOT, () => counted[q.url] ?? SLOT));
   s.writeHead(code, { "content-type": `text/${/\.m?js$/.test(file) ? "javascript" : "html"}; charset=utf-8`, "content-encoding": "gzip" }); s.end(body);
 });
@@ -144,7 +146,7 @@ function files() {
     if (/&amp;#?\w+;/.test(text)) problems.push(`${f}: shows a code instead of a sign: ${text.match(/.{0,30}&amp;#?\w+;/)[0]}`);
     const title = html.match(/<title>(.*?)<\/title>/)?.[1]; if (!title || (titles.has(title) && !f.startsWith("404"))) problems.push(`${f}: no title of its own: ${title}`); titles.set(title, f);
     if (feeds.test(text)) problems.push(`${f}: names a collection source: ${text.match(new RegExp(`.{30}(${feeds.source}).{20}`, "i"))?.[0]}`);
-    if (/<(script|link|img)[^>]*(src|href)=/.test(html)) problems.push(`${f}: loads another file`);
+    for (const [tag, , address] of html.matchAll(/<(?:script|link|img)[^>]*(src|href)="([^"]*)"[^>]*>/g)) if (!/^\/(fonts\/[\w-]+\.woff2|favicon\.(ico|svg)|apple-touch-icon\.png)$/.test(address) || !existsSync(join(out, address))) problems.push(`${f}: loads another file: ${tag}`);
     if (!text.includes(copy.footer.replace("'", "&#x27;"))) problems.push(`${f}: no reminder to check the funder's page`);
     if (/<(?:h\d|p|li|a|dt|dd|span)[^>]*><\/(?:h\d|li|a|dt|dd|span)>/.test(text)) problems.push(`${f}: an empty piece of text`);
     for (const [, link] of body.matchAll(/ href="(\/[^"]*)"/g)) { const [path, hash] = link.replace(/\?[^#]*/, "").split("#"); const target = join(out, path, "index.html"); if (!existsSync(target)) problems.push(`${f}: broken link ${link}`); else if (hash && !readFileSync(target, "utf8").includes(`id="${hash}"`)) problems.push(`${f}: nothing at ${link}`); }
@@ -163,7 +165,7 @@ function files() {
 async function view(b, { scheme, width, name, big }) {
   const c = await b.newContext({ viewport: { width, height: 900 }, colorScheme: scheme }), p = await c.newPage(), id = `${name} ${width} ${scheme}${big ? " double text" : ""}`; views++;
   p.on("pageerror", (e) => problems.push(`${id}: ${e}`)); p.on("console", (m) => m.type() === "error" && !/favicon|404/.test(m.location().url + m.text()) && problems.push(`${id}: ${m.text()}`));
-  await prepare[name]?.(p); await p.goto(at(pages[name])); await act[name]?.(p);
+  await prepare[name]?.(p); await p.goto(at(pages[name])); await act[name]?.(p); await p.evaluate(() => document.fonts.ready);
   const windowed = /^\/#(?!posivio)/.test(pages[name]); if (windowed) await p.waitForFunction(() => { const w = document.querySelector("dialog[open]"); return w && getComputedStyle(w).opacity === "1"; });
   if (big) await p.addStyleTag({ content: "html { font-size: 200%; }" }); await p.addScriptTag({ content: axe });
   const r = await p.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
@@ -175,10 +177,12 @@ async function view(b, { scheme, width, name, big }) {
       const s = getComputedStyle(e), r = e.getBoundingClientRect();
       if (vis(e) && r.right > innerWidth + 1 && !e.closest(".skip, .hush") && !e.parentElement?.closest(".wide")) bad.push(`sticks out: ${e.getAttribute("class") || `${e.parentElement?.getAttribute("class") ?? ""} ${e.tagName}`}`);
       if (vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(s.fontSize) < 14) bad.push(`text under 14px: ${e.className}`);
-      if (/Times/.test(s.fontFamily.split(",")[0])) bad.push(`wrong font: ${e.className || e.tagName}`);
+      if (vis(e) && !/^(Manrope|ui-monospace)\b/.test(s.fontFamily)) bad.push(`wrong font: ${e.className || e.tagName}`);
+      if (vis(e) && !["400", "700"].includes(s.fontWeight)) bad.push(`a weight the brand does not have: ${e.className || e.tagName}`);
     }
     for (const e of document.querySelectorAll("a, button, input, select")) if (vis(e) && e.getBoundingClientRect().height < 23.9 && !(e.tagName === "A" && e.parentElement.matches("p, li, .row div, .footer, .head"))) bad.push(`target too small: ${e.textContent.trim().slice(0, 30)}`);
-    if (getComputedStyle(document.body).backgroundColor !== (dark ? "rgb(15, 20, 18)" : "rgb(255, 255, 255)")) bad.push("wrong theme");
+    if (getComputedStyle(document.body).backgroundColor !== (dark ? "rgb(11, 18, 38)" : "rgb(255, 255, 255)")) bad.push("wrong theme");
+    for (const weight of [400, 700]) if (![...document.fonts].some((f) => f.family === "Manrope" && f.weight === String(weight) && f.status === "loaded")) bad.push(`Manrope ${weight} did not load`);
     const w = document.querySelector("dialog[open]"), filled = [...(w ?? document).querySelectorAll(".filled")].filter(vis).length;
     if (filled > 1 || (w && filled !== 1)) bad.push(`${filled} filled buttons`);
     if (w) { const r = w.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight || w.scrollWidth > w.clientWidth) bad.push("the window does not fit"); }
@@ -423,10 +427,13 @@ async function weigh(b) {
     const c = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await c.newPage(); await p.addInitScript(([name, you]) => { if (you) localStorage.setItem(name, you); window.moved = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.moved += e.value; }).observe({ type: "layout-shift", buffered: true }); }, [YOU, you && JSON.stringify(you)]);
     const slow = await c.newCDPSession(p); await slow.send("Emulation.setCPUThrottlingRate", { rate: 4 }); await p.goto(at("/browse/"), { waitUntil: "networkidle" }); const moved = await p.evaluate(() => window.moved); expect(moved < 0.05, `the search page jumps by ${moved.toFixed(3)} as it opens for ${who}`); await c.close();
   }
-  const c = await b.newContext(), p = await c.newPage(), asked = []; p.on("request", (r) => !/favicon/.test(r.url()) && asked.push(r.url()));
-  const page = await p.goto(at("/browse/"), { waitUntil: "networkidle" }), bytes = (await page.request().sizes()).responseBodySize;
-  expect(asked.length === 1 && bytes < BUDGET, `Browse must be one request under ${BUDGET / 1000} KB: ${asked.length} requests, ${bytes} bytes`); await c.close();
-  return `Browse: ${asked.length} request, ${(bytes / 1000).toFixed(0)} KB of ${BUDGET / 1000}`;
+  const c = await b.newContext(), p = await c.newPage(); let asked = []; p.on("request", (r) => !/favicon/.test(r.url()) && asked.push(r));
+  const fonts = () => asked.map((r) => r.url().match(/\/fonts\/(.*)\.woff2$/)?.[1]).filter(Boolean).sort().join(), weight = async (rs) => (await Promise.all(rs.map((r) => r.sizes()))).reduce((sum, s) => sum + s.responseBodySize, 0);
+  await p.goto(at("/browse/"), { waitUntil: "networkidle" }); const bytes = await weight(asked.slice(0, 1)), type = await weight(asked.slice(1));
+  expect(fonts() === "manrope-bold,manrope-regular" && asked.length === 3 && bytes < BUDGET && type < FONTS, `Browse must be one page under ${BUDGET / 1000} KB and two fonts under ${FONTS / 1000} KB: ${asked.map((r) => r.url())}, ${bytes} and ${type} bytes`);
+  // Letters that Manrope lacks bring the second font, and only where they are shown.
+  const naira = listings.find((o) => /₦/.test(o.funding_amount)); asked = []; await p.goto(at(`/opportunity/${naira.id}/`), { waitUntil: "networkidle" }); expect(/noto-sans/.test(fonts()), `the naira sign needs Noto Sans: ${fonts()}`); await c.close();
+  return `Browse: ${(bytes / 1000).toFixed(0)} KB of ${BUDGET / 1000}, and ${(type / 1000).toFixed(0)} KB of fonts on a first visit`;
 }
 
 (async () => {

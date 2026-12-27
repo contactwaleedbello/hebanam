@@ -1,0 +1,73 @@
+/* The Hebanam brand: its colours, fonts and logo colours. site.css uses these names and no colours of its own.
+   White page, cream panels. Mint and yellow are too pale to read on a light page, so there they only decorate. */
+@font-face { font-family: Manrope; font-weight: 400; font-display: swap; src: url(/fonts/manrope-regular.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(/fonts/manrope-bold.woff2) format("woff2"); }
+/* Letters that Manrope lacks: Fulfulde, Hausa, Yoruba, Igbo and more, and the naira and cedi signs. Only a page that shows one of them loads these. */
+@font-face { font-family: "Noto Sans"; font-weight: 400; font-display: swap; src: url(/fonts/noto-sans-regular.woff2) format("woff2"); unicode-range: U+181, U+186, U+189-18A, U+18E, U+190, U+194, U+196-199, U+19D, U+1B2-1B4, U+1DD, U+253-257, U+259, U+25B, U+263, U+268-269, U+272, U+28B, U+300-36F, U+1E00-1EFF, U+20A6, U+20B5; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; font-display: swap; src: url(/fonts/noto-sans-bold.woff2) format("woff2"); unicode-range: U+181, U+186, U+189-18A, U+18E, U+190, U+194, U+196-199, U+19D, U+1B2-1B4, U+1DD, U+253-257, U+259, U+25B, U+263, U+268-269, U+272, U+28B, U+300-36F, U+1E00-1EFF, U+20A6, U+20B5; }
+/* Shown until Manrope arrives. It is stretched to Manrope's width, so nothing jumps when the two swap. */
+@font-face { font-family: "Near Manrope"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 102.9%; ascent-override: 103.6%; descent-override: 29.1%; line-gap-override: 0%; }
+@font-face { font-family: "Near Manrope"; font-weight: 700; src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 100.9%; ascent-override: 105.7%; descent-override: 29.7%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light dark;
+
+  /* the palette */
+  --navy: #1B254B; /* Trust Ink */
+  --cream: #F5F1E7; /* Warm Paper */
+  --teal: #0D5D55; /* Pathway Teal */
+  --mint: #52E0BC; /* Open Mint */
+  --sun: #F8D95B; /* Opportunity Sun */
+  --night: #0B1226;
+  --grey: #606E66;
+
+  /* what each colour is for, on a light page */
+  --bg: #FFFFFF;
+  --bg-2: var(--cream);
+  --surface: #FFFFFF;
+  --ink: var(--navy);
+  --ink-hover: var(--night);
+  --ink-2: #46534D;
+  --muted: var(--grey);
+  --on-ink: #FFFFFF;
+  --accent: var(--teal);
+  --action: var(--teal);
+  --action-hover: #104943;
+  --on-action: #FFFFFF;
+  --rule: var(--grey);
+  --rule-soft: #E4E2DA;
+  --logo: var(--navy);
+  --logo-inner: var(--teal);
+  --logo-word: var(--navy);
+  --pet: var(--teal);
+  --pet-smile: #FFFFFF;
+
+  --sans: Manrope, "Noto Sans", "Near Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  --body: 400 1rem/1.55 var(--sans);
+}
+
+/* dark theme: follows the reader's device */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--night);
+    --bg-2: #121A35;
+    --surface: var(--navy);
+    --ink: var(--cream);
+    --ink-hover: #E4E2DA;
+    --ink-2: #E4E2DA;
+    --muted: #D0D0C8;
+    --on-ink: var(--night);
+    --accent: var(--mint);
+    --action: var(--mint);
+    --action-hover: #7CE9C9;
+    --on-action: var(--night);
+    --rule: #7A8ABD;
+    --rule-soft: #293A68;
+    --logo: var(--mint);
+    --logo-inner: var(--cream);
+    --logo-word: var(--cream);
+    --pet: var(--mint);
+    --pet-smile: var(--night);
+  }
+}

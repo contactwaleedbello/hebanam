@@ -15,6 +15,27 @@
 > - Never delete the Fly app `posivio`, and never make a new repository called `posivio`: old links
 >   depend on both.
 
+> **New look, 2026-12-26:** the site wears the Hebanam brand. The maintainer chose a white page with
+> cream panels; their brand files show a cream page with white panels.
+> - `website/app/brand.css` holds the colours and fonts, and `website/logos/hebanam.svg` the logo. They
+>   replace `project/design/system/tokens.css`, which stays as the approved record of the first look.
+>   `server/src/numbers-page.ts` repeats four of the colours for the private numbers page.
+> - Mint (1.5:1) and yellow (1.2:1) are too pale to read on a light page, so there they only decorate.
+>   On a dark page or panel, mint is the colour of links and the main button.
+> - Manrope has two weights, 400 and 700. It lacks letters of Fulfulde, Hausa, Yoruba and Igbo, and the
+>   naira sign. Noto Sans fills those in, and loads only on a page that shows one. Both are cut down to
+>   the letters in use; their licences are beside them in `website/public/fonts/`. A browser keeps a
+>   font for a year, so a changed font needs a new file name.
+> - Two choices differ from the brand files: the homepage headline is larger (72 px, not 56), and
+>   sentences say "Hebanam" while the logo says "hebanam".
+> - **The logo is "Open Horizon"** (2026-12-27), an "h" in two parts. It replaced "Open Gate", which could
+>   read as an "F" and never went live. `website/public/` has the same symbol for browser tabs, phones
+>   and assistants. Use the outlined files as they are: never retype, recolour or stretch the logo. The
+>   whole logo needs 40 px of height, so screens under 350 px show only the symbol.
+> - The maintainer asked for this logo on the site, but their brand files still list its artwork review
+>   as open. Nobody has checked the name or the logo for trademarks.
+> - The Claude Desktop file has no icon yet. Add one with its next release.
+
 ## Status: v0.1.1 published; HTTP transport with OAuth 2.1 + DCR **deployed** at https://hebanam.fly.dev/mcp and verified live; WorkBuddy agent test passed; Claude Desktop installation test deferred
 
 ## What this project is
