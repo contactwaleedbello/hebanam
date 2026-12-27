@@ -160,7 +160,11 @@ registerReadTools(server, () => [...own, ...g.besides(own)]); await Promise.all(
 const call = async (name, args) => (await client.callTool({ name, arguments: args })).content[0].text;
 const match = await call("find_matches", { who: "nonprofit", country: "Scotland", topics: ["health"], limit: 25 });
 assert.match(match, /glen clinics\n    id: find-a-grant-glen-clinics[\s\S]*?fits: For nonprofits in Scotland\./); assert.ok(match.includes(say("C-08", { readDate: day() }))); assert.match(match, new RegExp(`\\d+ of its own, and ${g.besides(own).length} read on ${day()} from Grants.gov`));
-assert.match(await call("find_matches", { who: "nonprofit", country: "Kenya", topics: ["health"], limit: 25 }), /Clinic Trials \(R01\)[\s\S]*?fits: For nonprofits, anywhere\. Mostly for research projects\./);
+// Grants for research are counted, and the assistant is told how to see them.
+{ const some = await call("find_matches", { who: "nonprofit", country: "Kenya", topics: ["health"], limit: 25 }); assert.doesNotMatch(some, /Clinic Trials \(R01\)/); assert.match(some, /Grants for research that may fit too: [1-9]/); }
+{ const some = await call("search_opportunities", { query: "health grants in Kenya", limit: 25 }); assert.doesNotMatch(some, /Clinic Trials \(R01\)/); assert.match(some, /Grants for research that match too: [1-9]/); }
+{ const some = await call("search_opportunities", { query: "health research grants in Kenya", limit: 25 }); assert.match(some, /Clinic Trials \(R01\)/); assert.doesNotMatch(some, /left out/); }
+{ const some = await call("find_matches", { who: "researcher", country: "Kenya", topics: ["health"], limit: 25 }); assert.match(some, /Clinic Trials \(R01\)/); assert.doesNotMatch(some, /left out/); }
 assert.doesNotMatch(await call("find_matches", { who: "nonprofit", country: "Kenya", topics: ["health"], limit: 25 }), /Lake Clinics|glen clinics|Kirschstein/);
 const youthIn = (country) => call("find_matches", { who: "nonprofit", country, topics: ["education"], limit: 25 });
 assert.match(await youthIn("Kenya"), /id: eu-erasmus-youth-2027-cb-ssa[\s\S]*?fits: For nonprofits in Sub-Saharan Africa\. You can join a team, but not lead it\./); assert.match(await youthIn("Germany"), /id: eu-erasmus-youth-2027-cb-ssa[\s\S]*?fits: For nonprofits in the European Union\. You'll need partners in other countries\./);

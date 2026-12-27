@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { copy } from "../lib/copy.mjs";
 import { FIT, fitOf, GROUPS, KNOWN, PLACES, TOPICS } from "../lib/fit.mjs";
-import { matches, reason } from "../scripts/match.js";
+import { beforeLabs, matches, reason } from "../scripts/match.js";
 
 const website = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -39,6 +39,12 @@ test("the closest fit comes first", () => {
   first({}, { checked: false }, you()); first({}, { soon: true }, you()); first({ where: ["Kenya"] }, { where: ["Kenya"], region: "Nairobi" }, you()); first({ topics: ["food", "health"] }, { topics: ["health", "food"] }, you({ topics: ["food"] }));
   first({ where: ["Worldwide"], checked: false }, { research: true, where: ["Kenya"] }, you()); first({ research: true }, { checked: false }, you({ who: "researcher" })); first({ type: "fellowship", research: true, where: ["Kenya"] }, { type: "fellowship", checked: false, soon: true }, you());
   first({ end: "2027-02-01" }, { end: "2027-06-01" }, you()); first({ end: "2027-06-01" }, {}, you()); first({ end: "2027-02-01" }, { end: "2027-01-11" }, you());
+});
+
+test("grants for research wait after the rest, unless they are all there is or a researcher asks", () => {
+  const lab = (id) => listing(id, { who: ["person", "researcher"], research: true }), shown = (set, answers = {}) => { const found = matches(set, you(answers), today); return [beforeLabs(found, you(answers).who), found.length]; };
+  assert.deepEqual(shown([lab("x"), ...filler(), lab("y")]), [3, 5]); assert.deepEqual(shown(filler()), [3, 3]);
+  assert.deepEqual(shown([lab("x"), lab("y")]), [2, 2], "all there is"); assert.deepEqual(shown([lab("x"), ...filler(), lab("y")], { who: "researcher" }), [5, 5]); assert.deepEqual(shown([]), [0, 0]);
 });
 
 test("a grant that takes a team says so, and says when someone can only join it", () => {

@@ -47,8 +47,8 @@ function compareDeadline(a: Opportunity, b: Opportunity): number {
   return ad.localeCompare(bd);
 }
 
-/** Every match, best first. The caller decides how many to show. `sure` is false when no listing has all the words, and these are only the closest. The last `near` only come close. */
-export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}): { found: Opportunity[]; sure: boolean; near: number } {
+/** Every match, best first. The caller decides how many to show. `sure` is false when no listing has all the words, and these are only the closest. The last `near` only come close. `labs` counts the grants for research that match too, and are left out. */
+export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}): { found: Opportunity[]; sure: boolean; near: number; labs: number } {
   let results = all.slice();
 
   if (opts.openOnly !== false) {
@@ -92,8 +92,8 @@ export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}
     return a.title.localeCompare(b.title);
   });
 
-  if (!opts.query?.trim()) return { found: results, sure: true, near: 0 };
-  const { all: found, sure, near, asks } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10));
-  if (asks.every((ask: { kind: unknown; who: string; place: string; about: unknown[]; rest: string[] }) => !ask.kind && !ask.who && !ask.place && !ask.about.length && !ask.rest.length)) return { found: results, sure: true, near: 0 }; // only small words, such as "for the"
-  return { found: found.map((l: { o: Opportunity }) => l.o), sure, near };
+  if (!opts.query?.trim()) return { found: results, sure: true, near: 0, labs: 0 };
+  const { all: found, labs, sure, near, asks } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10));
+  if (asks.every((ask: { kind: unknown; who: string; place: string; about: unknown[]; rest: string[] }) => !ask.kind && !ask.who && !ask.place && !ask.about.length && !ask.rest.length)) return { found: results, sure: true, near: 0, labs: 0 }; // only small words, such as "for the"
+  return { found: found.map((l: { o: Opportunity }) => l.o), sure, near, labs: labs.length };
 }

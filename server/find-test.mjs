@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { asWords, ideasIn, lookUp, understand } from "./build/find.js";
 import { GROUPS, PLACES } from "./build/fit.js";
+import { forMatching } from "./build/listing.js";
 import { searchOpportunities } from "./build/search.js";
 
 const pass = (what) => console.log(`ok - ${what}`), day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), WHERE = { places: PLACES, groups: GROUPS };
@@ -11,6 +12,7 @@ const real = JSON.parse(readFileSync(new URL("../data/opportunities.json", impor
 const listing = (id, fit, more = {}) => ({ id, title: id, type: "grant", organization: id, scope: "unknown", country: null, region: null, theme: [], category: "", description: "", eligibility: [], deadline: null, application_link: "https://example.org/", funding_amount: null, tips: [], tags: [], source: "https://example.org/", added_by: null, added_at: day(0), status: "active", fit, ...more });
 const ids = (listings, query, options = {}) => { const { found, sure } = searchOpportunities(listings, { query, ...options }); return { ids: found.map((o) => o.id), sure }; };
 const added = (listings, query, options = {}) => searchOpportunities(listings, { query, ...options }).near;
+const waiting = (listings, query, options = {}) => searchOpportunities(listings, { query, ...options }).labs; // grants for research that match, and are left out
 
 {
   const means = (query) => understand(query, WHERE).map(({ kind, who, place, to, about, rest }) => [kind?.types[0] ?? "", who, place + (to && ` to ${to}`), about.map((i) => i.name).join("+"), rest.join(" ")].join("|")).join(" or ");
@@ -65,11 +67,11 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
     listing("shut", ngo, { theme: ["health"], deadline: day(-1) }), listing("course", { who: ["student"], where: ["Worldwide"] }, { type: "fellowship", theme: ["health"] }), listing("intern", { who: ["student"], where: ["Worldwide"] }, { type: "internship", theme: ["health"] }),
   ];
   const health = ids(set, "grants in health"); assert.equal(health.sure, true);
-  for (const id of ["clinics", "wards", "kenya", "ghana", "not-kenya", "lab"]) assert.ok(health.ids.includes(id), id); for (const id of ["shut", "course", "intern", "schools"]) assert.ok(!health.ids.includes(id), id);
-  assert.equal(health.ids.at(-1), "lab", "research money comes last, unless someone asks for research"); assert.equal(ids(set, "health grants for researchers").ids[0], "lab");
+  for (const id of ["clinics", "wards", "kenya", "ghana", "not-kenya"]) assert.ok(health.ids.includes(id), id); for (const id of ["shut", "course", "intern", "schools", "lab"]) assert.ok(!health.ids.includes(id), id);
+  assert.equal(waiting(set, "grants in health"), 1, "research money waits, and is counted"); assert.equal(ids(set, "health grants for researchers").ids[0], "lab");
   pass("a subject finds what is about it, and the word \"grants\" alone finds nothing extra");
 
-  const either = ids(set, "health grants in Kenya or Ghana"); assert.deepEqual(either.ids.slice(0, 2).sort(), ["ghana", "kenya"], "what is open in only one of two places still counts"); assert.equal(either.sure, true); const alone = ["Kenya", "Ghana"].map((place) => ids(set, `health grants in ${place}`).ids); assert.ok(either.ids.every((id) => alone.flat().includes(id)), "two places find nothing that neither finds alone"); for (const id of ["clinics", "wards", "not-kenya", "lab"]) assert.ok(either.ids.includes(id), id);
+  const either = ids(set, "health grants in Kenya or Ghana"); assert.deepEqual(either.ids.slice(0, 2).sort(), ["ghana", "kenya"], "what is open in only one of two places still counts"); assert.equal(either.sure, true); const alone = ["Kenya", "Ghana"].map((place) => ids(set, `health grants in ${place}`).ids); assert.ok(either.ids.every((id) => alone.flat().includes(id)), "two places find nothing that neither finds alone"); for (const id of ["clinics", "wards", "not-kenya"]) assert.ok(either.ids.includes(id), id); assert.equal(waiting(set, "health grants in Kenya or Ghana"), 1);
   const abroad = [listing("british", { who: ["student"], where: ["Worldwide"], not_where: ["United Kingdom"] }, { type: "fellowship" }), listing("local", { who: ["student"], where: ["United Kingdom"] }, { type: "fellowship" }), listing("elsewhere", { who: ["student"], where: ["Worldwide"] }, { type: "fellowship" })];
   assert.deepEqual(ids(abroad, "UK scholarships for Nigerians").ids, ["british", "elsewhere"], "one that only British people can win is left out"); assert.equal(added(abroad, "UK scholarships for Nigerians"), 1); assert.deepEqual(ids(abroad.slice(1), "UK scholarships for Nigerians"), { ids: ["elsewhere"], sure: false });
   assert.deepEqual(ids([listing("open", { ...ngo, where: ["Nigeria"] })], "Swiss funding for Nigerian NGOs"), { ids: ["open"], sure: false }, "with no Swiss money, what is open to them comes close");
@@ -100,7 +102,6 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
   wins("health grants", listing("ours", ngo, health2), listing("theirs", ngo, { ...health2, added_by: "government", deadline: day(9) }), "Hebanam's own come before a government's");
   wins("health grants", listing("africa", { ...ngo, where: ["Africa"] }, health2), listing("anywhere", ngo, health2), "what people in Africa can apply for comes first"); wins("health grants", listing("anywhere", ngo, health2), listing("france", { ...ngo, where: ["France"] }, health2));
   wins("health grants", listing("open", ngo, health2), listing("waiting", ngo, { ...health2, status: "upcoming" }), "one that nobody can start on yet comes later"); wins("health grants", listing("open", ngo, health2), listing("Health fund", ngo, { ...health2, status: "upcoming" }), "even with a better name");
-  wins("health grants", listing("clinic", ngo, health2), listing("trial", { who: ["nonprofit", "researcher"], where: ["Worldwide"], research: true }, health2), "money for research comes later for everyone else");
   wins("health grants for researchers", listing("lab", { who: ["researcher"], where: ["Worldwide"], research: true }, health2), listing("prize", { who: ["researcher"], where: ["Worldwide"] }, health2), "a researcher sees research first");
   assert.equal(ids([listing("Animal health", ngo, { theme: ["food"] }), listing("doctors", ngo, health2)], "health").ids[0], "doctors", "a name does not beat what a grant is about");
   wins("grants for women", listing("fund", { ...ngo, only: ["women"] }), listing("mention", ngo, { description: "Women and men can apply." }), "a fund only for women comes first for women");
@@ -110,15 +111,18 @@ const added = (listings, query, options = {}) => searchOpportunities(listings, {
   assert.deepEqual(ids([listing("schools", ngo, { theme: ["education"] }), listing("both", ngo, { theme: ["education"], description: "Ends domestic violence." })], "tfgbv education").ids, ["both"], "the closest are the closest, not all that share a word");
   pass("what fits better comes first");
 
-  // Money for research is of no use to most nonprofits. However well it fits the words, it waits until the end.
+  // Money for research is of no use to most nonprofits. However well it fits the words, it is counted and left out, until someone asks for it.
   const lab = (id, more) => listing(id, { who: ["nonprofit", "researcher"], where: ["Worldwide"], research: true }, { ...health2, ...more }), campus = listing("campus", { who: ["researcher"], where: ["Worldwide"] }, health2), clinics = Array.from({ length: 5 }, (_, i) => listing(`c${i}`, { ...ngo, where: ["France"] }, health2)), order = (set, query) => ids(set, query).ids;
-  assert.deepEqual(order([lab("Health grants in Africa"), campus, ...clinics], "health").slice(0, 5).sort(), ["c0", "c1", "c2", "c3", "c4"], "the best research grant comes after the least of the others");
+  assert.deepEqual(order([lab("Health grants in Africa"), campus, ...clinics], "health").sort(), ["c0", "c1", "c2", "c3", "c4"]); assert.equal(waiting([lab("Health grants in Africa"), campus, ...clinics], "health"), 2, "what only universities can get waits too");
+  assert.equal(waiting([lab("a"), lab("b", { status: "closed" }), ...clinics], "health"), 1, "closed ones are not counted"); assert.equal(waiting([lab("a"), ...clinics], "health research"), 0, "nothing waits when someone asks for research"); assert.deepEqual(order([lab("a"), campus, ...clinics], "health research").slice(0, 2).sort(), ["a", "campus"], "the word finds all that waited");
+  const mind = { description: "Mental health." }, minds = [lab("Mental health trials", mind), listing("listeners", ngo, { ...health2, ...mind })]; assert.deepEqual(order(minds, "mental health"), ["listeners"], "a subject is not a name"); assert.equal(waiting(minds, "mental health"), 1); assert.deepEqual(order(minds, "mental health trials"), ["Mental health trials"]);
+  { const count = (some) => lookUp(some.map((o) => ({ ...forMatching(o), name: asWords(o.title), text: asWords(o.title), about: [], closed: false })), "health", WHERE, day(0)); const both = count([lab("trial"), ...clinics]), alone = count([lab("trial")]); assert.deepEqual([both.open, both.list.length, both.labs.length], [5, 5, 1], "the count leaves them out"); assert.deepEqual([alone.open, alone.list.length, alone.labs.length], [1, 1, 0]); }
   for (const asked of ["health research", "health grants for researchers"]) assert.equal(order([...clinics, lab("trial")], asked)[0], "trial", asked);
   assert.equal(order([...clinics, lab("Healthy Hearts Research Award")], "healthy hearts research award")[0], "Healthy Hearts Research Award", "a grant's own name still finds it");
   assert.equal(order([listing("fellows", { who: ["person", "researcher"], where: ["Worldwide"], research: true }, { ...health2, type: "fellowship" }), listing("other", { who: ["person"], where: ["France"] }, { ...health2, type: "fellowship", status: "upcoming" })], "health fellowships")[0], "fellows", "a research fellowship is for a person, and keeps its place");
-  const mix = [lab("Online violence study"), online, listing("close", ngo, { description: "Ends domestic violence." })]; assert.deepEqual(order(mix, "grants for tfgbv"), ["online", "close", "Online violence study"], "it does not push down what comes close"); assert.equal(added(mix, "grants for tfgbv"), 2);
-  assert.deepEqual(order([mix[0]], "grants for tfgbv"), ["Online violence study"], "alone, it is still found");
-  pass("money for research comes last, unless someone asks for it");
+  const mix = [lab("Online violence study"), online, listing("close", ngo, { description: "Ends domestic violence." })]; assert.deepEqual(order(mix, "grants for tfgbv"), ["online", "close"], "it does not push down what comes close"); assert.equal(added(mix, "grants for tfgbv"), 1); assert.equal(waiting(mix, "grants for tfgbv"), 1);
+  assert.deepEqual(order([mix[0]], "grants for tfgbv"), ["Online violence study"], "alone, it is still found"); assert.equal(waiting([mix[0]], "grants for tfgbv"), 0);
+  pass("money for research waits, unless someone asks for it or nothing else fits");
 
   const work = [listing("a-uganda", { who: ["nonprofit"], where: ["Uganda", "Africa"], work: "Uganda" }, { theme: ["health"] }), listing("b-any", { who: ["nonprofit"], where: ["Africa"] }, { theme: ["health"] })];
   assert.deepEqual(ids(work, "health grants in Kenya").ids, ["b-any", "a-uganda"]); assert.deepEqual(ids(work, "health grants in Uganda").ids, ["a-uganda", "b-any"]);

@@ -51,6 +51,12 @@ export const matches = (listings, you, today) => {
   return whole.length < 3 ? all.slice(0, 3) : whole;
 };
 
+/**
+ * How many of these to show first. Grants for research come after the rest, and wait until someone asks to see them.
+ * All of them when the applicant is a researcher, or when nothing else fits.
+ */
+export const beforeLabs = (found, who) => (who === "researcher" ? 0 : found.findLastIndex((m) => !forLabs(m.l)) + 1) || found.length;
+
 /** A place in a sentence: "the United States", "Kenya". */
 export const inWords = (p) => (/^(United|European Union|Commonwealth|Netherlands|Gambia|Bahamas|Maldives|Philippines|Comoros|Seychelles|Midwest|Midlands)|(Islands|Republic)$|Republic of/.test(p) ? `the ${p}` : p);
 

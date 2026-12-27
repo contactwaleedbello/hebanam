@@ -9,7 +9,7 @@ import { searchOpportunities } from "./search.js";
 import { getTips } from "./tips.js";
 import { FIT, TOPICS } from "./fit.js";
 import { forMatching } from "./listing.js";
-import { inWords, matches as matching, rate, reason } from "./match.js";
+import { beforeLabs, inWords, matches as matching, rate, reason } from "./match.js";
 import { findPlace } from "./place.js";
 
 function verificationLabel(o: Opportunity): string {
@@ -94,7 +94,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       title: "Find what fits an applicant",
       description:
         "Find open fellowships, grants, internships, seminars and events that one applicant can apply for. " +
-        "It leaves out every listing that rules the applicant out, by who can apply or where, and puts the closest fit first. Grants that pay for research come last, unless the applicant is a researcher. " +
+        "It leaves out every listing that rules the applicant out, by who can apply or where, and puts the closest fit first. Grants that pay for research are counted but left out, unless the applicant is a researcher. " +
         "Each result says why it fits, or what the listing does not state. " +
         "Use it when someone asks what they are eligible for, or wants funding for themselves or their organisation. " +
         "It covers the listings that Hebanam holds: its own, and where the server reads them each day, open grants from the United States and United Kingdom governments and the European Union.",
@@ -117,7 +117,8 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       const listings = open.map((o) => ({ ...forMatching(o), o })), told = { women: args.women, "under-35": args.under_35 };
       const only = FIT.only.filter((rule) => told[rule as keyof typeof told]), unsaid = FIT.only.filter((rule) => told[rule as keyof typeof told] === undefined);
       const you = { who: args.who, place: home.place, groups: home.groups, topics: args.topics ?? [], want: args.want ?? "any", only };
-      const found = matching(listings, you, today) as { l: (typeof listings)[number]; misses: number; as: string | null; at: string | null; leads: boolean; team: string }[];
+      const every = matching(listings, you, today) as { l: (typeof listings)[number]; misses: number; as: string | null; at: string | null; leads: boolean; team: string }[];
+      const found = every.slice(0, beforeLabs(every, args.who)), labs = every.length - found.length;
       const who = REASONS.forWho[args.who as keyof typeof REASONS.forWho], country = inWords(home.place);
       // Listings that would fit too, if the applicant were a woman or under 35. Nobody has said.
       const more = unsaid.length ? listings.filter((l) => !rate(l, you, today) && rate(l, { ...you, only: [...only, ...unsaid] }, today)?.misses === 0).length : 0;
@@ -132,6 +133,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       return reply([
         found.some((m) => m.misses) ? say("C-02") : say("C-01", { shown: shown.length, matches: found.length, who, country }),
         ...shown.map((m) => formatSummary(m.l.o, reason(m, REASONS))),
+        labs ? say("C-19", { n: labs }) : "",
         also,
         say("C-04"),
         say("K-65"),
@@ -160,7 +162,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       title: "Search opportunities",
       description:
         "Look up Hebanam's fellowships, grants, internships, seminars and events by words, type, country, theme or deadline. " +
-        "With words, the closest fit comes first, and what people in Africa can apply for comes before the rest unless the words name another place. It reads a subject, a place, a kind of applicant and a kind of funding, such as 'health grants for NGOs in Kenya' or 'embassy grants in Ghana', and says so when nothing has all of them. Grants that pay for research come last, unless the words ask for research. " +
+        "With words, the closest fit comes first, and what people in Africa can apply for comes before the rest unless the words name another place. It reads a subject, a place, a kind of applicant and a kind of funding, such as 'health grants for NGOs in Kenya' or 'embassy grants in Ghana', and says so when nothing has all of them. Grants that pay for research are counted but left out, unless the words ask for research, such as 'health research grants in Kenya'. " +
         "Without words, results come in priority order: global → africa → thematic → country → unknown, so a user is never limited to their own country. " +
         "To check what one applicant can apply for, find_matches is more exact. " +
         "Scope 'unknown' means Hebanam could not tell from the listing who can apply: tell the user to check before applying. " +
@@ -224,7 +226,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
         deadlineAfter: args.deadline_after,
         openOnly: args.open_only,
       };
-      const { found: matches, sure, near } = searchOpportunities(all, options);
+      const { found: matches, sure, near, labs } = searchOpportunities(all, options);
 
       if (!matches.length || !sure) answered("search-none");
       if (!matches.length) {
@@ -238,6 +240,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
       return reply([
         near ? say("C-13", { term: args.query!.trim(), n: matches.length - near }) : sure ? say("K-191", { shown: shown.length, matches: matches.length }) : say("C-11", { term: args.query!.trim() }),
         ...shown.map((o) => formatSummary(o)),
+        labs ? say("C-18", { n: labs }) : "",
         "Use get_opportunity with an id for full details, eligibility, and tips.",
         say("K-65"),
         near || !sure ? say("C-17") : "",
