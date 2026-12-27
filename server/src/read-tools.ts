@@ -231,7 +231,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
         // A listing that matches but has closed is not the same as no match.
         const hidden = args.open_only === false ? 0 : searchOpportunities(all, { ...options, openOnly: false }).found.length;
         const term = args.query?.trim();
-        return reply([hidden && term ? say("N-03", { term }) : say("K-192"), hidden && say("K-162", { hidden })].filter(Boolean).join("\n"));
+        return reply([hidden && term ? say("N-03", { term }) : say("K-192"), hidden && say("K-162", { hidden }), say("C-17")].filter(Boolean).join("\n"));
       }
 
       const shown = matches.slice(0, args.limit ?? 10);
@@ -240,7 +240,8 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
         ...shown.map((o) => formatSummary(o)),
         "Use get_opportunity with an id for full details, eligibility, and tips.",
         say("K-65"),
-      ].join("\n\n"));
+        near || !sure ? say("C-17") : "",
+      ].filter(Boolean).join("\n\n"));
     },
   );
 

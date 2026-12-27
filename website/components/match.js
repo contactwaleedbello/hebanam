@@ -19,6 +19,9 @@ const QUESTIONS = [
   ["only", copy.only, <Chips key="only" of={copy.onlyAnswers} />],
 ];
 
+/** Offers a request to paste into the visitor's own assistant, which can look further than our list. */
+export const Beyond = ({ text, ...rest }) => <div className="beyond" {...rest}><p>{text} <button className="plain" type="button">{copy.beyondCopy}</button></p><p className="quiet" role="status" /><pre hidden /></div>;
+
 export const Match = () => (
   <>
     <section className="start ask" id="ask" aria-labelledby="ask-title">
@@ -65,7 +68,7 @@ export const Match = () => (
       <p id="you-none" hidden>{copy.forYouNone}</p>
       <div className="after">
         <button className="button" type="button" id="you-more" hidden>{copy.more}</button>
-        <div id="beyond"><p>{copy.beyond} <button className="plain" type="button">{copy.beyondCopy}</button></p><p className="quiet" role="status" /><pre hidden /></div>
+        <Beyond id="beyond" text={copy.beyond} />
       </div>
     </section>
   </>

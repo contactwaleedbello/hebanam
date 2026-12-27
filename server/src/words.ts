@@ -36,6 +36,7 @@ export const WORDS = {
   "C-14": "It opens on {date}.",
   "C-15": "It opens in {month}.",
   "C-16": "It may be open now. The funder said {month}.",
+  "C-17": "Hebanam has only some of what is open, and other funders may fit better. It has not checked anything found elsewhere.",
   "C-07": "None of Hebanam's {n} open listings is open to {who} in {country}. Other funders have more.",
 } as const;
 

@@ -127,6 +127,19 @@ const factsOf = (row) => {
 };
 const YOU = "hebanam-you", kept = () => { try { const you = JSON.parse(localStorage.getItem(YOU)); return you && typeof you === "object" ? you : null; } catch { return null; } };
 
+// A request that asks the visitor's own assistant to search the web. It goes only where they paste it. `describe` gives the lines about them.
+let aboutThem = () => ""; // their answers to the questions, in words
+const offer = (box, describe) => {
+  const told = $("[role=status]", box), written = $("pre", box), clear = () => { told.textContent = ""; written.hidden = true; };
+  $("button", box).addEventListener("click", async () => {
+    const mine = aboutThem(), text = [words.request, ...describe(), mine && `${words.aboutMe} ${mine}`].filter(Boolean).join("\n\n");
+    clear();
+    try { await navigator.clipboard.writeText(text); told.textContent = words.beyondCopied; }
+    catch { written.textContent = text; written.hidden = false; told.textContent = words.copyFailed; getSelection().selectAllChildren(written); }
+  });
+  return clear;
+};
+
 // Five questions, and the listings that fit. The answers stay in this browser, under one name, until someone clears them.
 const ask = $("#ask");
 if (ask) {
@@ -158,7 +171,7 @@ if (ask) {
   let turn = 0;
   const know = async () => {
     const mine = ++turn;
-    told.textContent = ""; written.hidden = true; cards.replaceChildren(); list.classList.add("wait"); state("known");
+    fresh(); cards.replaceChildren(); list.classList.add("wait"); state("known");
     await Promise.race([government(), new Promise((ok) => setTimeout(ok, 1500))]); // on a slow line, our own listings will do
     if (mine !== turn) return;
     list.classList.remove("wait");
@@ -219,19 +232,12 @@ if (ask) {
   for (const b of $$("[data-back]", ask)) b.addEventListener("click", () => step(open() - 1));
   const forget = () => { sure = []; try { localStorage.removeItem(YOU); } catch { /* it kept nothing */ } put({}); step(0); };
   close.addEventListener("click", () => { sure = []; const you = kept(); if (!you) { put({}); step(0); $("[data-next]", ask).focus(); return; } put(you); know(); $("#change").focus(); });
-  // The answers go into the request that the person copies. Where they paste it is up to them.
-  const about = () => {
+  const about = aboutThem = () => {
     const labels = (question) => of(question).filter(pressed).map((b) => b.textContent).join(", "), [who, topics, want, only] = ["who", "topics", "want", "only"].map(labels);
     const lines = [[who, place.value && fill(words.aboutPlace, { place: inWords(place.value) })].filter(Boolean).join(", "), topics && fill(words.aboutTopics, { topics }), want && fill(words.aboutWant, { want }), only];
     return lines.filter(Boolean).map((line) => line.replace(/\.?$/, ".")).join(" ");
   };
-  const beyond = $("#beyond"), told = $("[role=status]", beyond), written = $("pre", beyond);
-  $("button", beyond).addEventListener("click", async () => {
-    const mine = about(), text = mine ? `${words.request}\n\n${words.aboutMe} ${mine}` : words.request;
-    written.hidden = true; told.textContent = "";
-    try { await navigator.clipboard.writeText(text); told.textContent = words.beyondCopied; }
-    catch { written.textContent = text; written.hidden = false; told.textContent = words.copyFailed; getSelection().selectAllChildren(written); }
-  });
+  const fresh = offer($("#beyond"), () => []);
   moreFits.addEventListener("click", () => { const at = shown; showMore(6); $("a", cards.children[at]).focus(); });
   $("#change").addEventListener("click", () => { sure = []; step(1); });
   $("#forget").addEventListener("click", forget);
@@ -250,19 +256,22 @@ if (results) {
   $$("li", results).forEach(enter);
   const places = $$("#ask option").filter((o) => o.value).map((o) => ({ place: o.value, groups: o.dataset.in?.split("|") ?? [] })), groups = {};
   for (const { place, groups: names } of places) for (const name of names) (groups[name] ??= []).push(place);
-  let every = false, shown = STEP, timer, matched = false, counted, settled;
+  // Our list is only a part of what exists. When it has little or nothing that fits, the search can go on elsewhere.
+  const wider = $("#beyond-search"), unsaid = offer(wider, () => [fill(words.lookingFor, { term: q.value.trim() })]);
+  let every = false, all = false, last, shown = STEP, timer, matched = false, counted, settled;
   // A search counts once it has settled, not at each letter.
   const settle = () => { clearTimeout(settled); const term = asWords(q.value); if (term.length < 4 || term === counted) return; counted = term; report("search"); if (!matched) report("search-none"); };
   const draw = () => {
     const term = q.value.trim(), start = term.length < 2; // one letter matches too much to be useful
     main.dataset.view = start ? "start" : "results"; clear.hidden = !q.value;
-    if (!start && !every) { every = true; government().then(() => { const had = new Set(rows.map((l) => l.row)); $$("li", results).filter((r) => !had.has(r)).forEach(enter); draw(); }); }
+    if (!start && !every) { every = true; government().then(() => { all = true; const had = new Set(rows.map((l) => l.row)); $$("li", results).filter((r) => !had.has(r)).forEach(enter); draw(); }); }
     if (start) { count.textContent = ""; more.hidden = true; return; }
     const { list, near, sure, open } = lookUp(rows, term, { places, groups, you: kept() }, today);
     for (const { row } of rows) row.hidden = true;
     list.forEach(({ row }, i) => { row.hidden = i >= shown; }); results.prepend(...list.map((l) => l.row));
     count.textContent = fill(near ? (open === 1 ? words.countFewOne : words.countFew) : open === 1 ? words.countOne : open ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n: open, term });
     more.hidden = shown >= list.length; matched = sure;
+    wider.hidden = !all || (sure && open > 0 && !near); if (term !== last) unsaid(); last = term;
   };
   // The address holds the search, so it can be shared, and Back works.
   const read = () => { q.value = new URLSearchParams(location.search).get("q") ?? ""; shown = STEP; draw(); };
