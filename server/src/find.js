@@ -110,6 +110,7 @@ const spread = (text, any) => {
   return made.map((t) => t + text.slice(from));
 };
 
+const PAYERS = "(?:small )?(?:grants?|funding|funds?|funders?|money|donors?|aid|foundations?|charit(?:y|ies)|governments?)";
 const PEOPLE = "students?|citizens?|nationals?|people|wom[ae]n|girls|youths?|graduates?|professionals?";
 /** One thing that someone asks for. Each part is taken out as it is read, and `rest` holds the words that are left. */
 const read = (words, { all, any }) => {
@@ -134,7 +135,8 @@ const read = (words, { all, any }) => {
   for (const idea of IDEAS) if (take(idea.typed) && !about.includes(idea)) about.push(idea);
   const rest = text.replace(/,/g, " ").replace(/ +/g, " ").replace(SMALL, "").split(" ").filter(Boolean);
   const there = !!home && !away && says({ forms: `${home.name}${ALIASES[home.name] ? `|${ALIASES[home.name]}` : ""}` }, " (?:in|at)(?: the)? @ "); // "in the UK", not "for British"
-  return { kind, who, place: home?.place ?? "", to: away?.place ?? "", giver, there, people: !!home && (!!away || people(home, "for|from")), about, rest };
+  const pays = !!home && !away && says(home, ` @ ${PAYERS} `); // "Swiss grants"
+  return { kind, who, place: home?.place ?? "", to: away?.place ?? "", giver, pays, there, people: !!home && (!!away || people(home, "for|from")), about, rest };
 };
 
 // The parts that one side of an "or" can take from the other: "health or education grants in Kenya" asks for grants in Kenya twice.
@@ -148,6 +150,8 @@ export const understand = (query, where) => {
   if (/\bU\.?S\.?\b/.test(query) || / (?:in|from) (?:the )?us /.test(text)) text = text.replace(/ us /, " usa ");
   if (/\bAU\b/.test(query)) text = text.replace(/ au /g, " african union ");
   for (const b of BODIES) text = text.replace(b.said, ` ${b.token}`);
+  // "Swiss grants" may be for someone in Switzerland, or money from there for someone elsewhere. "Kenyan grants" are for Kenyans.
+  const bothWays = (ask) => (ask.pays && !/Africa|Asia|Latin/.test(ask.place) && !where.groups.Africa?.includes(ask.place) ? [ask, { ...ask, place: "", to: ask.place, there: false, people: false }] : [ask]);
   const readings = spread(text, bodies).flatMap((t) => spread(t, map.any)).slice(0, MOST).flatMap((t) => {
     const sides = t.replace(/ ,(?= )/g, "").split(/ or(?= )/).slice(0, MOST).map((side) => read(`${side.trimEnd()} `, map)), full = sides.filter((side) => SHARED.some((part) => said(side, part)));
     if (full.length < 2) return [full[0] ?? sides[0]];
@@ -155,7 +159,7 @@ export const understand = (query, where) => {
       const from = said(side, part) ? [] : full.filter((other) => said(other, part));
       return from.length ? made.flatMap((ask) => from.map((other) => ({ ...ask, ...Object.fromEntries(part.map((key) => [key, other[key]])) }))) : made;
     }, [side]));
-  });
+  }).flatMap(bothWays);
   const seen = new Set(), same = (ask) => JSON.stringify([ask.kind?.types, ask.who, ask.place, ask.to, ask.giver, ask.about.map((i) => i.name), ask.rest]);
   return readings.filter((ask) => !seen.has(same(ask)) && seen.add(same(ask))).slice(0, MOST).map((ask) => ({ ...ask, phrase }));
 };
@@ -199,7 +203,7 @@ export const lookUp = (listings, query, where, today) => {
 /** How well a listing fits one reading of a search. */
 const judge = (ask, listings, where, today) => {
   const money = !ask.kind || ask.kind.types[0] === "grant", { kind, who, there, about, rest, phrase } = ask, EVERY = ["women", "under-35"];
-  const namesOf = (name, more = "") => { const at = asWords(name).trim(); return whole(`${at}\\w*${ALIASES[at] ? `|${ALIASES[at]}` : ""}${more}`); }, sourceOf = (name) => name && namesOf(name, name === "United States" ? "|u s" : ""), givers = sourceOf(ask.giver);
+  const namesOf = (name, more = "", after = "") => { const at = asWords(name).trim(); return whole(`(?:${at}\\w*${ALIASES[at] ? `|${ALIASES[at]}` : ""}${more})${after}`); }, sourceOf = (name) => name && namesOf(name, name === "United States" ? "|u s" : ""), givers = sourceOf(ask.giver);
   // "Kenya embassy grants" asks about embassies in Kenya, because no Kenyan embassy gives any here.
   const giver = givers && listings.some((l) => level(l, ideaNamed("embassies")) && holds(givers, l.name)) ? givers : null, place = ask.place || (giver ? "" : ask.giver);
   const inside = where.groups[place], home = where.places.find((p) => p.place === place), names = place && namesOf(place);
@@ -225,7 +229,8 @@ const judge = (ask, listings, where, today) => {
     return [...home.groups, "Worldwide"].some((p) => l.where.includes(p)) && !home.groups.some((p) => l.not.includes(p)) ? 1 + named : named ? -3 : null;
   };
 
-  const goThere = !!place && !money && !ask.people && kept.place !== place, toward = sourceOf(ask.to);
+  const goThere = !!place && !money && !ask.people && kept.place !== place, toward = sourceOf(ask.to), payer = ask.to && ask.pays && namesOf(ask.to, "", ` ${PAYERS}`);
+  const plain = (text) => text.replace(/ (?:latin america|new england)/g, "");
   const asked = about.length + rest.length + (giver ? 1 : 0) + (toward ? 1 : 0);
   const of = (l) => {
     // A funder's or a programme's own name always counts.
@@ -259,7 +264,7 @@ const judge = (ask, listings, where, today) => {
       if (n) { hits++; score += 2 * n; } else near = Math.max(near, ...idea.near.map((name, i) => (level(l, ideaNamed(name)) ? 0.9 - 0.2 * i : 0)));
     }
     if (giver) { const n = holds(giver, l.name) ? 3 : holds(giver, l.text) ? 1 : 0; if (n) hits++; score += 2 * n; }
-    if (toward) { const n = holds(toward, l.name) || (!money && l.not.includes(ask.to)) ? 3 : l.work === ask.to || holds(toward, l.text.replace(/ latin america/g, "")) ? 1 : 0; if (n) hits++; else near = Math.max(near, 0.5); score += 2 * n; } // a British scholarship is not for British people. One that is only open to them comes close
+    if (toward) { const n = holds(toward, plain(l.name)) || (!money && l.not.includes(ask.to)) ? 3 : payer ? +holds(payer, plain(l.text)) : l.work === ask.to || holds(toward, plain(l.text)) ? 1 : 0; if (n) hits++; else near = Math.max(near, 0.5); score += 2 * n + (ask.pays && n ? 4 : 0); } // a British scholarship is not for British people. One that is only open to them comes close
     for (const w of rest) { const n = has(l.name, w) ? 3 : has(l.text, w) ? 1 : 0; if (n) hits++; score += 2 * n; }
     const full = exact || (right && hits === asked);
     return { l, score, exact, full, close: money ? hits + near + (right ? 0.05 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not
