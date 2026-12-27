@@ -1,6 +1,8 @@
 # Handoff Notes — Hebanam
 
 > **New name, 2026-12-26:** Posivio became **Hebanam**, Fulfulde for "get me". The maintainer chose it.
+> - Fulfulde spells the word "heɓanam", with a hooked ɓ. The name, the logo and the address use a
+>   plain b, so anyone can type them.
 > - The site's address is `https://hebanam.fly.dev`. The old one passes assistants on and sends
 >   people to the new one: see "The old address" in `docs/install.md`.
 > - The approved records in `project/`, `RELEASE_NOTES.md` for v0.1.1 and the dated notes below keep
