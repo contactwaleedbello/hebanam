@@ -28,8 +28,12 @@
 >   font for a year, so a changed font needs a new file name.
 > - Two choices differ from the brand files: the homepage headline is larger (72 px, not 56), and
 >   sentences say "Hebanam" while the logo says "hebanam".
-> - **Still a draft:** the brand files mark the logo as not approved, and nobody has checked the name or
->   the logo for trademarks. The symbol can read as an "F".
+> - **The logo is "Open Horizon"** (2026-12-27), an "h" in two parts. It replaced "Open Gate", which could
+>   read as an "F" and never went live. `website/public/` has the same symbol for browser tabs, phones
+>   and assistants. Use the outlined files as they are: never retype, recolour or stretch the logo. The
+>   whole logo needs 40 px of height, so screens under 350 px show only the symbol.
+> - The maintainer asked for this logo on the site, but their brand files still list its artwork review
+>   as open. Nobody has checked the name or the logo for trademarks.
 > - The Claude Desktop file has no icon yet. Add one with its next release.
 
 ## Status: v0.1.1 published; HTTP transport with OAuth 2.1 + DCR **deployed** at https://hebanam.fly.dev/mcp and verified live; WorkBuddy agent test passed; Claude Desktop installation test deferred

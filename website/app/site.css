@@ -33,9 +33,10 @@ a:hover { text-decoration-thickness: 2px; }
 /* The old address sends people to "#posivio", so only they see this. */
 .moved { display: none; padding: 12px 20px; background: var(--ink); color: var(--on-ink); text-align: center; }
 .moved:target { display: block; }
-.header, .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 16px; }
+.header, .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-block: 16px; }
 .brand { margin-left: -6px; } /* the logo's own margin, so its shape lines up with the text below */
 .brand svg { display: block; height: 44px; }
+@media (max-width: 350px) { .brand [aria-hidden] { display: block; width: 44px; overflow: hidden; } } /* no room for the name, so only the symbol */
 .header a { color: var(--ink); text-decoration: none; }
 .header nav a { display: inline-flex; align-items: center; min-height: 24px; }
 .header nav a + a { margin-left: 24px; }
