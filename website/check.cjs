@@ -411,7 +411,7 @@ async function opens(b, day) {
   const rows = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll("#results li")].map((r) => [r.querySelector("a").getAttribute("href").split("/")[2], [...r.querySelectorAll(":scope > p")].filter((e) => !e.hidden).at(-1).textContent])));
   for (const o of opening) {
     const row = rows[o.id], ends = o.deadline && name(o.deadline), month = o.opens.length === 7, ahead = day < dayOf(o.opens);
-    expect(ahead ? row === `Opens ${name(o.opens)}${ends ? `Closes ${ends}` : ""}` : shut(o, day) ? row.includes(copy.closed) : ends ? row.startsWith(ends) && !/Opens/.test(row) : row === (month ? copy.maybeOpen : copy.noDeadline), `${o.id} on ${day}: its row says "${row}"`);
+    expect(ahead ? row === `Opens ${name(o.opens)}${ends ? `Closes ${ends}` : ""}` : shut(o, day) ? row.includes(copy.closed) : ends ? row.startsWith(ends) && !/Opens/.test(row) : row === (month ? copy.maybeOpen : o.rolling ? copy.rolling : copy.noDeadline), `${o.id} on ${day}: its row says "${row}"`);
     if (!kinds.includes(o) || Math.abs(Date.parse(day) - Date.parse(dayOf(o.opens))) > 864e5) continue;
     await p.goto(at(`/opportunity/${o.id}/`)); const page = await p.evaluate((t) => ({ facts: [...document.querySelectorAll("dl > div")].filter((e) => e.checkVisibility()).map((e) => e.innerText.replace(/\s+/g, " ")).join(" | "), maybe: [...document.querySelectorAll("main span")].some((e) => e.checkVisibility() && e.textContent.trim() === t) }), copy.upcoming);
     expect(page.facts.includes(`Opens ${name(o.opens)}`) === ahead && page.maybe === (month && !ahead), `${o.id} on ${day}: its page says "${page.facts}"`);
