@@ -147,6 +147,7 @@ function files() {
     const title = html.match(/<title>(.*?)<\/title>/)?.[1]; if (!title || (titles.has(title) && !f.startsWith("404"))) problems.push(`${f}: no title of its own: ${title}`); titles.set(title, f);
     if (feeds.test(text)) problems.push(`${f}: names a collection source: ${text.match(new RegExp(`.{30}(${feeds.source}).{20}`, "i"))?.[0]}`);
     for (const [tag, , address] of html.matchAll(/<(?:script|link|img)[^>]*(src|href)="([^"]*)"[^>]*>/g)) if (!/^\/(fonts\/[\w-]+\.woff2|favicon\.(ico|svg)|apple-touch-icon\.png)$/.test(address) || !existsSync(join(out, address))) problems.push(`${f}: loads another file: ${tag}`);
+    const preview = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]; if (!preview?.startsWith("https://hebanam.fly.dev/") || !existsSync(join(out, new URL(preview).pathname))) problems.push(`${f}: no picture for a shared link: ${preview}`);
     if (!text.includes(copy.footer.replace("'", "&#x27;"))) problems.push(`${f}: no reminder to check the funder's page`);
     if (/<(?:h\d|p|li|a|dt|dd|span)[^>]*><\/(?:h\d|li|a|dt|dd|span)>/.test(text)) problems.push(`${f}: an empty piece of text`);
     for (const [, link] of body.matchAll(/ href="(\/[^"]*)"/g)) { const [path, hash] = link.replace(/\?[^#]*/, "").split("#"); const target = join(out, path, "index.html"); if (!existsSync(target)) problems.push(`${f}: broken link ${link}`); else if (hash && !readFileSync(target, "utf8").includes(`id="${hash}"`)) problems.push(`${f}: nothing at ${link}`); }

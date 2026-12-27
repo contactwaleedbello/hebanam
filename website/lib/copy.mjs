@@ -9,6 +9,7 @@ export const copy = {
   footer: "Check the funder's page before you apply.",
   source: "Source code",
   privacy: "Privacy",
+  previewAlt: "Hebanam. Find grants, fellowships and internships. Free. No AI needed.", // the picture that a shared link shows
 
   // Home
   homeTitle: "Hebanam: ask your AI for funding",

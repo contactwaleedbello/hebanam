@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { preload } from "react-dom";
 import { Footer } from "../components/parts";
-import { copy } from "../lib/copy.mjs";
+import { copy, ENDPOINT } from "../lib/copy.mjs";
 
 const read = (...file) => readFileSync(path.resolve(process.cwd(), ...file), "utf8");
 // The styles sit inside the page, so nothing has to load before it can be read. Only the fonts come later.
@@ -15,6 +15,13 @@ const code = ["match.js", "find.js", "site.js"].map((file) => read("scripts", fi
 const script = `(words => {${code}})(${words});`;
 // While developing, Next.js reads the page first, so ours waits for it.
 const inline = process.env.NODE_ENV === "development" ? `addEventListener("load", () => setTimeout(() => {${script}}, 500))` : script;
+
+// What WhatsApp, LinkedIn, Facebook and X show when someone shares a link. Each page adds its own title and description.
+export const metadata = {
+  metadataBase: new URL("/", ENDPOINT),
+  openGraph: { type: "website", siteName: copy.brand, locale: "en_GB", images: [{ url: "/preview.png", width: 1200, height: 630, alt: copy.previewAlt }] },
+  twitter: { card: "summary_large_image" },
+};
 
 export default function RootLayout({ children }) {
   for (const weight of ["regular", "bold"]) preload(`/fonts/manrope-${weight}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
