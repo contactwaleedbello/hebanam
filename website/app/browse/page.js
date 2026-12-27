@@ -2,9 +2,9 @@ import { Card, Row } from "../../components/listing";
 import { Match } from "../../components/match";
 import { Header, Main } from "../../components/parts";
 import { copy } from "../../lib/copy.mjs";
-import { inOrder, newest, open } from "../../lib/register";
+import { inOrder, newest } from "../../lib/register";
 
-export const metadata = { title: copy.searchTitle, description: copy.lede.join(open.length) };
+export const metadata = { title: copy.searchTitle, description: copy.browseText };
 
 export default function SearchPage() {
   return (

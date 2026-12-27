@@ -11473,7 +11473,7 @@
       "eligibility": [
         "Women-led groups, or groups that support vulnerable people",
         "Based in Benin, Burkina Faso, Cape Verde, Côte d'Ivoire, Gambia, Ghana, Guinea, Guinea-Bissau, Liberia, Mali, Niger, Nigeria, Senegal, Sierra Leone or Togo",
-        "Unregistered groups can apply"
+        "Registered, or taken case by case through a host organisation"
       ],
       "deadline": null,
       "rolling": true,
@@ -13876,7 +13876,8 @@
         "You are active on a Wikimedia project, or you work with people who are",
         "People, groups and organisations can apply",
         "The project lasts 1 to 12 months and has not started yet",
-        "Not for research papers or conference trips"
+        "Not for research papers or conference trips",
+        "Not if you are based in Nigeria or India. Each has a Wikimedia programme of its own"
       ],
       "deadline": "2027-02-01",
       "application_link": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund",
@@ -13904,6 +13905,10 @@
         ],
         "where": [
           "Worldwide"
+        ],
+        "not_where": [
+          "Nigeria",
+          "India"
         ]
       }
     },

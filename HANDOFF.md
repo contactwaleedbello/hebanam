@@ -32,6 +32,8 @@
 >   read as an "F" and never went live. `website/public/` has the same symbol for browser tabs, phones
 >   and assistants. Use the outlined files as they are: never retype, recolour or stretch the logo. The
 >   whole logo needs 40 px of height, so screens under 350 px show only the symbol.
+> - **A shared link shows a picture** (2026-12-27): `website/public/preview.png`, set in
+>   `website/app/layout.js`.
 > - The maintainer asked for this logo on the site, but their brand files still list its artwork review
 >   as open. Nobody has checked the name or the logo for trademarks.
 > - The Claude Desktop file has no icon yet. Add one with its next release.
