@@ -93,7 +93,7 @@ export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}
   });
 
   if (!opts.query?.trim()) return { found: results, sure: true, near: 0 };
-  const { all: found, sure, near, ask } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10));
-  if (!ask.kind && !ask.who && !ask.place && !ask.about.length && !ask.rest.length) return { found: results, sure: true, near: 0 }; // only small words, such as "for the"
+  const { all: found, sure, near, asks } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10));
+  if (asks.every((ask: { kind: unknown; who: string; place: string; about: unknown[]; rest: string[] }) => !ask.kind && !ask.who && !ask.place && !ask.about.length && !ask.rest.length)) return { found: results, sure: true, near: 0 }; // only small words, such as "for the"
   return { found: found.map((l: { o: Opportunity }) => l.o), sure, near };
 }

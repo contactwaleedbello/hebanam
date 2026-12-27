@@ -418,16 +418,17 @@ try {
   ]) { const text = await callText("get_opportunity", { opportunity_id: id }); for (const line of lines) assert.ok(text.includes(line), `${id} lacks "${line}":\n${text}`); }
   pass("every gap, and every passed deadline, is stated in the approved words");
 
-  assert.equal(await callText("search_opportunities", { query: "zzpassed" }), `${say("N-03", { term: "zzpassed" })}\n${say("K-162", { hidden: 2 })}`);
+  assert.equal(await callText("search_opportunities", { query: "zzpassed" }), `${say("N-03", { term: "zzpassed" })}\n${say("K-162", { hidden: 2 })}\n${WORDS["C-17"]}`);
   const passed = await callText("search_opportunities", { query: "zzpassed", open_only: false });
   assert.ok(passed.startsWith(say("K-191", { shown: 2, matches: 2 })) && passed.split(WORDS["K-151"]).length === 3);
-  assert.equal(await callText("search_opportunities", { query: "zzvolcano" }), WORDS["K-192"]);
-  assert.equal(await callText("search_opportunities", { query: "artly" }), WORDS["K-192"], "a word must match the start of a word");
-  assert.match(await callText("search_opportunities", { query: "the gap for", limit: 25 }), /gap damaged partly/);
+  assert.equal(await callText("search_opportunities", { query: "zzvolcano" }), `${WORDS["K-192"]}\n${WORDS["C-17"]}`);
+  assert.equal(await callText("search_opportunities", { query: "artly" }), `${WORDS["K-192"]}\n${WORDS["C-17"]}`, "a word must match the start of a word");
+  const gaps = await callText("search_opportunities", { query: "the gap for", limit: 25 }); assert.match(gaps, /gap damaged partly/); assert.ok(!gaps.includes(WORDS["C-17"]), "a full match does not send anyone elsewhere");
+  const nearly = await callText("search_opportunities", { query: "gap zzvolcano" }); assert.ok(nearly.startsWith(say("C-11", { term: "gap zzvolcano" })) && nearly.endsWith(WORDS["C-17"]), nearly);
   assert.equal(await callText("search_opportunities", { query: "for the" }), await callText("search_opportunities", {}), "filler words are not a search");
   const badDate = await mcp("tools/call", { name: "search_opportunities", arguments: { deadline_before: "soon" } }, tokens.access_token);
   assert.match(JSON.stringify(badDate.json), /Use a date such as 2027-01-31/);
-  pass("a search counts every match, says when all have passed, and refuses a date it cannot read");
+  pass("a search counts every match, says when all have passed, says that others have more when nothing fits, and refuses a date it cannot read");
 
   const tips = await mcp(
     "tools/call",

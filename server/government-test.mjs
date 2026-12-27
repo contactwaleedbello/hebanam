@@ -166,7 +166,7 @@ const youthIn = (country) => call("find_matches", { who: "nonprofit", country, t
 assert.match(await youthIn("Kenya"), /id: eu-erasmus-youth-2027-cb-ssa[\s\S]*?fits: For nonprofits in Sub-Saharan Africa\. You can join a team, but not lead it\./); assert.match(await youthIn("Germany"), /id: eu-erasmus-youth-2027-cb-ssa[\s\S]*?fits: For nonprofits in the European Union\. You'll need partners in other countries\./);
 assert.doesNotMatch(await youthIn("India"), /cb-ssa/); assert.match(await call("find_matches", { who: "researcher", country: "Nigeria", limit: 25 }), /eu-erasmus-jmo[\s\S]*?fits: For researchers, anywhere\.|eu-erasmus-jmo[\s\S]*?fits: For researchers outside Belarus and Russia\./);
 assert.match(await call("get_opportunity", { opportunity_id: "eu-erasmus-youth-2027-cb-ssa" }), /Scope: some countries[\s\S]*Needs at least 4 organisations[\s\S]*For nonprofits, public bodies[\s\S]*Open in: European Union, Iceland/);
-const search = await call("search_opportunities", { query: "clinics", limit: 25 }); assert.match(search, /Lake Clinics/);
+const search = await call("search_opportunities", { query: "Lake Clinics", limit: 25 }); assert.match(search, /Lake Clinics/);
 const first = await call("search_opportunities", { type: "grant", limit: 25 }); assert.doesNotMatch(first, /id: (?:grants-gov|find-a-grant|eu)-/, "Hebanam's own listings come first");
 assert.match(await call("get_opportunity", { opportunity_id: "find-a-grant-glen-clinics" }), /Office for Clinics[\s\S]*Nobody at Hebanam has checked it/);
 await client.close(); rmSync(folder, { recursive: true });

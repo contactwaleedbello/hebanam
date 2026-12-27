@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "note": "Community + collected dataset. Verify deadlines and eligibility on the official portal before applying.",
   "opportunities": [
     {
@@ -15752,6 +15752,217 @@
           "Taiwan",
           "China",
           "Hong Kong"
+        ]
+      }
+    },
+    {
+      "id": "swiss-embassy-small-projects-cameroon-2027",
+      "title": "Swiss Embassy Small Projects: Cameroon 2027",
+      "type": "grant",
+      "organization": "Embassy of Switzerland in Cameroon",
+      "scope": "country",
+      "country": "Cameroon",
+      "region": null,
+      "theme": [
+        "community",
+        "education",
+        "business"
+      ],
+      "category": "small grant",
+      "description": "Small grants for local groups. For 2027, the embassy looks most at job training, work and income for young people and women. The work must finish by 30 September 2027.",
+      "eligibility": [
+        "A legally registered, non-governmental group with roots in Cameroon",
+        "Mainly helps women, young people, minorities or vulnerable groups",
+        "Not for individuals, businesses or religious projects",
+        "Not for partners in Switzerland's own aid programmes"
+      ],
+      "deadline": "2027-01-15",
+      "application_link": "https://www.schweiz-kamerun.eda.admin.ch/en/small-projects",
+      "funding_amount": null,
+      "tips": [
+        "The application form is on the embassy's page. The page doesn't say how much they give.",
+        "Groups that the embassy has never funded come first.",
+        "Someone must travel to Yaoundé to sign the contract. You can put that cost in your budget."
+      ],
+      "tags": [
+        "embassy",
+        "small grants",
+        "switzerland",
+        "women",
+        "youth",
+        "skills",
+        "jobs"
+      ],
+      "source": "https://www.schweiz-kamerun.eda.admin.ch/en/small-projects",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Cameroon"
+        ]
+      }
+    },
+    {
+      "id": "swiss-embassy-small-scale-projects-nigeria",
+      "title": "Swiss Embassy Small-Scale Projects: Nigeria",
+      "type": "grant",
+      "organization": "Embassy of Switzerland in Nigeria",
+      "scope": "country",
+      "country": "Nigeria",
+      "region": null,
+      "theme": [
+        "community",
+        "education",
+        "health"
+      ],
+      "category": "small grant",
+      "description": "Each year, the embassy pays for small projects run by grassroots groups, in areas such as education, health, water, farming and women in politics. It isn't taking applications now.",
+      "eligibility": [
+        "A grassroots or local organisation in Nigeria",
+        "A one-time project of up to 12 months",
+        "Your organisation adds something of its own to the project"
+      ],
+      "deadline": null,
+      "application_link": "https://www.schweiz-nigeria.eda.admin.ch/en/small-scale-projects",
+      "funding_amount": null,
+      "tips": [
+        "Beware: the embassy says a fake call for proposals is going round in its name. Trust only its own website and official social media.",
+        "It will announce the next call there."
+      ],
+      "tags": [
+        "embassy",
+        "small grants",
+        "switzerland",
+        "democracy",
+        "agriculture",
+        "gender",
+        "water",
+        "energy",
+        "migration"
+      ],
+      "source": "https://www.schweiz-nigeria.eda.admin.ch/en/small-scale-projects",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Nigeria"
+        ]
+      }
+    },
+    {
+      "id": "addax-and-oryx-foundation-grants",
+      "title": "Addax and Oryx Foundation Grants",
+      "type": "grant",
+      "organization": "Addax and Oryx Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "education",
+        "community"
+      ],
+      "category": "poverty grant",
+      "description": "A Swiss foundation in Geneva that pays for projects against poverty in Africa and the Middle East, in health, education, community development and the environment. Applications are paused.",
+      "eligibility": [
+        "A registered nonprofit with a record in the field",
+        "A project in Africa or the Middle East, with a clear start and end",
+        "Best if it covers two or more of their subjects",
+        "Not for research, travel or running costs alone",
+        "Not for religious or political groups"
+      ],
+      "deadline": null,
+      "application_link": "https://addax-oryx-foundation.org/en/submit-a-project",
+      "funding_amount": null,
+      "tips": [
+        "They stopped taking projects because so many came in. Their page will say when they start again.",
+        "They prefer small organisations that big funders rarely reach.",
+        "They never charge a fee to apply. A message that asks for one is a fraud."
+      ],
+      "tags": [
+        "switzerland",
+        "poverty",
+        "environment",
+        "water",
+        "livelihoods",
+        "small organisations"
+      ],
+      "source": "https://addax-oryx-foundation.org/en/submit-a-project",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Africa",
+          "Iraq",
+          "Jordan",
+          "Lebanon",
+          "Palestine",
+          "Syria",
+          "Yemen"
+        ]
+      }
+    },
+    {
+      "id": "uefa-foundation-for-children-2027",
+      "title": "UEFA Foundation for Children: Call for Projects 2027",
+      "type": "grant",
+      "organization": "UEFA Foundation for Children",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "education",
+        "health"
+      ],
+      "category": "children's grant",
+      "description": "A Swiss foundation that pays for projects that help vulnerable children anywhere in the world. Many use sport, but health, education, disability and girls' rights count too. The call runs each June and July.",
+      "eligibility": [
+        "An organisation in any country that works with children",
+        "Registered for at least 3 years, or recognised by institutional partners",
+        "Published accounts for the past 3 years",
+        "Most of those taking part are under 18, and at least 1 in 5 are girls",
+        "Not for finding or training sports talent"
+      ],
+      "deadline": null,
+      "opens": "2027-06",
+      "application_link": "https://uefafoundation.org/general-information/call-for-projects-2/",
+      "funding_amount": null,
+      "tips": [
+        "There's no set amount. Ask for what fits the size of your project.",
+        "Money from other funders helps your case."
+      ],
+      "tags": [
+        "switzerland",
+        "children",
+        "sport",
+        "football",
+        "girls",
+        "disability",
+        "refugees"
+      ],
+      "source": "https://uefafoundation.org/general-information/call-for-projects-2/",
+      "added_by": "assistant",
+      "added_at": "2026-12-27",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
         ]
       }
     }
