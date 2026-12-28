@@ -1,6 +1,7 @@
 // Every word on the site, except the labels on the numbers: those are in server/src/public-numbers.ts. Keep it short: one idea in a sentence, and no sentence that repeats another.
 export const ENDPOINT = "https://hebanam.fly.dev/mcp";
 export const REPO = "https://github.com/contactwaleedbello/hebanam";
+export const MAX_FEEDBACK = 1000; // letters. server/src/feedback.ts has the same number
 
 export const copy = {
   brand: "Hebanam",
@@ -176,15 +177,33 @@ If you can't search the web, tell me.`,
   numbersTitle: "Numbers · Hebanam",
   numbersAbout: "How many people use Hebanam, day by day.",
 
+  // Feedback. server/src/feedback.ts has the same three kinds, and server/feedback-test.mjs checks it.
+  feedback: "Feedback",
+  feedbackTitle: "Feedback · Hebanam",
+  feedbackAbout: "Tell us what's wrong, what's missing, or what you'd like.",
+  tellKind: "What is it about?",
+  tellKinds: [["wrong", "Something's wrong"], ["missing", "Something's missing"], ["idea", "An idea"]],
+  tellText: "What should we know?",
+  tellPrivate: "We can't reply here, so leave out your name and anything private.",
+  tellSend: "Send",
+  tellThanks: "Thank you. We'll read it.",
+  tellAgain: "Send another",
+  tellBusy: "That's a lot at once. Try again in 10 minutes.",
+  tellFailed: "We couldn't send it. Your words are still here, so try again.",
+  tellWrong: "Something wrong? Tell us.",
+  tellMissing: "Something missing? Tell us.",
+  lookedFor: "I looked for {term}.",
+
   // Privacy
   privacyTitle: "Privacy · Hebanam",
   privacyText: [
     "We count visits, copies and searches to learn what to improve. Anyone can see the totals.",
-    "We don't record who you are or what you type.",
+    "We don't record who you are, and we don't keep what you search for.",
     "If you answer our five questions, your answers stay in your browser. We only count that someone finished them. “Forget me” deletes them.",
     "If you use your CV, your browser reads it, and we never get it. If you type your website, our server reads it once to suggest your answers. We don't keep the address or what it says. We only count that one was used.",
     "Your browser remembers the day of your last visit, so we can count people who come back. That note stays with you.",
     "When your assistant asks Hebanam something, we count it and note the day. We don't keep the question.",
+    "If you send us feedback, we keep your words and the day, so we can use them to improve Hebanam. We don't keep who sent them.",
   ],
   counted: "Your visits are counted.",
   notCounted: "Your visits are not counted.",

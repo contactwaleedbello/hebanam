@@ -8,7 +8,7 @@ const read = (...file) => readFileSync(path.resolve(process.cwd(), ...file), "ut
 // The styles sit inside the page, so nothing has to load before it can be read. Only the fonts come later.
 const css = [read("app", "brand.css"), read("app", "site.css")].join("").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
 const USED = ["copied", "copyFailed", "closed", "closesToday", "oneDay", "days", "countOpen", "countOne", "countFew", "countFewOne", "countNone", "countClosest", "countNothing", "more", "moreLab", "moreLabs", "counted", "notCounted", "notCountedAsked", "stopCounting", "startCounting",
-  "fits", "fitsAnywhere", "fitsOutside", "fitsWho", "fitsPlace", "fitsUnknown", "fitsResearch", "fitsTeam", "fitsWork", "fitsJoin", "fitsSoon", "noAmount", "beyondCopied", "reading", "cvFailed", "siteOdd", "siteFailed", "siteBusy", "tooLittle", "lookingFor", "aboutMe", "aboutPlace", "aboutTopics", "aboutWant", "request", "forWho", "forWomen", "forYoung"];
+  "fits", "fitsAnywhere", "fitsOutside", "fitsWho", "fitsPlace", "fitsUnknown", "fitsResearch", "fitsTeam", "fitsWork", "fitsJoin", "fitsSoon", "noAmount", "beyondCopied", "reading", "cvFailed", "siteOdd", "siteFailed", "siteBusy", "tooLittle", "lookingFor", "aboutMe", "aboutPlace", "aboutTopics", "aboutWant", "request", "lookedFor", "tellBusy", "tellFailed", "forWho", "forWomen", "forYoung"];
 const words = JSON.stringify(Object.fromEntries(USED.map((name) => [name, copy[name]]))).replaceAll("<", "\\u003c");
 // One script: matching, then searching, then what the pages do.
 const code = ["match.js", "find.js", "site.js"].map((file) => read("scripts", file).replace(/^import .*$/gm, "").replace(/^export /gm, "")).join("");

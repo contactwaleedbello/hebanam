@@ -39,6 +39,21 @@ if (choice) {
   show();
 }
 
+// Feedback. A link can fill the form in, after a "#", so nothing reaches our server until someone presses Send.
+const tell = $("#tell");
+if (tell) {
+  const box = $("textarea", tell), button = $("button", tell), says = $("[role=status]", tell), from = new URLSearchParams(location.hash.slice(1));
+  if (from.has("kind")) { tell.elements.kind.value = from.get("kind"); box.value = (from.get("text") ?? "").slice(0, box.maxLength); }
+  tell.addEventListener("submit", async (e) => {
+    e.preventDefault(); if (!box.value.trim()) return box.focus();
+    button.disabled = true; says.textContent = "";
+    const { status } = await fetch("/feedback", { method: "POST", body: new URLSearchParams(new FormData(tell)) }).catch(() => ({ status: 0 }));
+    button.disabled = false;
+    if (status !== 204) { says.textContent = status === 429 ? words.tellBusy : words.tellFailed; return; }
+    tell.reset(); location.hash = "thanks"; $("#thanks h2").focus();
+  });
+}
+
 // Each day on a chart says its number: under a pointer, after a tap, or with the arrow keys.
 for (const plot of $$(".plot")) {
   const days = $$("i", plot), tip = $(".tip", plot.parentElement); let at = -1;
@@ -276,6 +291,7 @@ if (results) {
     count.textContent = fill(near ? (n === 1 ? words.countFewOne : words.countFew) : n === 1 ? words.countOne : n ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n, term });
     const left = shown < total || research ? 0 : labs.length; more.hidden = shown >= total && !left; more.textContent = moreWord(left); matched = sure;
     wider.hidden = !all || (sure && open > 0 && !near); if (term !== last) unsaid(); last = term;
+    if (!wider.hidden) $("a", wider).hash = new URLSearchParams({ kind: "missing", text: `${fill(words.lookedFor, { term: term.slice(0, 200) })} ` });
   };
   // The address holds the search, so it can be shared, and Back works.
   const read = () => { q.value = new URLSearchParams(location.search).get("q") ?? ""; shown = STEP; research = false; draw(); };

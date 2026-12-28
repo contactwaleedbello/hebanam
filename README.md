@@ -103,7 +103,8 @@ Both also offer the government grants that the server reads each day. The Search
 at `/more.json`, which is the same for everyone.
 
 The server counts visits, copies, searches and answers as daily totals, and shows them on the
-homepage and at `/numbers/`: see [Numbers](docs/install.md#numbers).
+homepage and at `/numbers/`: see [Numbers](docs/install.md#numbers). People can write to you at
+`/feedback/`: see [Feedback](docs/install.md#feedback).
 
 ## Data & contributing
 
