@@ -1,12 +1,12 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import type { RequestHandler } from "express";
 import type { HebanamAuthProvider } from "./auth.js";
+import type { Feedback } from "./feedback.js";
 import { limiter } from "./limiter.js";
 import { ASSISTANTS, FROM_PAGES, type Numbers } from "./numbers.js";
+import { page } from "./private.js";
 
 export const NAMES: Record<string, string> = { claude: "Claude", chatgpt: "ChatGPT", gemini: "Gemini", "claude-code": "Claude Code", cursor: "Cursor", other: "Other" };
 const RELEASES = "https://api.github.com/repos/contactwaleedbello/hebanam/releases?per_page=100";
-const MIN_PASSWORD = 12;
 
 /** Takes one word from one of our own pages. It always answers the same, so it tells nobody what was counted. */
 export function countFromPages(numbers: Numbers, origin: string): RequestHandler {
@@ -24,7 +24,6 @@ export function countFromPages(numbers: Numbers, origin: string): RequestHandler
   };
 }
 
-const hash = (text: string) => createHash("sha256").update(text).digest();
 const cell = (n: number | string) => `<td>${typeof n === "number" ? n.toLocaleString("en-GB") : n}</td>`;
 
 const SPANS = [1, 7, 30, Infinity];
@@ -47,34 +46,9 @@ export const downloads = (() => {
   };
 })();
 
-/** The owner's page, behind a password. It has more than the public one: how assistants are used, and what finds nothing. */
-export function numbersPage(numbers: Numbers, provider: HebanamAuthProvider, password = ""): RequestHandler {
-  const limit = limiter(20);
-  const page = (body: string) => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Numbers · Hebanam</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style></head><body><main>${body}</main></body></html>`;
-
-  return async (req, res) => {
-    res.set({
-      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-      "X-Robots-Tag": "noindex",
-    }).type("html");
-    if (password.length < MIN_PASSWORD) {
-      res.status(503).send(page(`<h1>Numbers</h1><p>Set NUMBERS_PASSWORD first. Use ${MIN_PASSWORD} characters or more.</p>`));
-      return;
-    }
-    if (limit.over(req)) {
-      res.status(429).send(page("<h1>Too many tries</h1><p>Wait 10 minutes.</p>"));
-      return;
-    }
-    const [, given] = /^Basic (.+)$/i.exec(req.headers.authorization ?? "") ?? [];
-    const right = !!given && timingSafeEqual(hash(Buffer.from(given, "base64").toString().replace(/^[^:]*:/, "")), hash(password)); // any user name will do
-    if (!right) {
-      if (given) limit.spend(req);
-      res.status(401).set("WWW-Authenticate", 'Basic realm="Hebanam numbers", charset="UTF-8"').send(page("<h1>Numbers</h1><p>Enter the password to see them.</p>"));
-      return;
-    }
-
+/** The owner's numbers. They have more than the public page: how assistants are used, and what finds nothing. */
+export function numbersPage(numbers: Numbers, provider: HebanamAuthProvider, feedback: Feedback): RequestHandler {
+  return async (_req, res) => {
     const of = (label: string, name: string, inner = false) => row(label, (d) => numbers.total(name, d), inner);
     const each = (prefix: string, ids: readonly string[]) => ids.filter((id) => numbers.total(`${prefix}:${id}`)).map((id) => of(NAMES[id], `${prefix}:${id}`, true)).join("");
     const files = await downloads();
@@ -83,8 +57,9 @@ export function numbersPage(numbers: Numbers, provider: HebanamAuthProvider, pas
       return `<tr><th scope="row">${date}</th>${["visit", "copy", "search", "answer:search"].map((name) => cell(numbers.on(ago, name))).join("")}</tr>`;
     }).join("");
 
-    res.send(page(`<h1>Numbers</h1>
+    res.send(page("Numbers", `<h1>Numbers</h1>
 <p>Counting since ${new Date(numbers.since).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.${numbers.saved ? "" : " <strong>These are not being saved. A restart will empty them.</strong>"}</p>
+<p><a href="/feedback/private">Read the feedback</a>${feedback.with("new").length ? ` (${feedback.with("new").length} new)` : ""}</p>
 ${table("Assistants", [
   row("In use", (d) => (d === Infinity ? numbers.total("used") : provider.inUse(d))),
   of("Came back another day", "used-again"),
@@ -114,14 +89,3 @@ ${table("Website", [
 <p>A visit is one browser on one day. One person with a phone and a laptop counts twice. Someone who reconnects an assistant counts as a new connection. Days change at midnight UTC.</p>`));
   };
 }
-
-// The same colours and font as website/app/brand.css.
-const CSS = `@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(/fonts/manrope-regular.woff2)}@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/fonts/manrope-bold.woff2)}
-:root{color-scheme:light dark;--ink:#1b254b;--muted:#606e66;--rule:#e4e2da;--bg:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#f5f1e7;--muted:#d0d0c8;--rule:#293a68;--bg:#0b1226}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Manrope,system-ui,sans-serif}
-main{max-width:820px;margin:auto;padding:48px 20px 80px}h1{margin:0;font-size:2.5rem;letter-spacing:-.02em;line-height:1.1}h2{margin:48px 0 8px;font-size:1.25rem}
-p{max-width:38em;color:var(--muted)}strong{color:var(--ink)}.wide{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:10px 0 10px 16px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}thead th{font-weight:400;color:var(--muted)}
-tbody th{padding-left:0;text-align:left;font-weight:700}.inner th{padding-left:20px;font-weight:400}.inner{color:var(--muted)}
-@media(max-width:560px){th{white-space:normal}th,td{padding-left:12px}}`;

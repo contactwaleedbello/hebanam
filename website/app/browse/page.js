@@ -23,7 +23,7 @@ export default function SearchPage() {
         <Match />
         <section className="start fresh"><h2>{copy.fresh}</h2><ul className="cards" role="list" data-show="3">{newest.map((o, i) => <Card key={o.id} o={o} hidden={i > 2} />)}</ul></section>
         <div className="results">
-          <Beyond id="beyond-search" text={copy.beyondSearch} hidden />
+          <Beyond id="beyond-search" text={copy.beyondSearch} hidden><p><a href="/feedback/#kind=missing">{copy.tellMissing}</a></p></Beyond>
           <ul className="rows" role="list" id="results">{inOrder.map((o) => <Row key={o.id} o={o} search />)}</ul>
           <button className="button" id="more" type="button" hidden>{copy.more}</button>
         </div>

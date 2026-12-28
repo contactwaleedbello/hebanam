@@ -38,12 +38,14 @@ async function numbers() {
   Object.assign(counted, { "/": await cards(month), "/?first": await cards(first), "/numbers/": await details(month), "/numbers/?first": await details(first) });
 }
 const sent = []; // the words that pages reported to /count
+const told = []; // what the feedback form sent. server/feedback-test.mjs tests the server's side
 // What our server says about a website that someone names. server/site-test.mjs tests the reading itself.
 const named = [], TRUST = { who: "nonprofit", place: "Kenya", topics: ["health"] }, SITES = { "majitrust.org": [200, TRUST], "slow.org": [200, TRUST, 600], "vague.org": [200, { who: "", place: "Kenya", topics: [] }], "words": [400], "again.org": [429] };
 // Serves out/ the way a static host does: compressed, with 404.html for an address that does not exist.
 const server = http.createServer((q, s) => {
   if (q.method === "POST" && q.url === "/count") { let word = ""; q.on("data", (d) => (word += d)).on("end", () => { sent.push(word); s.writeHead(204).end(); }); return; }
   if (q.method === "POST" && q.url === "/read-site") { let typed = ""; q.on("data", (d) => (typed += d)).on("end", () => { named.push(typed); const [status, found, wait = 0] = SITES[typed] ?? [422]; setTimeout(() => { s.writeHead(status, { "content-type": "application/json" }).end(found && JSON.stringify(found)); }, wait); }); return; }
+  if (q.method === "POST" && q.url === "/feedback") { let form = ""; q.on("data", (d) => (form += d)).on("end", () => { const got = Object.fromEntries(new URLSearchParams(form)); told.push(got); if (/text\/html/.test(q.headers.accept)) s.writeHead(303, { location: "/feedback/#thanks" }).end(); else s.writeHead({ busy: 429, broken: 500 }[got.text] ?? 204).end(); }); return; }
   let file = normalize(join(out, decodeURIComponent(q.url.split(/[?#]/)[0]))), code = 200;
   if (file.endsWith("/")) file += "index.html";
   if (!file.startsWith(out) || !existsSync(file) || !/\.\w+$/.test(file)) { file = join(out, "404.html"); code = 404; }
@@ -55,7 +57,7 @@ const server = http.createServer((q, s) => {
 const at = (address) => (process.env.SITE?.replace(/\/$/, "") ?? `http://127.0.0.1:${server.address().port}`) + address;
 
 const gap = listings.find((o) => !o.deadline && /\/feed/.test(o.source)), long = listings.find((o) => o.id === "doctoral-focal-award-chemical-threat-reduction-grant") ?? listings.toSorted((a, b) => b.title.length - a.title.length)[0], old = listings.find((o) => shut(o));
-const pages = { home: "/", "from the old address": "/#posivio", numbers: "/numbers/", ...(process.env.SITE ? {} : { first: "/?first", "numbers first": "/numbers/?first" }), browse: "/browse/", asking: "/browse/", "asking where": "/browse/", "for you": "/browse/", results: "/browse/?q=education", closest: "/browse/?q=scholarships+for+nigerian+women", none: "/browse/?q=volcano", record: "/opportunity/rhodes-scholarship/", gap: `/opportunity/${gap.id}/`, long: `/opportunity/${long.id}/`, closed: `/opportunity/${old.id}/`, missing: "/opportunity/no-such-listing/", privacy: "/privacy/", claude: "/#claude", chatgpt: "/#chatgpt", gemini: "/#gemini", "claude-code": "/#claude-code", cursor: "/#cursor" };
+const pages = { home: "/", "from the old address": "/#posivio", numbers: "/numbers/", ...(process.env.SITE ? {} : { first: "/?first", "numbers first": "/numbers/?first" }), browse: "/browse/", asking: "/browse/", "asking where": "/browse/", "for you": "/browse/", results: "/browse/?q=education", closest: "/browse/?q=scholarships+for+nigerian+women", none: "/browse/?q=volcano", record: "/opportunity/rhodes-scholarship/", gap: `/opportunity/${gap.id}/`, long: `/opportunity/${long.id}/`, closed: `/opportunity/${old.id}/`, missing: "/opportunity/no-such-listing/", privacy: "/privacy/", feedback: "/feedback/", "feedback on a listing": `/feedback/#${new URLSearchParams({ kind: "wrong", text: "Rhodes Scholarship: the deadline has changed." })}`, "feedback sent": "/feedback/#thanks", claude: "/#claude", chatgpt: "/#chatgpt", gemini: "/#gemini", "claude-code": "/#claude-code", cursor: "/#cursor" };
 
 const YOU = "hebanam-you", kenya = { who: "nonprofit", place: "Kenya", topics: ["health", "arts", "media"], want: "money", only: ["women"] };
 // Some pages look different once someone has begun, or finished, the five questions.
@@ -153,7 +155,7 @@ function files() {
     const preview = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]; if (!preview?.startsWith("https://hebanam.fly.dev/") || !existsSync(join(out, new URL(preview).pathname))) problems.push(`${f}: no picture for a shared link: ${preview}`);
     if (!text.includes(copy.footer.replace("'", "&#x27;"))) problems.push(`${f}: no reminder to check the funder's page`);
     if (/<(?:h\d|p|li|a|dt|dd|span)[^>]*><\/(?:h\d|li|a|dt|dd|span)>/.test(text)) problems.push(`${f}: an empty piece of text`);
-    for (const [, link] of body.matchAll(/ href="(\/[^"]*)"/g)) { const [path, hash] = link.replace(/\?[^#]*/, "").split("#"); const target = join(out, path, "index.html"); if (!existsSync(target)) problems.push(`${f}: broken link ${link}`); else if (hash && !readFileSync(target, "utf8").includes(`id="${hash}"`)) problems.push(`${f}: nothing at ${link}`); }
+    for (const [, link] of body.matchAll(/ href="(\/[^"]*)"/g)) { const [path, hash] = link.replace(/\?[^#]*/, "").split("#"); const target = join(out, path, "index.html"); if (!existsSync(target)) problems.push(`${f}: broken link ${link}`); else if (hash && !hash.startsWith("kind=") && !readFileSync(target, "utf8").includes(`id="${hash}"`)) problems.push(`${f}: nothing at ${link}`); }
   }
   for (const o of listings) { // what each page says about its facts
     const html = readFileSync(join(out, "opportunity", o.id, "index.html"), "utf8").replaceAll("&#x27;", "'"), feed = o.added_by === "collector" && /\/feed(\.xml|\/)?$/.test(o.source), says = (t) => html.includes(t);
@@ -184,7 +186,7 @@ async function view(b, { scheme, width, name, big }) {
       if (vis(e) && !/^(Manrope|ui-monospace)\b/.test(s.fontFamily)) bad.push(`wrong font: ${e.className || e.tagName}`);
       if (vis(e) && !["400", "700"].includes(s.fontWeight)) bad.push(`a weight the brand does not have: ${e.className || e.tagName}`);
     }
-    for (const e of document.querySelectorAll("a, button, input, select")) if (vis(e) && e.getBoundingClientRect().height < 23.9 && !(e.tagName === "A" && e.parentElement.matches("p, li, .row div, .footer, .head"))) bad.push(`target too small: ${e.textContent.trim().slice(0, 30)}`);
+    for (const e of document.querySelectorAll("a, button, input, select, textarea")) if (vis(e) && e.getBoundingClientRect().height < 23.9 && !(e.tagName === "A" && e.parentElement.matches("p, li, .row div, .footer, .head"))) bad.push(`target too small: ${e.textContent.trim().slice(0, 30)}`);
     if (getComputedStyle(document.body).backgroundColor !== (dark ? "rgb(11, 18, 38)" : "rgb(255, 255, 255)")) bad.push("wrong theme");
     for (const weight of [400, 700]) if (![...document.fonts].some((f) => f.family === "Manrope" && f.weight === String(weight) && f.status === "loaded")) bad.push(`Manrope ${weight} did not load`);
     const w = document.querySelector("dialog[open]"), filled = [...(w ?? document).querySelectorAll(".filled")].filter(vis).length;
@@ -194,7 +196,7 @@ async function view(b, { scheme, width, name, big }) {
   }, scheme === "dark")) problems.push(`${id}: ${x}`);
   if (!big && !windowed && scheme === "light" && (width === 1280 || width === 390)) { // every control can be reached and shows the ring
     await p.evaluate(() => { document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute("tabindex"); scrollTo(0, 0); });
-    const n = await p.evaluate(() => [...document.querySelectorAll('a[href], button, input, select, summary, [tabindex="0"]')].filter((e) => e.checkVisibility({ visibilityProperty: true })).length);
+    const n = await p.evaluate(() => [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !(e.type === "radio" && [...e.form.elements[e.name]].indexOf(e) !== Math.max(0, [...e.form.elements[e.name]].findIndex((r) => r.checked)))).length);
     for (let i = 0; i < n; i++) {
       await p.keyboard.press("Tab"); stops++;
       const f = await p.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(), s = getComputedStyle(e, e.closest(".card") ? "::after" : null); return { n: e.textContent.trim().slice(0, 30) || e.type, ok: s.outlineStyle === "solid" && parseFloat(s.outlineWidth) === 3 && r.width > 1 && r.bottom > 0 && r.top < innerHeight }; });
@@ -374,6 +376,24 @@ async function counting(b) {
   await p.goto(at("/browse/")); await act.asking(p); for (const press of ['[data-q="topics"] [data-next]', '[value="money"]', '[data-q="only"] [data-next]']) await p.click(`#ask ${press}`); expect((await p.locator("#you .card:visible").count()) === 3, "a browser that keeps nothing still shows what fits"); await c.close();
 }
 
+// The feedback form: from each link that leads to it, when it cannot send, and without scripts.
+async function telling(b) {
+  const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), asked = []; p.on("request", (r) => asked.push(r.url())); p.on("pageerror", (e) => problems.push(`feedback: ${e}`));
+  if (process.env.SITE) await c.route((url) => url.pathname === "/feedback", (route) => { if (route.request().method() !== "POST") return route.continue(); const got = Object.fromEntries(new URLSearchParams(route.request().postData())); told.push(got); return route.fulfill({ status: { busy: 429, broken: 500 }[got.text] ?? 204 }); }); // send nothing to a real site
+  const is = (what, fn, arg) => p.waitForFunction(fn, arg, { timeout: 4000 }).then(() => expect(true)).catch(() => expect(false, `feedback: ${what}`)), form = () => p.evaluate(() => ({ kind: document.querySelector("#tell").elements.kind.value, text: document.querySelector("#text").value })), says = (t) => is(`it says "${t}"`, (t) => document.querySelector("#tell [role=status]").textContent === t, t), sees = (s) => p.locator(s).evaluate((e) => e.checkVisibility());
+  await p.goto(at("/")); await p.click(".footer a >> nth=0"); await p.waitForURL("**/feedback/"); expect(JSON.stringify(await form()) === '{"kind":"","text":""}' && (await sees("#tell")) && !(await sees("#thanks")), "feedback: the link at the bottom of a page opens an empty form");
+  await p.click("#tell button"); expect(told.length === 0, "feedback: an empty form is not sent"); await p.click("#tell .chip >> nth=2"); await p.fill("#text", "   "); await p.click("#tell button"); await is("spaces are not a message", () => document.activeElement.id === "text"); expect(told.length === 0, "feedback: and are not sent");
+  await p.fill("#text", "busy"); await p.click("#tell button"); await says(copy.tellBusy); await p.fill("#text", "broken"); await p.click("#tell button"); await says(copy.tellFailed); expect((await form()).text === "broken" && !(await p.isDisabled("#tell button")), "feedback: when it cannot be sent, the words stay and the button works"); told.length = 0;
+  await p.fill("#text", "Add a filter for ₦ & €.\nThank you."); await p.click("#tell button"); await is("it says thank you, and moves there", (t) => document.activeElement.textContent === t && !document.querySelector("#tell").checkVisibility(), copy.tellThanks);
+  expect(JSON.stringify(told.map((t) => ({ ...t, text: t.text.replace(/\r/g, "") }))) === JSON.stringify([{ kind: "idea", text: "Add a filter for ₦ & €.\nThank you." }]), `feedback: the choice and the words are sent, and nothing else: ${JSON.stringify(told)}`);
+  await p.click("#thanks a"); await p.waitForURL((url) => !url.hash); expect((await form()).text === "" && (await sees("#tell")), "feedback: someone can send another"); told.length = 0;
+  const o = listings.find((o) => /&|“|"|'/.test(o.title)) ?? listings[0]; await p.goto(at(`/opportunity/${o.id}/`)); await p.click(`text=${copy.tellWrong}`); await p.waitForURL("**/feedback/**"); expect(JSON.stringify(await form()) === JSON.stringify({ kind: "wrong", text: `${o.title}: ` }), `feedback: a listing's link names it: ${JSON.stringify(await form())}`);
+  await p.goto(at("/browse/?q=volcano+%26+lava")); await p.click(`text=${copy.tellMissing}`); await p.waitForURL("**/feedback/**"); expect(JSON.stringify(await form()) === JSON.stringify({ kind: "missing", text: `${fill(copy.lookedFor, { term: "volcano & lava" })} ` }), `feedback: a search with no match can be passed on: ${JSON.stringify(await form())}`);
+  expect(told.length === 0 && asked.some((u) => u.endsWith("/feedback/")) && !asked.some((u) => /\/feedback[^#]*(volcano|kind)/.test(u)), "feedback: nothing reaches the server before someone presses Send");
+  await p.goto(at("/browse/?q=education")); await is("a search that finds enough does not ask", () => /\d/.test(document.querySelector("#count").textContent)); await p.waitForTimeout(300); expect(!(await sees("#beyond-search")), "feedback: a search that finds enough does not ask"); await c.close();
+  if (!process.env.SITE) { const c = await b.newContext({ javaScriptEnabled: false }), p = await c.newPage(); told.length = 0; await p.goto(at("/feedback/")); await p.click("#tell .chip >> nth=1"); await p.fill("#text", "No scripts here"); await p.click("#tell button"); await p.waitForURL("**/feedback/#thanks"); expect((await p.isVisible("#thanks")) && !(await p.isVisible("#tell")) && JSON.stringify(told) === '[{"kind":"missing","text":"No scripts here"}]', "feedback: it works without scripts"); await c.close(); }
+}
+
 // The first screen of the homepage, at the size a phone's browser leaves for a page.
 async function firstScreen(b) {
   { const c = await b.newContext({ reducedMotion: "reduce" }), p = await c.newPage(); await p.goto(at("/")); await p.locator(".pet").scrollIntoViewIfNeeded(); await p.click(".pet"); await p.click(".chip >> nth=1");
@@ -452,7 +472,7 @@ async function weigh(b) {
   const count = files(), b = await launch(), weight = await weigh(b);
   const names = Object.keys(pages), jobs = ["light", "dark"].flatMap((scheme) => [1280, 900, 720, 390, 320].flatMap((width) => names.map((name) => ({ scheme, width, name }))));
   jobs.push(...names.flatMap((name) => [1280, 640].map((width) => ({ scheme: "light", width, name, big: true })))); // the reader has doubled their text size
-  const work = [...(process.env.SITE ? [] : [() => grants(b)]), () => suggesting(b), () => visit(1280), () => visit(390), () => later(b), ...turns.map((day) => () => opens(b, day)), () => counting(b), () => firstScreen(b), () => withoutScripts(b), ...jobs.map((j) => () => view(b, j))];
+  const work = [...(process.env.SITE ? [] : [() => grants(b)]), () => suggesting(b), () => telling(b), () => visit(1280), () => visit(390), () => later(b), ...turns.map((day) => () => opens(b, day)), () => counting(b), () => firstScreen(b), () => withoutScripts(b), ...jobs.map((j) => () => view(b, j))];
   await Promise.all(Array.from({ length: Math.max(2, os.cpus().length) }, async () => { for (let job; (job = work.shift()); ) await job().catch((e) => problems.push(`stopped: ${e.message.split("\n").slice(0, 3).join(" ")}`)); }));
   await b.close(); server.close();
   console.log(`${count} files, ${views} views, ${stops} tab stops, ${steps} actions. ${weight}`);

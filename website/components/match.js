@@ -20,7 +20,7 @@ const QUESTIONS = [
 ];
 
 /** Offers a request to paste into the visitor's own assistant, which can look further than our list. */
-export const Beyond = ({ text, ...rest }) => <div className="beyond" {...rest}><p>{text} <button className="plain" type="button">{copy.beyondCopy}</button></p><p className="quiet" role="status" /><pre hidden /></div>;
+export const Beyond = ({ text, children, ...rest }) => <div className="beyond" {...rest}><p>{text} <button className="plain" type="button">{copy.beyondCopy}</button></p><p className="quiet" role="status" /><pre hidden />{children}</div>;
 
 export const Match = () => (
   <>

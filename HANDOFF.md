@@ -21,7 +21,7 @@
 > cream panels; their brand files show a cream page with white panels.
 > - `website/app/brand.css` holds the colours and fonts, and `website/logos/hebanam.svg` the logo. They
 >   replace `project/design/system/tokens.css`, which stays as the approved record of the first look.
->   `server/src/numbers-page.ts` repeats four of the colours for the private numbers page.
+>   `server/src/private.ts` repeats some of the colours for the owner's private pages.
 > - Mint (1.5:1) and yellow (1.2:1) are too pale to read on a light page, so there they only decorate.
 >   On a dark page or panel, mint is the colour of links and the main button.
 > - Manrope has two weights, 400 and 700. It lacks letters of Fulfulde, Hausa, Yoruba and Igbo, and the

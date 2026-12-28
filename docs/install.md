@@ -80,9 +80,9 @@ Environment variables:
 | `PORT` | `3000` | Listen port. |
 | `PUBLIC_URL` | `http://localhost:$PORT` | Externally reachable base URL used in OAuth metadata. Must be HTTPS off localhost. |
 | `OPPORTUNITIES_DATA_PATH` | `data/opportunities.json` | Dataset file. |
-| `STATE_DIR` | none | Folder for the daily totals and the sign-ins. Without one, a restart empties both. |
+| `STATE_DIR` | none | Folder for the daily totals, the feedback and the sign-ins. Without one, a restart empties them. |
 | `GOVERNMENT_LISTS` | off | `on` also reads the open grants on three official sites (United States, United Kingdom and European Union), once a day. The first read takes about 2 minutes. They are kept in `STATE_DIR`. |
-| `NUMBERS_PASSWORD` | none | Password for `/numbers/private`, 12 characters or more. Without one the page stays closed. |
+| `NUMBERS_PASSWORD` | none | Password for `/numbers/private` and `/feedback/private`, 12 characters or more. Without one both stay closed. |
 | `WEBSITE_PATH` | `website/out` | Built website, served at `/`. Without one the server runs as an API only. |
 
 ### Deploy
@@ -226,7 +226,19 @@ a password: any name will do.
 
 The server saves daily totals and, for each connected assistant, its sign-in and the first
 and last day it was used. It never saves who someone is, their address on the network, or
-what they typed or asked. `/privacy/` says this to visitors and lets them turn counting off.
+what they searched for or asked. `/privacy/` says this to visitors and lets them turn counting off.
+
+### Feedback
+
+Anyone can write to you at `/feedback/`. Every page links to it, and so do each listing and a search
+that finds little.
+
+`/feedback/private` has what people sent, newest first, with the same password as the numbers. Mark
+each one as planned or done, and delete it once it is done. You can add what someone told you
+elsewhere, and download everything as a spreadsheet.
+
+The server saves the words and the day, and nothing about who sent them. It takes five messages in
+10 minutes from one address, and stops at 2,000 messages until you delete some.
 
 **Test the HTTP transport locally:** `cd server && npm run test:http` runs the
 OAuth 2.1 + DCR + MCP round-trip against a temporary dataset.

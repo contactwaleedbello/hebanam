@@ -18,7 +18,7 @@ export const Header = ({ at }) => (
 export const Footer = () => (
   <footer className="wrap footer">
     <p>{copy.footer}</p>
-    <p><a href="/privacy/">{copy.privacy}</a><a href={REPO} target="_blank" rel="noopener noreferrer">{copy.source}</a></p>
+    <p><a href="/feedback/">{copy.feedback}</a><a href="/privacy/">{copy.privacy}</a><a href={REPO} target="_blank" rel="noopener noreferrer">{copy.source}</a></p>
   </footer>
 );
 

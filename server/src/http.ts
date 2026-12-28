@@ -12,6 +12,9 @@ import { registerReadTools } from "./read-tools.js";
 import { createHebanamAuthProvider, SUPPORTED_SCOPES } from "./auth.js";
 import { assistantOf, Numbers } from "./numbers.js";
 import { countFromPages, numbersPage } from "./numbers-page.js";
+import { Feedback } from "./feedback.js";
+import { feedbackPage, feedbackSheet, manageFeedback, takeFeedback } from "./feedback-page.js";
+import { ownerOnly } from "./private.js";
 import { siteReader } from "./site.js";
 import { cards, details } from "./public-numbers.js";
 import { serveWebsite } from "./website.js";
@@ -38,10 +41,10 @@ const mcpUrl = new URL(`${publicUrl}/mcp`);
 const websitePath = process.env.WEBSITE_PATH ?? path.resolve(__dirname, "../../website/out");
 const hasWebsite = existsSync(path.join(websitePath, "index.html"));
 
-// STATE_DIR is a folder that outlives a deploy, such as a Fly volume. It holds the daily totals and the
-// sign-ins. Without one, both live in memory and a restart empties them.
+// STATE_DIR is a folder that outlives a deploy, such as a Fly volume. It holds the daily totals, the
+// feedback and the sign-ins. Without one, they live in memory and a restart empties them.
 const stateDir = process.env.STATE_DIR || undefined;
-const numbers = new Numbers(stateDir);
+const numbers = new Numbers(stateDir), feedback = new Feedback(stateDir);
 const provider = createHebanamAuthProvider(stateDir, (client) => numbers.add(`connect:${assistantOf(client)}`));
 
 // Host-header validation (DNS-rebinding protection) is applied by the SDK only
@@ -79,7 +82,14 @@ app.post("/count", countFromPages(numbers, publicUrlObj.origin));
 app.get("/more.json", forWebsite(() => government.besides(ownListings())));
 // Suggests answers to the questions from a website that a visitor names. It keeps neither.
 app.post("/read-site", siteReader(publicUrlObj.origin));
-app.get("/numbers/private", numbersPage(numbers, provider, process.env.NUMBERS_PASSWORD));
+// What people send from the Feedback page. It keeps their words and the day.
+app.post("/feedback", takeFeedback(feedback, publicUrlObj.origin));
+// The owner's pages, behind one password.
+const owner = ownerOnly(process.env.NUMBERS_PASSWORD);
+app.get("/numbers/private", owner("Numbers", numbersPage(numbers, provider, feedback)));
+app.get("/feedback/private", owner("Feedback", feedbackPage(feedback)));
+app.get("/feedback/private.csv", owner("Feedback", feedbackSheet(feedback)));
+app.post("/feedback/private", owner("Feedback", manageFeedback(feedback, publicUrlObj.origin)));
 
 // --- OAuth 2.1 (authorization server + protected resource metadata) ----------
 // Serves /.well-known/oauth-authorization-server, /.well-known/oauth-protected-resource/mcp,
