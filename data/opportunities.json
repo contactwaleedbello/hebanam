@@ -16060,6 +16060,1629 @@
           "women"
         ]
       }
+    },
+    {
+      "id": "kbf-africa-prize-2027-2028",
+      "title": "KBF Africa Prize 2027-2028",
+      "type": "grant",
+      "organization": "King Baudouin Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "leadership"
+      ],
+      "category": "impact award",
+      "description": "A prize for one organisation in Africa for all its work, not for a single project. It goes to groups that were started by Africans and are led by them.",
+      "eligibility": [
+        "Set up in Africa, by Africans",
+        "Managed and led by Africans",
+        "Not from Tanzania or Zimbabwe this time",
+        "Not working on women's economic empowerment or mental health this time"
+      ],
+      "deadline": "2027-02-25",
+      "application_link": "https://kbs-frb.be/en/kbf-africa-prize-2027-2028",
+      "funding_amount": "€250,000",
+      "tips": [
+        "The countries and topics left out are those of the last two winners.",
+        "Read the selection criteria document, then apply through a free MyKBF account.",
+        "Write about your results as a whole organisation, not about one project."
+      ],
+      "tags": [
+        "africa",
+        "ngo",
+        "prize",
+        "unrestricted"
+      ],
+      "source": "https://kbs-frb.be/en/kbf-africa-prize-2027-2028",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "not_where": [
+          "Tanzania",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "banyan-propulsion-prize-2027",
+      "title": "Banyan Propulsion Prize 2027",
+      "type": "grant",
+      "organization": "Banyan Software Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "science"
+      ],
+      "category": "impact award",
+      "description": "Money for five nonprofits that already use artificial intelligence (AI) to solve a social or environmental problem. They can spend it as they choose.",
+      "eligibility": [
+        "A registered nonprofit or charity, in any country",
+        "A yearly budget under $5 million",
+        "AI is central to the solution, and people already use it",
+        "Early proof that it helps"
+      ],
+      "deadline": "2027-03-07",
+      "application_link": "https://banyansoftwarefoundation.com/propulsion-prize",
+      "funding_amount": "$400,000 each, paid as $200,000 a year for 2 years",
+      "tips": [
+        "Early ideas, research and AI used only inside your office do not count.",
+        "Try the eligibility checker on the page before you write.",
+        "It closes at 11:59pm in New York. Winners hear in May."
+      ],
+      "tags": [
+        "ai",
+        "technology",
+        "nonprofit",
+        "prize",
+        "unrestricted"
+      ],
+      "source": "https://banyansoftwarefoundation.com/propulsion-prize",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "unaoc-generation-dialogue-2027",
+      "title": "UNAOC Generation Dialogue 2027",
+      "type": "grant",
+      "organization": "United Nations Alliance of Civilizations (UNAOC)",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "leadership",
+        "rights"
+      ],
+      "category": "peacebuilding grant",
+      "description": "Training for young people in Africa who build peace between faiths and cultures. It starts online and continues at regional workshops in 2027. A few people and groups may also get a grant.",
+      "eligibility": [
+        "People aged 18 to 35 in Africa, or nonprofit youth-led organisations working in Africa",
+        "Organisations: registered before 1 January 2025, with most leaders aged 18 to 35",
+        "Able to work in English"
+      ],
+      "deadline": "2027-01-15",
+      "application_link": "https://www.unaoc.org/what-we-do/generation-dialogue-application-guidelines/",
+      "funding_amount": "Training. A grant is possible, not promised: up to $2,000 for a person or $7,000 for an organisation",
+      "tips": [
+        "Describe a small action that you can do without their money, then a bigger version with a budget.",
+        "An organisation can ask for no more than half of its average yearly budget.",
+        "Apply at apply.unaoc.org/gendialogue."
+      ],
+      "tags": [
+        "youth",
+        "peace",
+        "interfaith",
+        "training",
+        "africa",
+        "un"
+      ],
+      "source": "https://www.unaoc.org/what-we-do/generation-dialogue-application-guidelines/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "nonprofit"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "austrian-development-agency-country-strategies-2027",
+      "title": "Austrian Development Agency: Country and Regional Strategies 2027",
+      "type": "grant",
+      "organization": "Austrian Development Agency (ADA)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Armenia, Ethiopia, Uganda and Sub-Saharan Africa",
+      "theme": [
+        "climate",
+        "community"
+      ],
+      "category": "civil society grant",
+      "description": "Five large projects of 3 to 4 years: water in rural Armenia, local government in Ethiopia, wetlands in Uganda, and two on shared rivers and lakes in Sub-Saharan Africa.",
+      "eligibility": [
+        "NGOs, universities and research bodies that are at least 5 years old and work in development",
+        "The lead organisation has an average yearly income of at least €1.2 million and 5 full-time staff",
+        "5 years of work on the topic and in the country or region",
+        "You pay at least 5% of the costs"
+      ],
+      "deadline": "2027-03-01",
+      "application_link": "https://www.entwicklung.at/en/funding-portal/umsetzung-der-ada-laender-und-regionalstrategien/call-for-proposals",
+      "funding_amount": "€1.2 million to €2.5 million, depending on the project",
+      "tips": [
+        "You get extra points if your head office is in the country or region of the project.",
+        "Smaller groups can join as partners of a bigger organisation.",
+        "Email the whole application to call@ada.gv.at. There is no short first stage."
+      ],
+      "tags": [
+        "ngo",
+        "water",
+        "wetlands",
+        "governance",
+        "ethiopia",
+        "uganda",
+        "armenia",
+        "africa"
+      ],
+      "source": "https://www.entwicklung.at/en/funding-portal/umsetzung-der-ada-laender-und-regionalstrategien/call-for-proposals",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "world-habitat-awards-2028",
+      "title": "World Habitat Awards 2028",
+      "type": "grant",
+      "organization": "World Habitat, with UN-Habitat",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "climate"
+      ],
+      "category": "impact award",
+      "description": "Awards for housing projects that already work, from small local ones to national programmes. They do not pay for new projects.",
+      "eligibility": [
+        "Anyone who runs or works with a housing project, anywhere",
+        "The project is under way, or ended less than 10 years ago",
+        "It can already show results"
+      ],
+      "opens": "2027-01-19",
+      "deadline": "2027-03-03",
+      "application_link": "https://world-habitat.org/",
+      "funding_amount": "£10,000 for Gold winners. Silver and Bronze winners get a year of support",
+      "tips": [
+        "You can read the questions on their website before it opens.",
+        "It is free to enter, in English, French or Spanish, and only through the online form."
+      ],
+      "tags": [
+        "housing",
+        "shelter",
+        "urban",
+        "prize",
+        "un"
+      ],
+      "source": "https://world-habitat.org/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public",
+          "business",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "common-fund-for-commodities-30th-call",
+      "title": "Common Fund for Commodities: 30th Call for Proposals",
+      "type": "other",
+      "organization": "Common Fund for Commodities (CFC)",
+      "scope": "unknown",
+      "country": null,
+      "region": "The 101 member countries of the Common Fund for Commodities",
+      "theme": [
+        "food",
+        "business",
+        "climate"
+      ],
+      "category": "business loan",
+      "description": "Loans, not grants, for businesses, cooperatives and NGOs that help small farmers earn more. Projects in the poorest countries, landlocked countries and small islands come first.",
+      "eligibility": [
+        "The work happens in a CFC member country",
+        "At least 3 years of work, with audited accounts",
+        "The project can pay back the loan",
+        "No start-ups"
+      ],
+      "deadline": "2027-04-01",
+      "application_link": "https://www.common-fund.org/call-for-proposals",
+      "funding_amount": "Loans up to $1.5 million, or up to $300,000 on the fast track",
+      "tips": [
+        "Check that your country is on their list of members first.",
+        "Join a free online session on 13 January or 3 March 2027.",
+        "Fill in the form in English. Forest projects in the Congo Basin are especially welcome."
+      ],
+      "tags": [
+        "agriculture",
+        "smallholders",
+        "farmers",
+        "loan",
+        "sme",
+        "cooperatives",
+        "forests"
+      ],
+      "source": "https://www.common-fund.org/call-for-proposals",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "business",
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Afghanistan",
+          "Algeria",
+          "Angola",
+          "Argentina",
+          "Bangladesh",
+          "Benin",
+          "Bhutan",
+          "Botswana",
+          "Brazil",
+          "Bulgaria",
+          "Burkina Faso",
+          "Burundi",
+          "Cape Verde",
+          "Cameroon",
+          "Central African Republic",
+          "Chad",
+          "China",
+          "Colombia",
+          "Comoros",
+          "Republic of the Congo",
+          "Costa Rica",
+          "Côte d'Ivoire",
+          "Cuba",
+          "North Korea",
+          "Democratic Republic of the Congo",
+          "Denmark",
+          "Djibouti",
+          "Ecuador",
+          "Egypt",
+          "Equatorial Guinea",
+          "Eswatini",
+          "Ethiopia",
+          "Finland",
+          "Gabon",
+          "Gambia",
+          "Germany",
+          "Ghana",
+          "Greece",
+          "Guatemala",
+          "Guinea",
+          "Guinea-Bissau",
+          "Haiti",
+          "Honduras",
+          "India",
+          "Indonesia",
+          "Iraq",
+          "Ireland",
+          "Italy",
+          "Jamaica",
+          "Kenya",
+          "Kuwait",
+          "Laos",
+          "Lesotho",
+          "Madagascar",
+          "Malawi",
+          "Malaysia",
+          "Maldives",
+          "Mali",
+          "Mauritania",
+          "Mexico",
+          "Morocco",
+          "Mozambique",
+          "Myanmar",
+          "Nepal",
+          "Netherlands",
+          "Nicaragua",
+          "Niger",
+          "Nigeria",
+          "Norway",
+          "Pakistan",
+          "Papua New Guinea",
+          "Peru",
+          "Philippines",
+          "Portugal",
+          "South Korea",
+          "Russia",
+          "Rwanda",
+          "Samoa",
+          "São Tomé and Príncipe",
+          "Saudi Arabia",
+          "Senegal",
+          "Sierra Leone",
+          "Singapore",
+          "Somalia",
+          "Spain",
+          "Sri Lanka",
+          "Sudan",
+          "Sweden",
+          "Syria",
+          "Thailand",
+          "Togo",
+          "Trinidad and Tobago",
+          "Tunisia",
+          "Uganda",
+          "United Arab Emirates",
+          "United Kingdom",
+          "Tanzania",
+          "Venezuela",
+          "Yemen",
+          "Zambia",
+          "Zimbabwe"
+        ]
+      }
+    },
+    {
+      "id": "water-air-food-awards-2027",
+      "title": "Water Air Food Awards 2027",
+      "type": "grant",
+      "organization": "Water Air Food Awards (WAFA)",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "climate",
+        "food",
+        "community"
+      ],
+      "category": "impact award",
+      "description": "Awards for little-known local people and groups whose ideas bring clean water, clean air or better food. There is also a youth award.",
+      "eligibility": [
+        "A local idea for water, air or food that already helps people",
+        "Community groups, small organisations and young climate leaders"
+      ],
+      "deadline": "2027-02-28",
+      "application_link": "https://awards.judgify.me/wafa2027",
+      "funding_amount": null,
+      "tips": [
+        "The website does not give a prize amount. Ask at researchandapplication@wafaward.org.",
+        "Read about the 2026 winners on their website to see what they choose."
+      ],
+      "tags": [
+        "water",
+        "air",
+        "food",
+        "environment",
+        "grassroots",
+        "youth",
+        "prize"
+      ],
+      "source": "https://www.wafaward.org/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "ifa-ccp-synergy-2027",
+      "title": "CCP Synergy 2027",
+      "type": "grant",
+      "organization": "ifa (Institut für Auslandsbeziehungen)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Germany and about 50 partner countries in Asia, Eastern Europe, Latin America and North Africa",
+      "theme": [
+        "community",
+        "media",
+        "rights"
+      ],
+      "category": "civil society grant",
+      "description": "Helps two civil society organisations work together, one in Germany and one in a partner country. It pays for short staff visits or for joint work online.",
+      "eligibility": [
+        "Two civil society organisations, one in Germany and one in a partner country",
+        "Work on policy and society, media and culture, human rights and peace, sustainable development, or democracy",
+        "People cannot apply on their own"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://applications-ccp.ifa.de/job-offers.html",
+      "funding_amount": "€4,500 in total, €2,250 for each organisation",
+      "tips": [
+        "Check that your country is on the list in the call before you look for a German partner.",
+        "It closes at 11:59pm in Berlin."
+      ],
+      "tags": [
+        "civil society",
+        "exchange",
+        "partnership",
+        "germany",
+        "culture",
+        "human rights"
+      ],
+      "source": "https://www.ifa.de/en/funding/ccp-synergy/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Germany",
+          "Afghanistan",
+          "Algeria",
+          "Armenia",
+          "Azerbaijan",
+          "Bahrain",
+          "Bangladesh",
+          "Belarus",
+          "Bhutan",
+          "Bolivia",
+          "Brazil",
+          "Chile",
+          "Colombia",
+          "Cuba",
+          "Egypt",
+          "Georgia",
+          "Guatemala",
+          "Haiti",
+          "India",
+          "Indonesia",
+          "Iran",
+          "Iraq",
+          "Jordan",
+          "Kazakhstan",
+          "Kuwait",
+          "Kyrgyzstan",
+          "Lebanon",
+          "Libya",
+          "Malaysia",
+          "Mauritania",
+          "Mexico",
+          "Moldova",
+          "Mongolia",
+          "Morocco",
+          "Nepal",
+          "Oman",
+          "Pakistan",
+          "Philippines",
+          "Qatar",
+          "Russia",
+          "Saudi Arabia",
+          "Sri Lanka",
+          "Sudan",
+          "Tajikistan",
+          "Thailand",
+          "Tunisia",
+          "Ukraine",
+          "United Arab Emirates",
+          "Uzbekistan",
+          "Vietnam",
+          "Yemen"
+        ],
+        "team": "abroad"
+      }
+    },
+    {
+      "id": "japan-embassy-grassroots-grants-kenya",
+      "title": "Japanese Embassy Grassroots Grants (GGP): Kenya",
+      "type": "grant",
+      "organization": "Embassy of Japan in Kenya",
+      "scope": "country",
+      "country": "Kenya",
+      "region": null,
+      "theme": [
+        "community",
+        "education"
+      ],
+      "category": "community development grant",
+      "description": "Pays for community projects that meet basic needs, such as school buildings and safe water.",
+      "eligibility": [
+        "Nonprofit organisations registered with the right government office",
+        "Working officially for at least 2 years",
+        "A title deed, or proof that you may use the land",
+        "Not for individuals or businesses"
+      ],
+      "deadline": "2027-01-31",
+      "application_link": "https://www.ke.emb-japan.go.jp/itpr_en/ggp1.html",
+      "funding_amount": "About KSh 15 million for a project",
+      "tips": [
+        "They accept applications from 1 August to 31 January. Send every document by then, or they will not review the project this year.",
+        "They do not pay office costs, running costs or research.",
+        "Their email takes at most 10 MB, so split large files over several emails."
+      ],
+      "tags": [
+        "embassy",
+        "japan",
+        "ggp",
+        "schools",
+        "water",
+        "ngo"
+      ],
+      "source": "https://www.ke.emb-japan.go.jp/itpr_en/ggp1.html",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Kenya"
+        ]
+      }
+    },
+    {
+      "id": "japan-embassy-grassroots-grants-botswana-2027",
+      "title": "Japanese Embassy Grassroots Grants (GGP): Botswana 2027",
+      "type": "grant",
+      "organization": "Embassy of Japan in Botswana",
+      "scope": "country",
+      "country": "Botswana",
+      "region": null,
+      "theme": [
+        "community",
+        "health",
+        "education"
+      ],
+      "category": "community development grant",
+      "description": "Pays for community projects that meet basic needs, such as buildings for a school, a helpline or a legal aid centre.",
+      "eligibility": [
+        "NGOs, community groups, schools, health centres and local governments",
+        "Nonprofit",
+        "At least 2 years of work on the topic of the project"
+      ],
+      "deadline": "2027-02-17",
+      "application_link": "https://www.botswana.emb-japan.go.jp/itpr_en/ggp.html",
+      "funding_amount": "Up to 2,000,000 pula",
+      "tips": [
+        "Send only one application, with every document. They leave out incomplete ones."
+      ],
+      "tags": [
+        "embassy",
+        "japan",
+        "ggp",
+        "schools",
+        "health",
+        "ngo"
+      ],
+      "source": "https://www.botswana.emb-japan.go.jp/itpr_en/ggp.html",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Botswana"
+        ]
+      }
+    },
+    {
+      "id": "africa-aipreneur-prize-2027",
+      "title": "Africa AiPreneur Prize 2027",
+      "type": "grant",
+      "organization": "Cassava Technologies and the AI Skills and Compute Africa Foundation (AISCA)",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "business",
+        "science"
+      ],
+      "category": "startup prize",
+      "description": "A prize for African companies whose product is built on artificial intelligence (AI). Ten finalists go to the final in Kigali on 22 March 2027.",
+      "eligibility": [
+        "A company registered in an African country",
+        "A live product or a pilot, with AI at its centre",
+        "At least half of the leaders are African or based in Africa"
+      ],
+      "deadline": "2027-01-22",
+      "application_link": "https://www.aiscafrica.org/aipreneur-prize",
+      "funding_amount": "$200,000 and $100,000 of computing for the winner. Smaller prizes for other finalists",
+      "tips": [
+        "Show real users or income. Ideas without a product do not count.",
+        "You can apply in English or French. Finalists hear on 23 February."
+      ],
+      "tags": [
+        "ai",
+        "startup",
+        "technology",
+        "africa",
+        "prize",
+        "entrepreneurship"
+      ],
+      "source": "https://www.aiscafrica.org/aipreneur-prize",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "business"
+        ],
+        "where": [
+          "Africa"
+        ]
+      }
+    },
+    {
+      "id": "icsi-youth-fellowship-2027",
+      "title": "ICSI Youth Fellowship 2027",
+      "type": "fellowship",
+      "organization": "Innocent Chukwuma Social Impact Chair, Lagos Business School",
+      "scope": "country",
+      "country": "Nigeria",
+      "region": null,
+      "theme": [
+        "rights",
+        "leadership"
+      ],
+      "category": "leadership fellowship",
+      "description": "For young Nigerians who want to make the justice system fairer. You get classes, a mentor and advice, online and in person.",
+      "eligibility": [
+        "Nigerian, aged 18 to 35",
+        "Working in human rights, legal aid, law or the justice system",
+        "At least 2 years of impact in Nigeria"
+      ],
+      "deadline": "2027-01-08",
+      "application_link": "https://icsi.lbs.edu.ng/2027-icsi-youth-fellowship/",
+      "funding_amount": "Training. At least one project gets ₦1 million",
+      "tips": [
+        "Write the four essays first, 500 words or less each, then paste them into the form.",
+        "Have your CV and a valid ID ready to upload."
+      ],
+      "tags": [
+        "nigeria",
+        "youth",
+        "justice",
+        "law",
+        "human rights",
+        "training"
+      ],
+      "source": "https://icsi.lbs.edu.ng/2027-icsi-youth-fellowship/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Nigeria"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "ksj-africa-middle-east-science-journalism-fellowship-2027",
+      "title": "Knight Science Journalism Fellowship for Africa and the Middle East 2027",
+      "type": "fellowship",
+      "organization": "Knight Science Journalism Program at MIT",
+      "scope": "unknown",
+      "country": null,
+      "region": "Africa and the Middle East",
+      "theme": [
+        "media",
+        "science",
+        "health"
+      ],
+      "category": "fellowship",
+      "description": "From August to December 2027, one journalist from Africa or the Middle East studies at MIT and other universities near Boston.",
+      "eligibility": [
+        "Journalist based in Africa or the Middle East",
+        "At least 3 years of reporting there on science, health or the environment",
+        "Good spoken and written English",
+        "Able to get a US visa"
+      ],
+      "deadline": "2027-01-09",
+      "application_link": "https://ksj.mit.edu/fellowships/africa-middle-east-fellowship/",
+      "funding_amount": "$40,000, plus $5,000 for travel and housing, and health insurance",
+      "tips": [
+        "If the US has stopped giving visas to your country, they ask you to wait until that ends.",
+        "You need a 500-word statement, a 30-second video, three work samples and a reference.",
+        "Write it yourself. They reject applications written with AI."
+      ],
+      "tags": [
+        "journalism",
+        "science",
+        "health",
+        "environment",
+        "usa"
+      ],
+      "source": "https://ksj.mit.edu/fellowships/africa-middle-east-fellowship/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Bahrain",
+          "Iran",
+          "Iraq",
+          "Israel",
+          "Jordan",
+          "Kuwait",
+          "Lebanon",
+          "Oman",
+          "Palestine",
+          "Qatar",
+          "Saudi Arabia",
+          "Syria",
+          "Türkiye",
+          "United Arab Emirates",
+          "Yemen"
+        ]
+      }
+    },
+    {
+      "id": "hfg-african-fellow-awards-2027",
+      "title": "Harry Frank Guggenheim African Fellow Awards 2027-2028",
+      "type": "fellowship",
+      "organization": "The Harry Frank Guggenheim Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "education",
+        "science"
+      ],
+      "category": "research fellowship",
+      "description": "Two years of support for PhD students in Africa who study violence: its causes, how it works and what stops it. It includes workshops and a mentor.",
+      "eligibility": [
+        "Citizen of an African country",
+        "Enrolled in a PhD at a university in Africa",
+        "Living in Africa",
+        "Research about violence in Africa"
+      ],
+      "deadline": "2027-01-15",
+      "application_link": "https://www.hfg.org/african-fellows/",
+      "funding_amount": "$10,000 for fieldwork",
+      "tips": [
+        "This chance comes only every two years.",
+        "Upload an ID that shows your age. The guidelines do not state an age limit, so ask if you are over 40.",
+        "They do not consider applications written mostly by AI."
+      ],
+      "tags": [
+        "phd",
+        "violence",
+        "peace",
+        "conflict",
+        "research",
+        "africa"
+      ],
+      "source": "https://www.hfg.org/african-fellows/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher",
+          "student"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "ijp-southern-african-journalists-fellowship-2027",
+      "title": "Southern African Journalists' Fellowship in Germany 2027",
+      "type": "fellowship",
+      "organization": "International Journalists' Programmes (IJP)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Southern Africa and Kenya",
+      "theme": [
+        "media",
+        "leadership"
+      ],
+      "category": "fellowship",
+      "description": "Up to five journalists work in a German newsroom for two months and report for their home media. It starts with a conference in Berlin.",
+      "eligibility": [
+        "Journalist aged 25 to 40",
+        "From one of the 14 Southern African countries in the call, or Kenya",
+        "Works regularly for a media organisation",
+        "Very good English. German is not needed"
+      ],
+      "deadline": "2027-01-20",
+      "application_link": "https://ijp.org/en/programmes/southernafrica/",
+      "funding_amount": "€3,500 for travel, housing and living costs",
+      "tips": [
+        "Ask your editor now for a letter that promises you the time off.",
+        "The money covers most of the costs, not all. Say in your essay how you will use it.",
+        "Email your CV, an 800-word essay, two work samples and the letter to office@ijp.org."
+      ],
+      "tags": [
+        "journalism",
+        "germany",
+        "exchange",
+        "newsroom",
+        "southern africa"
+      ],
+      "source": "https://ijp.org/en/programmes/southernafrica/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Angola",
+          "Botswana",
+          "Democratic Republic of the Congo",
+          "Eswatini",
+          "Lesotho",
+          "Madagascar",
+          "Malawi",
+          "Mauritius",
+          "Mozambique",
+          "Namibia",
+          "South Africa",
+          "Tanzania",
+          "Zambia",
+          "Zimbabwe",
+          "Kenya"
+        ]
+      }
+    },
+    {
+      "id": "gijc27-fellowship",
+      "title": "GIJC27 Fellowship for Investigative Journalists",
+      "type": "fellowship",
+      "organization": "Global Investigative Journalism Network (GIJN)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Developing and transitioning countries",
+      "theme": [
+        "media",
+        "rights"
+      ],
+      "category": "fellowship",
+      "description": "Pays for journalists to attend the Global Investigative Journalism Conference (GIJC27) in Rotterdam in October 2027.",
+      "eligibility": [
+        "Professional journalist, staff or freelance",
+        "Working in a developing or transitioning country",
+        "Working knowledge of English"
+      ],
+      "deadline": "2027-01-31",
+      "application_link": "https://gijn.org/stories/gijc2027-fellowship-application/",
+      "funding_amount": "Return flight, four hotel nights and some meals",
+      "tips": [
+        "See their list of countries first. Visa fees and daily spending money are not covered.",
+        "Afterwards you must publish a story from the conference or teach colleagues what you learned."
+      ],
+      "tags": [
+        "journalism",
+        "investigative",
+        "conference",
+        "travel",
+        "netherlands"
+      ],
+      "source": "https://gijn.org/stories/gijc2027-fellowship-application/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Asia",
+          "Latin America and the Caribbean",
+          "Albania",
+          "Belarus",
+          "Bosnia and Herzegovina",
+          "Kosovo",
+          "Moldova",
+          "Montenegro",
+          "North Macedonia",
+          "Russia",
+          "Serbia",
+          "Ukraine",
+          "Fiji",
+          "Kiribati",
+          "Papua New Guinea",
+          "Samoa",
+          "Solomon Islands",
+          "Tonga",
+          "Vanuatu"
+        ]
+      }
+    },
+    {
+      "id": "atlantic-fellows-racial-equity-2027",
+      "title": "Atlantic Fellows for Racial Equity 2027",
+      "type": "fellowship",
+      "organization": "21Hundred",
+      "scope": "unknown",
+      "country": null,
+      "region": "Africa, the Americas, the Caribbean, Europe and Southwest Asia",
+      "theme": [
+        "rights",
+        "leadership"
+      ],
+      "category": "leadership fellowship",
+      "description": "A year of learning for people who fight racism against Black people, from July 2027 to June 2028. Most of it is online, with a week in Accra and two weeks in Johannesburg.",
+      "eligibility": [
+        "At least 5 years of work on racial equity or a related field",
+        "Living in Africa, the Americas, the Caribbean, Europe or Southwest Asia from July to September 2027",
+        "Very good English",
+        "No degree needed. Open to people of any race"
+      ],
+      "deadline": "2027-02-01",
+      "application_link": "https://21hundred.org/join-the-2027-fellowship-experience",
+      "funding_amount": "Up to $10,000, plus travel, housing and food for the two trips",
+      "tips": [
+        "It closes at 2pm in Johannesburg, and you cannot change it after you send it.",
+        "Check the dates of the online sessions and both trips first. You must attend all of them."
+      ],
+      "tags": [
+        "racial justice",
+        "leadership",
+        "human rights",
+        "africa"
+      ],
+      "source": "https://21hundred.org/join-the-2027-fellowship-experience",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Latin America and the Caribbean",
+          "United States",
+          "Canada",
+          "European Union",
+          "United Kingdom"
+        ]
+      }
+    },
+    {
+      "id": "mongabay-conservation-reporting-fellowship-2027",
+      "title": "Mongabay Y. Eva Tan Conservation Reporting Fellowship 2027",
+      "type": "fellowship",
+      "organization": "Mongabay",
+      "scope": "unknown",
+      "country": null,
+      "region": "Tropical countries in Africa, Asia, Latin America and the Pacific that are not high-income",
+      "theme": [
+        "media",
+        "climate"
+      ],
+      "category": "fellowship",
+      "description": "Six months of paid online training for 12 new environment reporters, from May to October 2027. You write six stories with Mongabay's editors.",
+      "eligibility": [
+        "From a low- to upper-middle-income tropical country",
+        "New to journalism, or moving to environment reporting",
+        "10 hours a week for six months, with a stable internet connection",
+        "No degree needed"
+      ],
+      "deadline": "2027-02-05",
+      "application_link": "https://mongabay.org/opportunity/apply-to-mongabays-2027-english-language-y-eva-tan-conservation-reporting-fellowship/",
+      "funding_amount": "$500 a month, $3,000 in total",
+      "tips": [
+        "Open the list of countries on their page and look for yours.",
+        "Apply early. They read applications as they come in.",
+        "Make the one-page cover letter personal: tell them how nature shaped you."
+      ],
+      "tags": [
+        "journalism",
+        "environment",
+        "conservation",
+        "biodiversity",
+        "remote",
+        "early-career"
+      ],
+      "source": "https://mongabay.org/opportunity/apply-to-mongabays-2027-english-language-y-eva-tan-conservation-reporting-fellowship/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Sub-Saharan Africa",
+          "Bangladesh",
+          "Cambodia",
+          "India",
+          "Indonesia",
+          "Laos",
+          "Malaysia",
+          "Maldives",
+          "Myanmar",
+          "Philippines",
+          "Sri Lanka",
+          "Thailand",
+          "Timor-Leste",
+          "Vietnam",
+          "Yemen",
+          "Belize",
+          "Bolivia",
+          "Brazil",
+          "Colombia",
+          "Cuba",
+          "Dominica",
+          "Dominican Republic",
+          "Ecuador",
+          "El Salvador",
+          "Grenada",
+          "Guatemala",
+          "Haiti",
+          "Honduras",
+          "Jamaica",
+          "Mexico",
+          "Nicaragua",
+          "Paraguay",
+          "Peru",
+          "Saint Lucia",
+          "Saint Vincent and the Grenadines",
+          "Suriname",
+          "Fiji",
+          "Kiribati",
+          "Marshall Islands",
+          "Micronesia",
+          "Papua New Guinea",
+          "Samoa",
+          "Solomon Islands",
+          "Tonga",
+          "Tuvalu",
+          "Vanuatu"
+        ],
+        "not_where": [
+          "Seychelles",
+          "Lesotho",
+          "Eswatini"
+        ]
+      }
+    },
+    {
+      "id": "african-stars-att-fellowship-2027",
+      "title": "African STARS Fellowship 2027: Advanced and Translational Training",
+      "type": "fellowship",
+      "organization": "CERI, Stellenbosch University, and Institut Pasteur de Dakar, with the Mastercard Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "science",
+        "leadership"
+      ],
+      "category": "research fellowship",
+      "description": "Four to six months of training in South Africa or Senegal for young scientists who work on genomics, disease tests or vaccines.",
+      "eligibility": [
+        "Born in Africa or living there",
+        "35 or younger",
+        "A master's degree by July 2027",
+        "At least 3 years in research, innovation or industry",
+        "Fluent English or French"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://www.starsfellows.africa/applyattypp/",
+      "funding_amount": "Travel, visa help, housing and a monthly stipend",
+      "tips": [
+        "Use their CV template.",
+        "Record a video of 2 minutes or less on why they should pick you.",
+        "Ask for your recommendation letter early."
+      ],
+      "tags": [
+        "genomics",
+        "vaccines",
+        "diagnostics",
+        "public health",
+        "training",
+        "youth",
+        "africa"
+      ],
+      "source": "https://www.starsfellows.africa/applyattypp/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person",
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "stias-iso-lomso-fellowship-2027",
+      "title": "Iso Lomso Fellowship",
+      "type": "fellowship",
+      "organization": "Stellenbosch Institute for Advanced Study (STIAS)",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education",
+        "science"
+      ],
+      "category": "research fellowship",
+      "description": "A three-year link with a research institute in South Africa for early-career African scholars in any subject. It pays for you to stay there and work on your own project, starting in 2028.",
+      "eligibility": [
+        "African scholar with a post at a university or research body in Africa",
+        "42 or younger on 1 January 2027",
+        "PhD after 1 January 2019",
+        "Already finished a postdoctoral fellowship or similar"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://www.stias.ac.za/fellowships/apply/iso-lomso/",
+      "funding_amount": "Housing and a monthly stipend during stays, with money for conferences and training",
+      "tips": [
+        "Contact your two referees first. Their letters must arrive before the deadline.",
+        "You need a letter of support from your institution and a proposal of 2 to 4 pages."
+      ],
+      "tags": [
+        "postdoc",
+        "early-career",
+        "research",
+        "south africa",
+        "africa"
+      ],
+      "source": "https://www.stias.ac.za/fellowships/apply/iso-lomso/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "world-press-institute-fellowship-2027",
+      "title": "World Press Institute Fellowship 2027",
+      "type": "fellowship",
+      "organization": "World Press Institute (WPI)",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "media",
+        "leadership"
+      ],
+      "category": "fellowship",
+      "description": "About nine weeks of travel across the United States in autumn 2027 for working journalists from other countries.",
+      "eligibility": [
+        "Working journalist, not from the US and not working there",
+        "Fluent English",
+        "Three references"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://apply.worldpressinstitute.org/2027",
+      "funding_amount": "Flights, housing, travel in the US, health insurance and daily expenses",
+      "tips": [
+        "Ask your employer for the time off before you apply.",
+        "You need a US visa. Check that people from your country can get one now."
+      ],
+      "tags": [
+        "journalism",
+        "usa",
+        "exchange",
+        "press freedom"
+      ],
+      "source": "https://worldpressinstitute.org/wpi-fellowship/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "not_where": [
+          "United States"
+        ]
+      }
+    },
+    {
+      "id": "going-beyond-youth-leadership-malawi-2027",
+      "title": "Going Beyond Youth Leadership Program 2027: Malawi",
+      "type": "fellowship",
+      "organization": "Emerge Livelihoods, with DOT and the Mastercard Foundation",
+      "scope": "country",
+      "country": "Malawi",
+      "region": null,
+      "theme": [
+        "leadership",
+        "business",
+        "community"
+      ],
+      "category": "leadership training",
+      "description": "Six months, from March to August 2027, for recent graduates without full-time work. You train for two weeks in Mzuzu, then help small businesses in your own community.",
+      "eligibility": [
+        "Malawian or legal resident, aged 18 to 35",
+        "Living in Kasungu, Chitipa or Karonga",
+        "Finished a certificate, diploma or bachelor's degree 6 months to 5 years ago",
+        "Unemployed or underemployed, and free for all six months"
+      ],
+      "deadline": "2027-02-20",
+      "application_link": "https://www.emergelivelihoods.org/going-beyond-youth-leadership-program-2026/",
+      "funding_amount": null,
+      "tips": [
+        "Their page says that applications are open, but its timeline starts on 7 February. If the form is closed, try again then.",
+        "Have a scan of your certificate ready.",
+        "The page does not say what they pay. Ask tamandani@emergelivelihoods.org."
+      ],
+      "tags": [
+        "malawi",
+        "youth",
+        "graduates",
+        "digital skills",
+        "entrepreneurship",
+        "training"
+      ],
+      "source": "https://www.emergelivelihoods.org/going-beyond-youth-leadership-program-2026/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Malawi"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
+    },
+    {
+      "id": "unesco-equatorial-guinea-young-women-scientists-2027",
+      "title": "UNESCO-Equatorial Guinea Fellowship for Young Women Scientists in Africa 2027",
+      "type": "fellowship",
+      "organization": "UNESCO",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "health"
+      ],
+      "category": "research fellowship",
+      "description": "Pays for one year of research by two African women in the life sciences.",
+      "eligibility": [
+        "Woman with African nationality, under 45",
+        "PhD in the life sciences",
+        "Doing research at a recognised laboratory in Africa",
+        "Put forward by your government"
+      ],
+      "deadline": "2027-03-15",
+      "application_link": "https://www.unesco.org/en/articles/2027-call-applications-unesco-equatorial-guinea-fellowship-programme-young-women-scientists-africa",
+      "funding_amount": "$25,000 each",
+      "tips": [
+        "You cannot apply on your own. Ask your country's National Commission for UNESCO now, because it may close earlier.",
+        "Plan a project that you can finish in one year, with a full budget and two recommendation letters."
+      ],
+      "tags": [
+        "women",
+        "stem",
+        "life sciences",
+        "research",
+        "africa",
+        "un"
+      ],
+      "source": "https://www.unesco.org/en/articles/2027-call-applications-unesco-equatorial-guinea-fellowship-programme-young-women-scientists-africa",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "only": [
+          "women"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "pulitzer-center-ocean-fisheries-reporting",
+      "title": "Pulitzer Center Ocean and Fisheries Reporting Grant",
+      "type": "grant",
+      "organization": "Pulitzer Center",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "media",
+        "climate",
+        "food"
+      ],
+      "category": "journalism grant",
+      "description": "Pays for reporting on the ocean, fishing and the people who live from them.",
+      "eligibility": [
+        "Staff or freelance journalists, in any country",
+        "An outlet that wants to publish the story"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/ocean-and-fisheries-reporting",
+      "funding_amount": null,
+      "tips": [
+        "Describe the story in 250 words, with a budget and a plan for where it will be published.",
+        "Add letters from the outlets. They usually reply in one to two weeks."
+      ],
+      "tags": [
+        "journalism",
+        "ocean",
+        "fisheries",
+        "environment"
+      ],
+      "source": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/ocean-and-fisheries-reporting",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "queen-elizabeth-commonwealth-scholarships-2027",
+      "title": "Queen Elizabeth Commonwealth Scholarships 2027",
+      "type": "fellowship",
+      "organization": "Association of Commonwealth Universities (ACU)",
+      "scope": "unknown",
+      "country": null,
+      "region": "Commonwealth countries",
+      "theme": [
+        "education",
+        "leadership"
+      ],
+      "category": "scholarship",
+      "description": "A fully paid two-year master's degree in a low- or middle-income Commonwealth country other than your own.",
+      "eligibility": [
+        "Citizen of a Commonwealth country, or a refugee in one",
+        "Finished a bachelor's degree with at least a 2:1 or its equal",
+        "New student on one of the listed courses"
+      ],
+      "deadline": "2027-01-13",
+      "application_link": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/",
+      "funding_amount": "Tuition, living costs, return flights and an arrival allowance",
+      "tips": [
+        "Choose from the universities and courses on their page. Others do not count.",
+        "It closes at 3pm in London, with no extra time.",
+        "If you miss it, a second round runs from 3 March to 27 April 2027."
+      ],
+      "tags": [
+        "masters",
+        "commonwealth",
+        "fully funded",
+        "study abroad"
+      ],
+      "source": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Commonwealth"
+        ]
+      }
+    },
+    {
+      "id": "columbia-stanley-park-climate-finance-scholarships-2027",
+      "title": "Stanley Park Climate Finance Scholarships 2027",
+      "type": "fellowship",
+      "organization": "Columbia Climate School",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "climate",
+        "business",
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Pays the full tuition of three students on the master's in Climate Finance at Columbia University in New York.",
+      "eligibility": [
+        "New full-time student on the MS in Climate Finance",
+        "You need financial help, and your employer does not pay",
+        "You plan to work for the public good on climate finance"
+      ],
+      "deadline": "2027-01-15",
+      "application_link": "https://www.climate.columbia.edu/stanley-park-climate-finance-scholarships",
+      "funding_amount": "Full tuition",
+      "tips": [
+        "Apply for the degree by 15 January. After that you can open the scholarship form.",
+        "You also write a 500-word statement. They interview the last candidates.",
+        "The page promises tuition only. Plan how you will pay for fees, rent and food."
+      ],
+      "tags": [
+        "masters",
+        "climate finance",
+        "usa",
+        "study abroad"
+      ],
+      "source": "https://www.climate.columbia.edu/stanley-park-climate-finance-scholarships",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "swedish-institute-global-professionals-2027-2028",
+      "title": "Swedish Institute Scholarship for Global Professionals 2027/2028",
+      "type": "fellowship",
+      "organization": "Swedish Institute (SI)",
+      "scope": "unknown",
+      "country": null,
+      "region": "34 countries, 12 of them in Africa",
+      "theme": [
+        "education",
+        "leadership",
+        "health"
+      ],
+      "category": "scholarship",
+      "description": "A fully paid master's degree in Sweden in government, public health, business or science. It is for people with work and leadership experience.",
+      "eligibility": [
+        "Citizen of one of the 34 listed countries",
+        "At least 3,000 hours of work before February 2027. Six countries need proof of work but no set hours",
+        "Leadership experience",
+        "Accepted on one of the listed master's courses"
+      ],
+      "opens": "2027-02-08",
+      "deadline": "2027-02-24",
+      "application_link": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+      "funding_amount": "Tuition, SEK 12,000 a month and a travel grant of up to SEK 15,000",
+      "tips": [
+        "Act now. First apply for the master's course at universityadmissions.se by 15 January 2027.",
+        "The scholarship form closes at 2:59pm in Stockholm on 24 February.",
+        "The hours can come from at most three employers. Use their proof-of-work form."
+      ],
+      "tags": [
+        "masters",
+        "sweden",
+        "fully funded",
+        "study abroad",
+        "professionals"
+      ],
+      "source": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+      "added_by": "assistant",
+      "added_at": "2026-12-31",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "person",
+          "student"
+        ],
+        "where": [
+          "Armenia",
+          "Azerbaijan",
+          "Bangladesh",
+          "Belarus",
+          "Bolivia",
+          "Brazil",
+          "Colombia",
+          "Ecuador",
+          "Egypt",
+          "Ethiopia",
+          "Georgia",
+          "Guatemala",
+          "Indonesia",
+          "Iraq",
+          "Jordan",
+          "Kenya",
+          "Liberia",
+          "Malaysia",
+          "Mexico",
+          "Moldova",
+          "Morocco",
+          "Nigeria",
+          "Peru",
+          "Philippines",
+          "Rwanda",
+          "Senegal",
+          "South Africa",
+          "Tanzania",
+          "Thailand",
+          "Uganda",
+          "Ukraine",
+          "Uzbekistan",
+          "Vietnam",
+          "Zambia"
+        ]
+      }
     }
   ]
 }

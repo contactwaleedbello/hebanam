@@ -241,6 +241,7 @@ const judge = (ask, listings, where, today) => {
     let score = exact ? 40 : 0, hits = 0, near = 0;
     const named = !kind || kind.types.includes(l.type) || holds(kind.words, l.name), right = named || (!money && holds(kind.words, l.text));
     if (kind && kind.types.includes(l.type)) score += 2; else if (!money) score -= named ? 0 : 7; // it only mentions scholarships
+    if (kind?.lean.join() === "student" && l.who.length && !l.who.includes("student") && !holds(kind.words, l.text)) score -= 4; // a scholarship is for study, and a fellowship for journalists is not
     const spot = place ? placed(l) : 0;
     if (!exact && spot === null) return null;
     score += 1.5 * (spot ?? 0);
