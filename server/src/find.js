@@ -32,7 +32,7 @@ const WHO = [
 
 // Each idea: its name, the words that a listing uses for it, other words that people type, its topic in the questions, and the ideas closest to it.
 const IDEAS = [
-  ["online violence", "tfgbv|technology facilitated (?:gender based )?violence(?: against women(?: and girls)?)?|(?:online|digital|cyber) ?(?:gender based )?(?:violence|abuse|harassment|bullying)|image based abuse", "tf ?gbv|tf ?vawg?|ogbv|(?:online|digital) (?:s?gbv|vawg?)", "", ["gender violence", "digital rights", "women"]],
+  ["online violence", "tfgbv|technology facilitated (?:gender based )?violence(?: against women(?: and girls)?)?|(?:online|digital|cyber) ?(?:gender based )?(?:violence|abuse|harassment|bullying)|image based abuse", "tf ?gbv|tf ?vawg?|ogbv|(?:online|digital) (?:s?gbv|vawg?)", "", ["gender violence", "digital rights", "women", "rights"]],
   ["gender violence", "s?gbv|vawg?|gender based violence|violence against (?:women|girls|children)(?: and (?:girls|children))?|(?:domestic|economic) (?:violence|abuse)|(?:child )?sexual (?:violence|abuse|assault|exploitation|harassment)|intimate partner violence|femicide|fgm|female genital \\w+|child marriage|human trafficking", "gender violence|rape|anti trafficking", "", ["women", "online violence"]],
   ["digital rights", "(?:digital|internet|online) (?:rights|safety|security|freedoms?|privacy|protection)|cyber ?security|(?:dis|mis)information", "", "", ["online violence", "rights"]],
   ["core costs", "core (?:funding|support|costs)|unrestricted|flexible (?:funding|support|grants?|small grants?|core support)|operating (?:grants?|costs|support)|general support", "(?:unrestricted|flexible) funds?", "", ["capacity"]],
@@ -233,9 +233,10 @@ export const lookUp = (listings, typed, where, today, every = listings) => {
   };
   // Money for research waits, unless someone asks for it or types its name. "Mental health" is a subject, and no name.
   const byName = asks.some((ask) => ask.rest.length), last = (m) => !researching && !(m.exact && byName) && forLabs(m.l);
-  // Of two that only come close, the closer one wins, then the one about fewer other things.
+  // Of two that only come close, the closer one wins, then the one about more of what is near, then the one about fewer other things.
+  // A women's rights fund is nearer to online violence than a training grant that puts women first.
   const wide = (m) => (m.full ? 0 : m.l.about.length);
-  const better = (a, b) => last(a) - last(b) || b.score - a.score || (a.full || b.full ? 0 : b.close - a.close) || wide(a) - wide(b) || (a.l.end || "9999").localeCompare(b.l.end || "9999"), seen = {};
+  const better = (a, b) => last(a) - last(b) || b.score - a.score || (a.full || b.full ? 0 : b.close - a.close || b.kin - a.kin) || wide(a) - wide(b) || (a.l.end || "9999").localeCompare(b.l.end || "9999"), seen = {};
   // One funder with ten grants should not fill the page.
   const sorted = (some) => {
     for (const m of some.sort(better)) { const n = seen[m.l.funder] = (seen[m.l.funder] ?? 0) + 1; if (m.l.funder) m.score -= Math.min(n - 1, 4); }
@@ -290,7 +291,7 @@ const judge = (ask, listings, where, today) => {
     // A funder's or a programme's own name always counts.
     const exact = many && l.name.includes(phrase);
     if (cash && l.fee && !exact && kind !== SEMINARS) return null; // an event that gives nobody money
-    let score = exact ? 40 : 0, hits = 0, near = 0;
+    let score = exact ? 40 : 0, hits = 0, near = 0, kin = 0;
     // A conference is no training, unless it says that it has some.
     const typed = !!kind && kind.types.includes(l.type) && !(kind === TRAINING && l.type === "event" && l.held?.length && !holds(kind.words, l.text));
     const named = !kind || typed || holds(kind.words, l.name) || (kind === EVENTS && !!l.held?.length), right = named || (!money && holds(kind.words, l.text));
@@ -322,7 +323,9 @@ const judge = (ask, listings, where, today) => {
     if (l.soon && !l.end) score -= 3; // nobody can start on it yet
     for (const idea of about) {
       const n = level(l, idea);
-      if (n) { hits++; score += 2 * n; } else near = Math.max(near, ...idea.near.map((name, i) => (level(l, ideaNamed(name)) ? 0.9 - 0.2 * i : 0)));
+      if (n) { hits++; score += 2 * n; continue; }
+      const beside = idea.near.map((name, i) => (level(l, ideaNamed(name)) ? 0.9 - 0.2 * i : 0)).filter(Boolean);
+      near = Math.max(near, ...beside); kin += beside.length;
     }
     if (giver) { const n = holds(giver, l.name) ? 3 : holds(giver, l.text) ? 1 : 0; if (n) hits++; score += 2 * n; }
     if (toward) { const n = holds(toward, plain(l.name)) || (!money && l.not.includes(ask.to)) ? 3 : payer ? +holds(payer, plain(l.text)) : l.work === ask.to || holds(toward, plain(l.text)) ? 1 : 0; if (n) hits++; else near = Math.max(near, 0.5); score += 2 * n + (ask.pays && n ? 4 : 0); } // a British scholarship is not for British people. One that is only open to them comes close
@@ -332,7 +335,7 @@ const judge = (ask, listings, where, today) => {
     // A contest for pupils is no grant for a water project, unless the search is about the young or about study. Someone who looks through every grant still finds it.
     const pupils = asked > 0 && !!kind && money && !who && !schooling && l.who.length > 0 && l.who.every((w) => w === "student");
     const full = exact || (right && !pupils && hits === asked && !(visiting && l.held?.length && !l.held.includes("Online") && !heldHere(l) && !(kind === TRAINING && !l.fee))); // a course that pays for the journey may be elsewhere
-    return { l, score, exact, full, right, close: money ? hits + near + (right ? 0.05 : kind ? -0.5 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not, and a scholarship is not close to a grant
+    return { l, score, exact, full, right, kin, close: money ? hits + near + (right ? 0.05 : kind ? -0.5 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not, and a scholarship is not close to a grant
   };
   return { of, asked, money, researching };
 };
