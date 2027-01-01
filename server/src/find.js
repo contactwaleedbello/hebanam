@@ -331,7 +331,7 @@ const judge = (ask, listings, where, today) => {
     for (const w of soft) if (has(l.name, w)) score += 3;
     // A contest for pupils is no grant for a water project, unless the search is about the young or about study. Someone who looks through every grant still finds it.
     const pupils = asked > 0 && !!kind && money && !who && !schooling && l.who.length > 0 && l.who.every((w) => w === "student");
-    const full = exact || (right && !pupils && hits === asked && !(visiting && l.held?.length && !l.held.includes("Online") && !heldHere(l)));
+    const full = exact || (right && !pupils && hits === asked && !(visiting && l.held?.length && !l.held.includes("Online") && !heldHere(l) && !(kind === TRAINING && !l.fee))); // a course that pays for the journey may be elsewhere
     return { l, score, exact, full, right, close: money ? hits + near + (right ? 0.05 : kind ? -0.5 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not, and a scholarship is not close to a grant
   };
   return { of, asked, money, researching };
