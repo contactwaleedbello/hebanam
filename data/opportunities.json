@@ -20041,6 +20041,752 @@
           "Worldwide"
         ]
       }
+    },
+    {
+      "id": "mauritius-africa-scholarship-2027",
+      "title": "Mauritius-Africa Scholarship 2027",
+      "type": "fellowship",
+      "organization": "Government of Mauritius",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education"
+      ],
+      "category": "scholarship",
+      "description": "Study full-time at a public university in Mauritius, for a diploma, a bachelor's degree, an MPhil or a PhD. You apply through your own government.",
+      "eligibility": [
+        "Citizen of an active African Union member or an African Commonwealth country, and living there",
+        "Not a citizen of Mauritius",
+        "For a diploma or bachelor's: over 18, and under 26 on 1 January 2028",
+        "For an MPhil or PhD: under 40 on 1 January 2028",
+        "You have already applied to a public university in Mauritius for the year that starts in 2027"
+      ],
+      "deadline": "2027-03-17",
+      "application_link": "https://tertiaryeducation.govmu.org/te/index.php/mass/",
+      "funding_amount": "16,500 Mauritian rupees a month, return flights, and fees of up to 100,000 rupees a year (160,000 if your country is not in the Southern African Development Community)",
+      "tips": [
+        "Your government sends the forms to Mauritius by 17 March, so its own closing date is earlier. Ask your education ministry now.",
+        "Each country can put forward 15 people at most.",
+        "You buy your ticket first, and Mauritius pays you back. Bring at least $1,000 to live on at the start."
+      ],
+      "tags": [
+        "scholarship",
+        "undergraduate",
+        "phd",
+        "mauritius",
+        "study abroad"
+      ],
+      "source": "https://tertiaryeducation.govmu.org/te/index.php/mass/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "not_where": [
+          "Mauritius"
+        ]
+      }
+    },
+    {
+      "id": "nsif-small-scale-initiatives-mauritius-2026-2027",
+      "title": "NSIF Small-Scale Initiatives: Mauritius 2026-2027",
+      "type": "grant",
+      "organization": "National Social Inclusion Foundation",
+      "scope": "country",
+      "country": "Mauritius",
+      "region": null,
+      "theme": [
+        "community"
+      ],
+      "category": "small grant",
+      "description": "Small grants for projects in Mauritius that help poor and vulnerable people and bring them into community life.",
+      "eligibility": [
+        "An NGO or nonprofit registered with the foundation",
+        "No other money from the foundation for 2026-2027",
+        "One project for each organisation"
+      ],
+      "deadline": "2027-01-11",
+      "application_link": "https://www.nsif.mu/call-for-proposals-under-funding-instrument-f4-small-scale-initiatives-2026-2027/",
+      "funding_amount": "Up to 700,000 Mauritian rupees",
+      "tips": [
+        "Download the application pack from this page, and send it by email.",
+        "NGOs can apply together, if the one that leads meets the rules."
+      ],
+      "tags": [
+        "ngo",
+        "small grants",
+        "social inclusion",
+        "poverty"
+      ],
+      "source": "https://www.nsif.mu/call-for-proposals-under-funding-instrument-f4-small-scale-initiatives-2026-2027/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Mauritius"
+        ]
+      }
+    },
+    {
+      "id": "enabel-girls-science-kigoma-tanzania-2027",
+      "title": "Girls in Science and Technology: Kigoma, Tanzania",
+      "type": "grant",
+      "organization": "Enabel, the Belgian development agency",
+      "scope": "country",
+      "country": "Tanzania",
+      "region": "Kigoma",
+      "theme": [
+        "education",
+        "science"
+      ],
+      "category": "project grant",
+      "description": "One grant for a project that helps girls in Kigoma's secondary schools take up science and technology.",
+      "eligibility": [
+        "A nonprofit, foundation or public body",
+        "Set up or represented in Tanzania",
+        "Experience in the Kigoma region",
+        "You must apply alone, without a partner"
+      ],
+      "deadline": "2027-02-18",
+      "application_link": "https://www.enabel.be/grants/",
+      "funding_amount": "€50,000 to €75,000",
+      "tips": [
+        "On this page, look for BEL25003-10036.",
+        "An online information session takes place on 12 January 2027.",
+        "It closes at 5pm in Brussels, which is 7pm in Tanzania."
+      ],
+      "tags": [
+        "girls",
+        "stem",
+        "ict",
+        "schools",
+        "belgium"
+      ],
+      "source": "https://www.enabel.be/grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Tanzania"
+        ]
+      }
+    },
+    {
+      "id": "enabel-girls-science-senegal-2027",
+      "title": "Girls in Science and Technology: Senegal",
+      "type": "grant",
+      "organization": "Enabel, the Belgian development agency",
+      "scope": "country",
+      "country": "Senegal",
+      "region": null,
+      "theme": [
+        "education",
+        "science"
+      ],
+      "category": "project grant",
+      "description": "One grant for a project that helps girls aged 10 to 18 start science and technology studies, and stay in them.",
+      "eligibility": [
+        "A nonprofit, foundation or public body",
+        "Set up or represented in Senegal",
+        "Experience with schools, science, gender equality or young people",
+        "You must apply alone, without a partner"
+      ],
+      "deadline": "2027-01-26",
+      "application_link": "https://www.enabel.be/grants/",
+      "funding_amount": "€75,000 to €100,000",
+      "tips": [
+        "On this page, look for BEL25003-10007.",
+        "Write your proposal in French.",
+        "Kaolack, Fatick, Kaffrine and Tambacounda come first. Give a good reason if you choose another region."
+      ],
+      "tags": [
+        "girls",
+        "stem",
+        "ict",
+        "schools",
+        "belgium"
+      ],
+      "source": "https://www.enabel.be/grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Senegal"
+        ]
+      }
+    },
+    {
+      "id": "eu-circular-economy-hubs-west-africa-2027",
+      "title": "Circular Economy Business Hubs: West Africa",
+      "type": "grant",
+      "organization": "Enabel, for the EU Circular Economy Resource Centre",
+      "scope": "unknown",
+      "country": null,
+      "region": "Ghana, Nigeria, Senegal and Côte d'Ivoire",
+      "theme": [
+        "business",
+        "climate"
+      ],
+      "category": "project grant",
+      "description": "Two grants to run a hub that helps small businesses reuse and recycle electronics and batteries. One is for Ghana or Nigeria, and one for Senegal or Côte d'Ivoire.",
+      "eligibility": [
+        "A nonprofit, foundation or public body whose main work includes helping businesses",
+        "Registered under the law of Ghana, Nigeria, Senegal or Côte d'Ivoire, with its head office there. A local branch of a foreign organisation doesn't count",
+        "At least 5 years of support to small and medium-sized businesses",
+        "At least 2 programmes for circular businesses in the last 5 years",
+        "You must apply alone, without a partner"
+      ],
+      "deadline": "2027-01-29",
+      "application_link": "https://www.enabel.be/grants/",
+      "funding_amount": "€80,000 to €100,000",
+      "tips": [
+        "On this page, look for BEL23009-10021.",
+        "Online information sessions take place on 7 January 2027, in English for Ghana and Nigeria, and in French for Senegal and Côte d'Ivoire.",
+        "Send a short concept note first. They then invite the best to send a full proposal."
+      ],
+      "tags": [
+        "circular economy",
+        "recycling",
+        "e-waste",
+        "batteries",
+        "small businesses",
+        "belgium"
+      ],
+      "source": "https://www.enabel.be/grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Ghana",
+          "Nigeria",
+          "Senegal",
+          "Côte d'Ivoire"
+        ]
+      }
+    },
+    {
+      "id": "fonsti-women-in-science-cote-divoire-2027",
+      "title": "FONSTI Special Call for Women in Science: Côte d'Ivoire",
+      "type": "grant",
+      "organization": "Fonds pour la Science, la Technologie et l'Innovation (FONSTI)",
+      "scope": "country",
+      "country": "Côte d'Ivoire",
+      "region": null,
+      "theme": [
+        "science"
+      ],
+      "category": "research grant",
+      "description": "Money for research and innovation projects led by women, on what Côte d'Ivoire needs most.",
+      "eligibility": [
+        "Women who are researchers, university lecturers or innovators",
+        "The project answers a national need"
+      ],
+      "deadline": "2027-01-29",
+      "application_link": "https://fonsti.org/avis-d-appel-a-projets-special-femmes/",
+      "funding_amount": null,
+      "tips": [
+        "The page doesn't say how much they give. Read the terms of reference on their site first.",
+        "Send your file by email to soumission-projet@fonsti.org.",
+        "They welcome projects that join public and private partners."
+      ],
+      "tags": [
+        "women",
+        "research",
+        "innovation",
+        "technology"
+      ],
+      "source": "https://fonsti.org/avis-d-appel-a-projets-special-femmes/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher",
+          "person"
+        ],
+        "where": [
+          "Côte d'Ivoire"
+        ],
+        "only": [
+          "women"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "enabel-tourism-product-accelerator-uganda-2027",
+      "title": "Sustainable Tourism Product Accelerator: Uganda",
+      "type": "grant",
+      "organization": "Enabel, the Belgian development agency",
+      "scope": "country",
+      "country": "Uganda",
+      "region": null,
+      "theme": [
+        "business",
+        "community"
+      ],
+      "category": "project grant",
+      "description": "Three grants to coach small tourism and community businesses in Uganda, and help them build new products. Each grant covers one tourism area.",
+      "eligibility": [
+        "A nonprofit or foundation. A company can apply only if profit isn't its main aim",
+        "Legally set up in Uganda",
+        "At least 3 years of work in sustainable tourism or business support",
+        "You pay 10% of the cost"
+      ],
+      "deadline": "2027-02-01",
+      "application_link": "https://www.enabel.be/grants/",
+      "funding_amount": "€120,000 to €250,000",
+      "tips": [
+        "On this page, look for UGA25001-10033.",
+        "The amount depends on the area: €160,000 to €200,000 in the west, €220,000 to €250,000 in the east, and €120,000 to €150,000 around Kampala.",
+        "An online information session takes place on 12 January 2027.",
+        "Send a short concept note first. You can apply for one area only."
+      ],
+      "tags": [
+        "tourism",
+        "small businesses",
+        "entrepreneurship",
+        "belgium"
+      ],
+      "source": "https://www.enabel.be/grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Uganda"
+        ]
+      }
+    },
+    {
+      "id": "enabel-local-suppliers-uganda-2027",
+      "title": "Training for Local Tourism Suppliers: Uganda",
+      "type": "grant",
+      "organization": "Enabel, the Belgian development agency",
+      "scope": "country",
+      "country": "Uganda",
+      "region": null,
+      "theme": [
+        "business",
+        "community"
+      ],
+      "category": "project grant",
+      "description": "Three grants to train local suppliers in Uganda, so that they can sell to hotels and other tourism businesses. Women and young people come first.",
+      "eligibility": [
+        "A nonprofit or foundation set up in Uganda",
+        "At least 3 years of work in business support or access to markets",
+        "You pay 10% of the cost"
+      ],
+      "deadline": "2027-02-15",
+      "application_link": "https://www.enabel.be/grants/",
+      "funding_amount": "€120,000 to €250,000",
+      "tips": [
+        "On this page, look for UGA25001-10034.",
+        "The amount depends on the area: €160,000 to €200,000 in the west, €220,000 to €250,000 in the east, and €120,000 to €150,000 around Kampala.",
+        "An online information session takes place on 15 January 2027.",
+        "Send a short concept note first. You can apply for one area only."
+      ],
+      "tags": [
+        "tourism",
+        "small businesses",
+        "skills",
+        "women",
+        "youth",
+        "belgium"
+      ],
+      "source": "https://www.enabel.be/grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Uganda"
+        ]
+      }
+    },
+    {
+      "id": "onsi-sawiris-scholarship-undergraduate-2028",
+      "title": "Onsi Sawiris Scholarship: Bachelor's Degree 2028",
+      "type": "fellowship",
+      "organization": "Sawiris Foundation and Orascom Construction",
+      "scope": "country",
+      "country": "Egypt",
+      "region": null,
+      "theme": [
+        "education",
+        "business"
+      ],
+      "category": "scholarship",
+      "description": "A full four-year bachelor's degree at one of five top universities in the United States. Study engineering, economics, finance or management from 2028.",
+      "eligibility": [
+        "Egyptian, and living in Egypt",
+        "In grade 11 or 12, or finished, by 31 July 2027",
+        "Grades of 90%, or a GPA of 3.5",
+        "SAT score of 1450, or ACT score of 32",
+        "TOEFL score of 100 (5.5 on the new scale), or IELTS 7.5",
+        "Go home to Egypt for two years after the degree"
+      ],
+      "deadline": "2027-07-31",
+      "application_link": "https://sawirisfoundation.org/scholarships/the-onsi-sawiris-scholarship-program-undergraduate/",
+      "funding_amount": "University fees, health insurance, living costs and travel",
+      "tips": [
+        "The universities are Harvard, Stanford, Chicago, Pennsylvania and MIT.",
+        "Computer engineering and computer science don't count.",
+        "Book your tests early. They reject a form without every score."
+      ],
+      "tags": [
+        "undergraduate",
+        "engineering",
+        "economics",
+        "finance",
+        "united states",
+        "fully funded"
+      ],
+      "source": "https://sawirisfoundation.org/scholarships/the-onsi-sawiris-scholarship-program-undergraduate/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student"
+        ],
+        "where": [
+          "Egypt"
+        ]
+      }
+    },
+    {
+      "id": "onsi-sawiris-scholarship-masters-2028",
+      "title": "Onsi Sawiris Scholarship: Master's Degree 2028",
+      "type": "fellowship",
+      "organization": "Sawiris Foundation and Orascom Construction",
+      "scope": "country",
+      "country": "Egypt",
+      "region": null,
+      "theme": [
+        "education",
+        "business"
+      ],
+      "category": "scholarship",
+      "description": "A full two-year master's in engineering or business (MBA) at one of five top universities in the United States, from 2028.",
+      "eligibility": [
+        "Egyptian, and living in Egypt",
+        "A bachelor's degree with Very Good, or a GPA of 3.5",
+        "Two years of work for engineering, or three for the MBA",
+        "GRE score of 315. For the MBA, a GMAT score of 650 (595 on the Focus test) also works",
+        "TOEFL score of 100 (5.5 on the new scale), or IELTS 7.5",
+        "Go home to Egypt for two years after the degree"
+      ],
+      "deadline": "2027-07-31",
+      "application_link": "https://sawirisfoundation.org/scholarships/the-onsi-sawiris-scholarship-program-graduate/",
+      "funding_amount": "University fees, health insurance, living costs and travel",
+      "tips": [
+        "The universities are Harvard, Stanford, Chicago, Pennsylvania and MIT.",
+        "Computer engineering and computer science don't count.",
+        "Book your tests early. They reject a form without every score."
+      ],
+      "tags": [
+        "masters",
+        "mba",
+        "engineering",
+        "united states",
+        "fully funded"
+      ],
+      "source": "https://sawirisfoundation.org/scholarships/the-onsi-sawiris-scholarship-program-graduate/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Egypt"
+        ],
+        "job": "people with work experience"
+      }
+    },
+    {
+      "id": "german-embassy-micro-projects-togo-2028",
+      "title": "German Embassy Micro-Projects: Togo 2028",
+      "type": "grant",
+      "organization": "Embassy of Germany in Togo",
+      "scope": "country",
+      "country": "Togo",
+      "region": null,
+      "theme": [
+        "community",
+        "health",
+        "education"
+      ],
+      "category": "small grant",
+      "description": "Small grants for local projects that improve life for the poorest people in Togo. Apply from September to December for the year after.",
+      "eligibility": [
+        "A local group or NGO in Togo",
+        "The project lasts 6 months at most",
+        "The community helps with work, money or materials",
+        "Not for individuals, families, or religious or cultural projects"
+      ],
+      "deadline": "2027-12-31",
+      "opens": "2027-09",
+      "application_link": "https://lome.diplo.de/tg-de/willkommen-in-togo/deutschland-und-togo/weitere-themen/kleinstprojekte-1852380",
+      "funding_amount": "Up to 16 million CFA francs, about €24,000. Most grants are much smaller",
+      "tips": [
+        "The months come from the embassy's guide of 2021. Write to info@lome.diplo.de before you apply.",
+        "The form and the guide are in French.",
+        "Ask for a small budget. The embassy says it has a better chance."
+      ],
+      "tags": [
+        "embassy",
+        "germany",
+        "small grants",
+        "ngo",
+        "poverty"
+      ],
+      "source": "https://lome.diplo.de/tg-de/willkommen-in-togo/deutschland-und-togo/weitere-themen/kleinstprojekte-1852380",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Togo"
+        ]
+      }
+    },
+    {
+      "id": "german-embassy-micro-projects-namibia",
+      "title": "German Embassy Micro-Project Fund: Namibia",
+      "type": "grant",
+      "organization": "Embassy of Germany in Namibia",
+      "scope": "country",
+      "country": "Namibia",
+      "region": null,
+      "theme": [
+        "community",
+        "rights"
+      ],
+      "category": "small grant",
+      "description": "Small grants for projects that improve life for the poorest people in Namibia, and support equality between women and men.",
+      "eligibility": [
+        "A registered nonprofit, community group, foundation or trust",
+        "You add money, work or a place for the project",
+        "The project starts and ends in the same calendar year",
+        "Not for individuals, businesses or government bodies"
+      ],
+      "deadline": null,
+      "application_link": "https://windhuk.diplo.de/na-en/germany-and-namibia/kleinstprojektefonds-1052156",
+      "funding_amount": null,
+      "tips": [
+        "The page gives no amount and no closing date. Ask the embassy before you plan a budget.",
+        "The work and the final report must be done by 31 December, so apply early in the year.",
+        "Get three quotes for each thing you want to buy."
+      ],
+      "tags": [
+        "embassy",
+        "germany",
+        "small grants",
+        "ngo",
+        "gender equality"
+      ],
+      "source": "https://windhuk.diplo.de/na-en/germany-and-namibia/kleinstprojektefonds-1052156",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Namibia"
+        ]
+      }
+    },
+    {
+      "id": "seyccat-blue-grants-fund-2027",
+      "title": "SeyCCAT Blue Grants Fund: Seychelles 2027",
+      "type": "grant",
+      "organization": "Seychelles Conservation and Climate Adaptation Trust (SeyCCAT)",
+      "scope": "country",
+      "country": "Seychelles",
+      "region": null,
+      "theme": [
+        "climate",
+        "business",
+        "community"
+      ],
+      "category": "conservation grant",
+      "description": "Grants for projects that protect the sea around Seychelles, or help people earn a living from it with care. It opens every April for 6 weeks.",
+      "eligibility": [
+        "Citizens of Seychelles, nonprofits, government bodies, and businesses that Seychellois mostly own",
+        "Organisations must be registered for at least 1 year",
+        "Overseas groups can join only as a partner",
+        "Large grants are only for NGOs and government bodies"
+      ],
+      "deadline": null,
+      "opens": "2027-04",
+      "application_link": "https://seyccat.org/blue-grants-fund/about-the-bgf/",
+      "funding_amount": "Small: up to 100,000 Seychelles rupees. Medium: up to 1 million. Large: up to 2 million",
+      "tips": [
+        "Each year's call picks one or more of their five goals. Read it before you write.",
+        "Have your audited accounts ready."
+      ],
+      "tags": [
+        "ocean",
+        "marine conservation",
+        "fisheries",
+        "blue economy"
+      ],
+      "source": "https://seyccat.org/blue-grants-fund/about-the-bgf/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "person",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Seychelles"
+        ]
+      }
+    },
+    {
+      "id": "seychelles-national-grants-ngo",
+      "title": "National Grants for NGOs: Seychelles",
+      "type": "grant",
+      "organization": "Ministry of Finance, Seychelles",
+      "scope": "country",
+      "country": "Seychelles",
+      "region": null,
+      "theme": [
+        "community"
+      ],
+      "category": "civil society grant",
+      "description": "Government grants for nonprofits in Seychelles, for projects of 6 to 12 months that match the country's goals.",
+      "eligibility": [
+        "A registered nonprofit that has worked in Seychelles for at least 1 year",
+        "Audited accounts for 2025",
+        "You pay at least 10%, in money or in kind"
+      ],
+      "deadline": null,
+      "application_link": "https://www.finance.gov.sc/financial-schemes/national-grants/",
+      "funding_amount": "100,000 to 750,000 Seychelles rupees",
+      "tips": [
+        "The page gives no date for the next call. Ask the ministry.",
+        "Projects must end by 31 December 2027.",
+        "You can win only one grant a year."
+      ],
+      "tags": [
+        "ngo",
+        "government",
+        "national development"
+      ],
+      "source": "https://www.finance.gov.sc/financial-schemes/national-grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Seychelles"
+        ]
+      }
+    },
+    {
+      "id": "gulbenkian-masters-scholarship-palop-2027",
+      "title": "Gulbenkian Master's Scholarships for Portuguese-Speaking Africa",
+      "type": "fellowship",
+      "organization": "Calouste Gulbenkian Foundation",
+      "scope": "unknown",
+      "country": null,
+      "region": "Angola, Cape Verde, Guinea-Bissau, Mozambique, and São Tomé and Príncipe",
+      "theme": [
+        "education",
+        "science"
+      ],
+      "category": "scholarship",
+      "description": "Study in Portugal for a master's in maths, physics, chemistry or biology.",
+      "eligibility": [
+        "Citizen of Angola, Cape Verde, Guinea-Bissau, Mozambique, or São Tomé and Príncipe, and living there",
+        "A bachelor's degree from home, with an average of at least 14 out of 20",
+        "Aged 30 or under",
+        "You have applied for a master's in Portugal"
+      ],
+      "deadline": null,
+      "application_link": "https://gulbenkian.pt/bolsas-lista/bolsas-de-mestrado-para-estudantes-dos-palop/",
+      "funding_amount": "€1,150 a month, €1,150 to settle in, up to €4,000 for fees, and help with travel",
+      "tips": [
+        "The 2027 dates aren't out yet. The last round ran from 4 February to 8 June 2026.",
+        "These rules are from that round. Check them again when it opens.",
+        "The form is in Portuguese."
+      ],
+      "tags": [
+        "masters",
+        "portugal",
+        "mathematics",
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "source": "https://gulbenkian.pt/bolsas-lista/bolsas-de-mestrado-para-estudantes-dos-palop/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "fit": {
+        "who": [
+          "student",
+          "person"
+        ],
+        "where": [
+          "Angola",
+          "Cape Verde",
+          "Guinea-Bissau",
+          "Mozambique",
+          "São Tomé and Príncipe"
+        ],
+        "only": [
+          "under-35"
+        ]
+      }
     }
   ]
 }
