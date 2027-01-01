@@ -2,7 +2,7 @@
 // Run: node smoke-test.mjs
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
@@ -15,7 +15,10 @@ const DATA_SRC = path.resolve(__dirname, "../data/opportunities.json");
 // Use a temp copy of the data so save_opportunity doesn't touch the real dataset.
 const tmpDir = mkdtempSync(path.join(tmpdir(), "opp-mcp-"));
 const DATA_TMP = path.join(tmpDir, "opportunities.json");
-copyFileSync(DATA_SRC, DATA_TMP);
+const dataset = JSON.parse(readFileSync(DATA_SRC, "utf8"));
+// A made-up listing that does not say who or where. The real ones like it close one by one.
+dataset.opportunities.push({ id: "mystery-well-fund", title: "Mystery Well Fund", type: "grant", organization: "Mystery Wells", scope: "unknown", country: null, region: null, theme: [], category: "", description: "", eligibility: [], deadline: null, application_link: "https://example.org/", funding_amount: null, tips: [], tags: [], source: "https://example.org/", added_by: null, added_at: "2027-01-01", status: "active" });
+writeFileSync(DATA_TMP, JSON.stringify(dataset));
 
 // Serve the dataset over local HTTP for refresh_data. It is too large to pass in an
 // environment variable: Linux rejects any single value over 128 KB (spawn E2BIG).
@@ -72,7 +75,7 @@ for (const [query, first] of [[undefined, ["global", "africa"]], ["water", ["afr
   assert.deepEqual(searchOpportunities(byScope, { query }).found.map((o) => o.scope), [...first, "thematic", "country", "unknown"]);
 }
 const unknownScope = async (more) => (await client.callTool({ name: "search_opportunities", arguments: { scope: "unknown", ...more } })).content[0].text;
-assert.match(await unknownScope({ limit: 25 }), /scope: unknown — check the listing for who can apply/);
+assert.match(await unknownScope({ query: "Mystery Well Fund" }), /Mystery Well Fund\n.*\n.*scope: unknown — check the listing for who can apply/);
 assert.match(await unknownScope({ query: "30x30 Southeast Asia Ocean Fund" }), /30x30 Southeast Asia Ocean Fund\n.*\n.*scope: some countries/); // a listing that names its countries is not a mystery
 
 // find_matches

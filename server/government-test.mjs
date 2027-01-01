@@ -153,13 +153,15 @@ broken = () => false; g = start(); await g.read(); edit((lists) => { lists["Gran
 pass("a site that fails, sends nothing or stays away never empties or ages the list unseen");
 
 // ---------------------------------------------------------------- In an assistant
-g = start();
+// The lists were read today, and the grants in them were found six days ago.
+edit((lists) => { for (const { grants } of Object.values(lists)) for (const { grant } of Object.values(grants)) if (grant) grant.added_at = day(-6); });
+g = start(); assert.equal(g.date, day());
 const own = JSON.parse(read("data/opportunities.json")).opportunities;
 const server = new McpServer({ name: "t", version: "0" }), client = new Client({ name: "t", version: "0" }), [a, b] = InMemoryTransport.createLinkedPair();
-registerReadTools(server, () => [...own, ...g.besides(own)]); await Promise.all([server.connect(a), client.connect(b)]);
+registerReadTools(server, () => [...own, ...g.besides(own)], undefined, () => g.date); await Promise.all([server.connect(a), client.connect(b)]);
 const call = async (name, args) => (await client.callTool({ name, arguments: args })).content[0].text;
 const match = await call("find_matches", { who: "nonprofit", country: "Scotland", topics: ["health"], limit: 25 });
-assert.match(match, /glen clinics\n    id: find-a-grant-glen-clinics[\s\S]*?fits: For nonprofits in Scotland\./); assert.ok(match.includes(say("C-08", { readDate: day() }))); assert.match(match, new RegExp(`\\d+ of its own, and ${g.besides(own).length} read on ${day()} from Grants.gov`));
+assert.match(match, /glen clinics\n    id: find-a-grant-glen-clinics[\s\S]*?fits: For nonprofits in Scotland\./); assert.ok(match.includes(say("C-08", { readDate: day(-6) }))); assert.match(match, new RegExp(`\\d+ of its own, and ${g.besides(own).length} read on ${day()} from Grants.gov`));
 // Grants for research are counted, and the assistant is told how to see them.
 { const some = await call("find_matches", { who: "nonprofit", country: "Kenya", topics: ["health"], limit: 25 }); assert.doesNotMatch(some, /Clinic Trials \(R01\)/); assert.match(some, /Grants for research that may fit too: [1-9]/); }
 { const some = await call("search_opportunities", { query: "health grants in Kenya", limit: 25 }); assert.doesNotMatch(some, /Clinic Trials \(R01\)/); assert.match(some, /Grants for research that match too: [1-9]/); }

@@ -8,6 +8,9 @@ import { forMatching } from "./build/listing.js";
 import { searchOpportunities } from "./build/search.js";
 
 const pass = (what) => console.log(`ok - ${what}`), day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), WHERE = { places: PLACES, groups: GROUPS };
+// Searches of the real listings run as if it were this day, when every listing they name was open. A passed deadline then fails nothing.
+const CHECKED_ON = Date.parse("2027-01-01T12:00:00Z");
+const whenChecked = (run) => { const Now = Date; globalThis.Date = class extends Now { constructor(...given) { super(...(given.length ? given : [CHECKED_ON])); } static now() { return CHECKED_ON; } }; try { run(); } finally { globalThis.Date = Now; } };
 const real = JSON.parse(readFileSync(new URL("../data/opportunities.json", import.meta.url))).opportunities;
 const listing = (id, fit, more = {}) => ({ id, title: id, type: "grant", organization: id, scope: "unknown", country: null, region: null, theme: [], category: "", description: "", eligibility: [], deadline: null, application_link: "https://example.org/", funding_amount: null, tips: [], tags: [], source: "https://example.org/", added_by: null, added_at: day(0), status: "active", fit, ...more });
 const ids = (listings, query, options = {}) => { const { found, sure } = searchOpportunities(listings, { query, ...options }); return { ids: found.map((o) => o.id), sure }; };
@@ -133,7 +136,7 @@ const waiting = (listings, query, options = {}) => searchOpportunities(listings,
   pass("a scholarship is for study, so a fellowship for people at work comes after it");
 }
 
-{
+whenChecked(() => {
   // The real listings. These are the searches that used to fail. A visitor sees 10 at first.
   const top = (query, n = 10) => ids(real, query).ids.slice(0, n), hits = (query, ...wanted) => { const found = top(query); for (const id of wanted) assert.ok(found.includes(id), `"${query}" should find ${id}, not only ${found}`); };
   hits("grants for tfgbv", "west-african-feminist-fund-urgent-action", "sonke-gender-justice-civil-society-funding-2027", "urgent-action-fund-africa", "front-line-defenders-protection-grants"); hits("gender based violence", "amplifychange-network-grant", "sonke-gender-justice-civil-society-funding-2027"); assert.equal(top("gender based violence research")[0], "svri-early-career-research-fellowships-2027", "research comes first for someone who asks for it");
@@ -152,7 +155,7 @@ const waiting = (listings, query, options = {}) => searchOpportunities(listings,
   for (const { place } of PLACES.filter((p) => p.groups.includes("Africa"))) assert.ok(ids(real, `grants for nonprofits in ${place}`).ids.length > 5, place);
   for (const o of real) { const found = ids(real, o.title, { openOnly: false }).ids.slice(0, 3); assert.ok(found.includes(o.id) || found.some((id) => real.find((x) => x.id === id).title === o.title), `its own title should find ${o.id}, not ${found}`); }
   pass(`the real listings answer real searches, and each of the ${real.length} is found by its own title`);
-}
+});
 
 {
   const pairs = real.map((o) => ({ o, name: asWords(o.title), about: ideasIn(o.title) })); assert.ok(pairs.every((p) => Array.isArray(p.about)));
