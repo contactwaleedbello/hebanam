@@ -50,7 +50,7 @@ function matchData(o) {
 export function Row({ o, search, hidden }) {
   const held = o.event && [formatDays(o.event), placeOf(o)].join(" · ");
   // What an event costs must not look like money that it gives.
-  const amount = o.event && !o.funding_amount ? { ...costOf(o.event), ...(o.event.cost && !o.event.cost.startsWith(copy.free) && { value: fill(copy.costs, { cost: o.event.cost }) }) } : amountOf(o), deadline = isMonth(o.opens) && !o.deadline && !isClosed(o) ? { missing: true, value: copy.maybeOpen } : deadlineOf(o), { date } = checkOf(o), coming = !!o.opens && !isClosed(o);
+  const amount = o.event && !o.funding_amount ? { ...costOf(o.event), ...(o.event.cost && !o.event.cost.startsWith(copy.free) && { value: fill(copy.costs, { cost: o.event.cost }) }) } : amountOf(o), deadline = isMonth(o.opens) && !o.deadline && !isClosed(o) ? { missing: true, over: o.event && lastDayOf(o), value: copy.maybeOpen } : deadlineOf(o), { date } = checkOf(o), coming = !!o.opens && !isClosed(o);
   const find = search && { "data-type": o.type, "data-closed": isClosed(o) ? "1" : undefined, "data-text": searchText(o, TYPES[o.type], o.scope !== "unknown" && !o.event && placeOf(o)), "data-needs": needsOf(o).toLowerCase() || undefined, ...(!isClosed(o) && matchData(o)), "data-when": held };
   return (
     <li className="row" data-until={isDay(lastDayOf(o)) ? lastDayOf(o) : undefined} hidden={hidden} {...find}>

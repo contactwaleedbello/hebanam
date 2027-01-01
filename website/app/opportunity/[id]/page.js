@@ -41,7 +41,7 @@ export default async function OpportunityPage({ params }) {
             <a className="button filled" data-official href={o.application_link} target="_blank" rel="noopener noreferrer">{elsewhere ? copy.openListing : copy.openOfficial}</a>
             {(isDay(o.deadline) || o.event) && !isClosed(o) && <a data-until={lastDayOf(o)} href={calendarUrl(o)} target="_blank" rel="noopener noreferrer">{copy.calendar}</a>}
           </p>
-          <p className="quiet">{checked ? fill(checked, { date: formatDate(check.date ?? check.read) }) : copy.unchecked}{elsewhere && ` ${copy.publicListing}`}{o.status === "upcoming" && o.deadline && !o.opens && ` ${copy.upcoming}`}{isMonth(o.opens) && !isClosed(o) && <span {...after(o)}>{` ${copy.upcoming}`}</span>} <a href={`/feedback/#${new URLSearchParams({ kind: "wrong", text: `${o.title}: ` })}`}>{copy.tellWrong}</a></p>
+          <p className="quiet">{checked ? fill(checked, { date: formatDate(check.date ?? check.read) }) : copy.unchecked}{elsewhere && ` ${copy.publicListing}`}{o.status === "upcoming" && o.deadline && !o.opens && ` ${copy.upcoming}`}{isMonth(o.opens) && !isClosed(o) && <span {...after(o)} data-until={o.event && lastDayOf(o)}>{` ${copy.upcoming}`}</span>} <a href={`/feedback/#${new URLSearchParams({ kind: "wrong", text: `${o.title}: ` })}`}>{copy.tellWrong}</a></p>
           {describe(o) && <p>{describe(o)}</p>}
           <List heading={o.event ? copy.attend : copy.eligibility} items={o.eligibility} otherwise={copy.noEligibility} />
           {o.tips?.length > 0 && <List heading={copy.tips} items={o.tips} />}

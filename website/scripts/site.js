@@ -13,7 +13,7 @@ for (const e of $$("[data-opens]")) e.hidden = begun(e.dataset.opens);
 for (const e of $$("[data-opened]")) e.hidden = !begun(e.dataset.opened);
 for (const e of $$("[data-over]")) if (past(e.dataset.over)) e.textContent = words.closed; // an event that is over
 for (const e of $$("[data-count]")) e.textContent = e.dataset.count - e.dataset.deadlines.split(",").filter(past).length;
-for (const e of $$("a[data-until]")) e.hidden = past(e.dataset.until);
+for (const e of $$("a[data-until], span[data-until]")) e.hidden ||= past(e.dataset.until);
 for (const list of $$("[data-show]")) { let shown = 0; for (const e of list.children) e.hidden = past(e.dataset.until) || ++shown > +list.dataset.show; }
 
 // Counting: one word goes to our own server, never who it is or what they typed. The browser keeps the day of the last visit,

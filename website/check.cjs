@@ -422,11 +422,12 @@ async function later(b) {
   const dayAfter = (n) => new Date(Date.parse(soon.deadline) + n * 864e5).toISOString().slice(0, 10), address = `/opportunity/${soon.id}/`;
   for (const [n, note, calendar] of [[-1, copy.oneDay, true], [0, copy.closesToday, true], [1, copy.closed, false]]) { await go(dayAfter(n), address); const r = await p.evaluate(() => [document.querySelector("dl [data-day]").textContent, document.querySelector("a[data-until]").checkVisibility()]); expect(r[0] === note && r[1] === calendar, `${n} days after a deadline: ${r}`); }
   // An event closes by itself the day after it ends, in its row, on its page and in the homepage's count.
-  for (const o of ["day", "days", "online"].map((how) => listings.find((x) => x.event && !shut(x) && !x.deadline && x.status !== "upcoming" && !x.opens && (how === "online" ? !x.event.place : how === "day" ? !x.event.ends && x.event.place : x.event.ends))).filter(Boolean)) {
+  for (const o of ["day", "days", "online", "month"].map((how) => listings.find((x) => x.event && !shut(x) && !x.deadline && (how === "month" ? x.opens?.length === 7 : x.status !== "upcoming" && !x.opens) && (how === "month" || (how === "online" ? !x.event.place : how === "day" ? !x.event.ends && x.event.place : x.event.ends)))).filter(Boolean)) {
     const last = Date.parse(o.event.ends ?? o.event.starts), then = (n) => new Date(last + n * 864e5).toISOString().slice(0, 10);
     for (const [n, over] of [[0, false], [1, true]]) {
       await go(then(n), `/opportunity/${o.id}/`); const page = await p.evaluate(() => [document.querySelector("main").textContent, document.querySelector("a[data-until]").checkVisibility()]);
       expect(page[0].includes(copy.closed) === over && page[1] !== over, `${o.id} ${n} days after its last: its page is ${over ? "closed" : "open"}`);
+      if (o.opens) expect(await p.evaluate((t) => document.querySelector("main").innerText.includes(t), copy.upcoming) === !over, `${o.id} ${n} days after its last: its page is wrong about whether it may open`);
       await go(then(n), "/browse/"); const row = await p.evaluate((id) => { const r = document.querySelector(`#results a[href="/opportunity/${id}/"]`).closest("li"); return [!!r.dataset.closed, r.textContent]; }, o.id);
       expect(row[0] === over && row[1].includes(copy.closed) === over, `${o.id} ${n} days after its last: its row is ${over ? "closed" : "open"}: ${row}`);
     }
