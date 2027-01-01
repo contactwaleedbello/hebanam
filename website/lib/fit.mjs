@@ -31,7 +31,7 @@ export const PLACES = [...list(AFRICA), ...list(LATIN), ...list(REST), ...NATION
 export const KNOWN = new Set(["Worldwide", ...Object.keys(GROUPS), ...PLACES.map((p) => p.place)]);
 
 /** The words a listing may use to say who it is for. */
-export const FIT = { who: ["person", "student", "researcher", "nonprofit", "business", "public"], where: [...KNOWN], not_where: [...KNOWN], only: ["women", "under-35"], team: ["any", "abroad", "host", "local"],
+export const FIT = { who: ["person", "student", "researcher", "nonprofit", "business", "public"], where: [...KNOWN], not_where: [...KNOWN], only: ["women", "under-35"], team: ["any", "abroad", "host", "local"], lead: ["person", "student", "researcher", "nonprofit", "business", "public", ...KNOWN],
   job: ["journalists", "artists", "lawyers", "human rights defenders", "health workers", "business owners", "nonprofit leaders", "people with work experience"] };
 export const TOPICS = ["education", "business", "community", "climate", "health", "arts", "media", "science", "food", "rights", "leadership"];
 

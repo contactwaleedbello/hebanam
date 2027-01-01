@@ -37,6 +37,7 @@ describe("the build", { concurrency: 3 }, () => {
     ["opens on a day that does not exist", (d) => { d.opportunities[3].opens = "2027-02-30"; }, /an opening date that is not a day or a month/],
     ["opens in a year and no month", (d) => { d.opportunities[3].opens = "2027"; }, /an opening date that is not a day or a month/],
     ["opens after it closes", (d) => { Object.assign(d.opportunities[3], { opens: "2027-05-01", deadline: "2027-04-01" }); }, /an opening date after its deadline/],
+    ["lets a place that nobody knows lead", (d) => { d.opportunities[3].fit = { lead: ["Europe Union"] }; }, /a "fit" the site does not know \(Europe Union\)/],
     ["has an event in no country", (d) => { d.opportunities[3].event = { starts: "2027-05-01", place: "Nairobi" }; }, /an event with dates, a place or a cost/],
     ["has an event that is nowhere", (d) => { d.opportunities[3].event = { starts: "2027-05-01" }; }, /an event with dates, a place or a cost/],
     ["has an event that ends before it starts", (d) => { d.opportunities[3].event = { starts: "2027-05-01", ends: "2027-04-01", online: true }; }, /an event with dates, a place or a cost/],
