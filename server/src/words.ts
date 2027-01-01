@@ -29,7 +29,7 @@ export const WORDS = {
   "C-06": "Hebanam does not know the place “{requested}”. Use a country's full name, or England, Scotland, Wales or Northern Ireland.",
   "C-08": "Read from the official page by our system on {readDate}. Nobody at Hebanam has checked it. Read who can apply on that page first.",
   "C-09": "Hebanam looked through {n} open listings: {own} of its own, and {government} read on {readDate} from Grants.gov (United States), Find a grant (United Kingdom) and the EU Funding Portal (European Union). Other funders have more.",
-  "C-10": "Not yet checked by a person. An AI assistant read the funder's own page on {readDate}. Confirm the deadline, amount and eligibility before you apply.",
+  "C-10": "Not yet checked by a person. An AI assistant read the official page on {readDate}. Confirm the deadline, amount and eligibility before you apply.",
   "C-11": "No listing has all of “{term}”. These are the closest.",
   "C-13": "Listings that match all of “{term}”: {n}. The others come close.",
   "C-12": "It may not be open yet.",
@@ -39,6 +39,7 @@ export const WORDS = {
   "C-18": "Grants for research that match too: {n}. They are left out, because most are for universities. To see them, add the word “research” to the search.",
   "C-19": "Grants for research that may fit too: {n}. They are left out, because most are for universities. To see them, use search_opportunities with the word “research”.",
   "C-20": "Hebanam read “{query}” as “{term}”.",
+  "C-21": "Closed. The event is over.",
   "C-17": "Hebanam has only some of what is open, and other funders may fit better. It has not checked anything found elsewhere.",
   "C-07": "None of Hebanam's {n} open listings is open to {who} in {country}. Other funders have more.",
 } as const;

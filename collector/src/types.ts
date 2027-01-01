@@ -42,6 +42,7 @@ export interface Opportunity {
   status: string;
   official_check?: OfficialCheck;
   fit?: Fit;
+  event?: { starts: string; ends?: string; place?: string; online?: true; cost?: string }; // see CONTRIBUTING.md
 }
 
 export function slugify(input: string): string {

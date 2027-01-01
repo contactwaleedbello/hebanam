@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27",
+  "updated_at": "2027-01-01",
   "note": "Community + collected dataset. Verify deadlines and eligibility on the official portal before applying.",
   "opportunities": [
     {
@@ -18817,6 +18817,1200 @@
           "Worldwide"
         ],
         "job": "journalists"
+      }
+    },
+    {
+      "id": "africa-prosperity-dialogues-2027",
+      "title": "Africa Prosperity Dialogues 2027",
+      "type": "event",
+      "organization": "Africa Prosperity Network",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "business",
+        "leadership"
+      ],
+      "category": "conference",
+      "description": "Three days on free movement, payments and trade between African countries, with a showcase of African companies. The first day's sector talks are free, but you must register and be approved.",
+      "eligibility": [
+        "Open to all. Students need a student card for the student pass"
+      ],
+      "deadline": null,
+      "application_link": "https://www.apd2027.africaprosperitynetwork.com/register/",
+      "funding_amount": null,
+      "tips": [
+        "Only 1,000 places.",
+        "For the free first day, use \"Free Day One Registration\" on the event's website."
+      ],
+      "tags": [
+        "trade",
+        "africa",
+        "networking"
+      ],
+      "source": "https://www.apd2027.africaprosperitynetwork.com/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-01-13",
+        "ends": "2027-01-15",
+        "place": "Accra, Ghana",
+        "cost": "$50 to $300"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "deltas-africa-platform-webinar-2027",
+      "title": "Webinar for DELTAS Africa Platform Applicants",
+      "type": "seminar",
+      "organization": "Science for Africa Foundation",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "health"
+      ],
+      "category": "webinar",
+      "description": "A session on how to apply to the DELTAS Africa Platform, with answers to questions. It runs from 14:00 to 16:00 East Africa Time, which is 11:00 to 13:00 UTC.",
+      "eligibility": [
+        "Universities and research institutions in Africa that plan to apply"
+      ],
+      "deadline": null,
+      "application_link": "https://us06web.zoom.us/meeting/register/fo5NPsO3SPuwPual9xTklg#/registration",
+      "funding_amount": null,
+      "tips": [
+        "Applications close on 19 February 2027."
+      ],
+      "tags": [
+        "webinar",
+        "research funding",
+        "health research"
+      ],
+      "source": "https://scienceforafrica.foundation/funding/deltas-africa-platform-expanding-african-led-research-and-accelerating-translation-impact",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-01-20",
+        "online": true
+      },
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ]
+      }
+    },
+    {
+      "id": "gmhac-2027",
+      "title": "Global Mental Health Africa Conference 2027",
+      "type": "event",
+      "organization": "Science for Africa Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "science"
+      ],
+      "category": "conference",
+      "description": "Three days on mental health research and new ideas led by Africans, with talks, an innovations fair and site visits. The fee covers lunch and materials, but not travel or a room.",
+      "eligibility": [
+        "Anyone who works on mental health, or has lived with a mental health condition",
+        "The $170 rate is for people aged 35 and under, early-career researchers, people with lived experience and caregivers"
+      ],
+      "deadline": "2027-01-20",
+      "application_link": "https://gmhac.scienceforafrica.foundation/registration",
+      "funding_amount": null,
+      "tips": [
+        "Registration closes sooner if all 500 places go."
+      ],
+      "tags": [
+        "mental health",
+        "research",
+        "networking"
+      ],
+      "source": "https://gmhac.scienceforafrica.foundation/registration",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-08",
+        "ends": "2027-02-10",
+        "place": "Nairobi, Kenya",
+        "cost": "$170 to $250"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "africa-tech-summit-nairobi-2027",
+      "title": "Africa Tech Summit Nairobi 2027",
+      "type": "event",
+      "organization": "Africa Tech Summit",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "business"
+      ],
+      "category": "conference",
+      "description": "Two days that bring African startups, investors, companies and regulators together, with an expo. Founders Day is the day before.",
+      "eligibility": [
+        "Anyone aged 18 or over",
+        "Startups pay less"
+      ],
+      "deadline": null,
+      "application_link": "https://www.africatechsummit.com/nairobi/register/",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "technology",
+        "startups",
+        "investors",
+        "expo",
+        "networking"
+      ],
+      "source": "https://www.africatechsummit.com/nairobi/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-10",
+        "ends": "2027-02-11",
+        "place": "Nairobi, Kenya"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "sankalp-africa-summit-2027",
+      "title": "Sankalp Africa Summit 2027",
+      "type": "event",
+      "organization": "Sankalp Forum",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "business",
+        "community"
+      ],
+      "category": "conference",
+      "description": "Entrepreneurs, investors and funders meet for two days of talks, one-to-one meetings and a showcase of enterprises. Visits and partner events fill the rest of the week, from 22 to 26 February.",
+      "eligibility": [
+        "Entrepreneurs pay $260, incubators $800, and funders, foundations and NGOs $1,035",
+        "Tax of 16% and a fee of 3.8% are added"
+      ],
+      "deadline": null,
+      "application_link": "https://event.sankalpforum.com/sankalp-africa-2027",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "social enterprise",
+        "investors",
+        "startups",
+        "showcase",
+        "networking"
+      ],
+      "source": "https://event.sankalpforum.com/sankalp-africa-2027",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-24",
+        "ends": "2027-02-25",
+        "place": "Nairobi, Kenya",
+        "cost": "$260 to $1,395"
+      },
+      "fit": {
+        "who": [
+          "business",
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "africa-startup-congress-2027",
+      "title": "Africa Startup Congress 2027",
+      "type": "event",
+      "organization": "Africa Startup Congress",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "business"
+      ],
+      "category": "conference",
+      "description": "Founders, investors and policymakers meet for three days of talks, pitches and exhibitions.",
+      "eligibility": [
+        "Startups, small businesses, freelancers, students and individuals pay $100",
+        "Investors, organisations and governments pay $300"
+      ],
+      "deadline": null,
+      "application_link": "https://africastartupcongress.org/register/",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "startups",
+        "investors",
+        "pitch",
+        "exhibition",
+        "networking"
+      ],
+      "source": "https://africastartupcongress.org/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-24",
+        "ends": "2027-02-26",
+        "place": "Kigali, Rwanda",
+        "cost": "$100 to $300"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "ahaic-2027",
+      "title": "Africa Health Agenda International Conference 2027 (AHAIC)",
+      "type": "event",
+      "organization": "Amref Health Africa",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "leadership"
+      ],
+      "category": "conference",
+      "description": "Four days on health in Africa, with more than 200 exhibitors. The first day is for young leaders. The fee doesn't cover travel or a room.",
+      "eligibility": [
+        "Governments, community groups, researchers, health workers, investors and young people",
+        "The $250 rate is for people aged 30 and under. Rwandans pay $300"
+      ],
+      "deadline": null,
+      "application_link": "https://ahaic.org/register-ahaic-2027/",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "public health",
+        "health workers",
+        "youth",
+        "exhibition",
+        "networking"
+      ],
+      "source": "https://ahaic.org/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-28",
+        "ends": "2027-03-03",
+        "place": "Kigali, Rwanda",
+        "cost": "$250 to $800"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "africa-energy-indaba-exhibition-2027",
+      "title": "Africa Energy Indaba Exhibition 2027: Free Visitor Pass",
+      "type": "event",
+      "organization": "Africa Energy Indaba",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "climate",
+        "business"
+      ],
+      "category": "exhibition",
+      "description": "See exhibitors in solar, power and electric vehicles, and join free workshops in the exhibition hall. The conference beside it has a fee.",
+      "eligibility": [
+        "Anyone who registers as a visitor"
+      ],
+      "deadline": null,
+      "application_link": "https://africaenergyindaba.com/visit-exhibition/",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "energy",
+        "solar",
+        "exhibition",
+        "expo"
+      ],
+      "source": "https://africaenergyindaba.com/visit-exhibition/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-03-02",
+        "ends": "2027-03-04",
+        "place": "Cape Town, South Africa",
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "business",
+          "nonprofit",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "ngo-csw71-forum-2027",
+      "title": "NGO CSW71 Forum 2027",
+      "type": "event",
+      "organization": "NGO Committee on the Status of Women, New York",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "community"
+      ],
+      "category": "forum",
+      "description": "Two weeks of events on women's rights, beside the yearly United Nations meeting on women. You can join more than 800 events in New York or online, without UN accreditation.",
+      "eligibility": [
+        "Open to the public"
+      ],
+      "opens": "2027-02",
+      "deadline": null,
+      "application_link": "https://ngocsw.org/ngocsw-forum/",
+      "funding_amount": null,
+      "tips": [
+        "One page on the organiser's website says that registration opens in January, and another says February. Look at both."
+      ],
+      "tags": [
+        "women",
+        "gender equality",
+        "united nations",
+        "forum"
+      ],
+      "source": "https://ngocsw.org/ngocsw-forum/faq/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "event": {
+        "starts": "2027-03-08",
+        "ends": "2027-03-19",
+        "place": "New York, United States",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "skoll-world-forum-2027-online",
+      "title": "Skoll World Forum 2027 Online",
+      "type": "event",
+      "organization": "Skoll Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "community"
+      ],
+      "category": "forum",
+      "description": "Watch three days of talks on social change from Oxford, live or later. Places in the room are by invitation only.",
+      "eligibility": [
+        "Open to everyone"
+      ],
+      "deadline": null,
+      "application_link": "https://skoll.org/skoll-world-forum/attending-the-skoll-world-forum/",
+      "funding_amount": null,
+      "tips": [
+        "The sign-up form will open in the coming months. The programme comes out in mid-March."
+      ],
+      "tags": [
+        "social enterprise",
+        "social innovation",
+        "forum"
+      ],
+      "source": "https://skoll.org/skoll-world-forum/attending-the-skoll-world-forum/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "event": {
+        "starts": "2027-04-06",
+        "ends": "2027-04-08",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "drif27",
+      "title": "Digital Rights and Inclusion Forum 2027 (DRIF27)",
+      "type": "event",
+      "organization": "Paradigm Initiative",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "media"
+      ],
+      "category": "forum",
+      "description": "Three days on digital rights and policy, in English and French. A pass is free until 13 March 2027, then costs $30. There is no help with travel.",
+      "eligibility": [
+        "Anyone who registers"
+      ],
+      "opens": "2027-01-12",
+      "deadline": null,
+      "application_link": "https://tickets.paradigmhq.org/en",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "digital rights",
+        "internet",
+        "policy",
+        "forum"
+      ],
+      "source": "https://tickets.paradigmhq.org/en",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "upcoming",
+      "event": {
+        "starts": "2027-04-13",
+        "ends": "2027-04-15",
+        "place": "Lagos, Nigeria",
+        "cost": "Free, or $30 after 13 March"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "dihad-2027-exhibition",
+      "title": "DIHAD 2027 Exhibition: Free Visitor Pass",
+      "type": "event",
+      "organization": "DIHAD",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "leadership"
+      ],
+      "category": "exhibition",
+      "description": "Meet humanitarian and development organisations from around the world for three days. The conference beside it costs AED 550 at the early rate.",
+      "eligibility": [
+        "Professionals aged 16 or over who register as visitors"
+      ],
+      "deadline": null,
+      "application_link": "https://dihad.org/event/registration/",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "humanitarian aid",
+        "exhibition",
+        "expo",
+        "networking"
+      ],
+      "source": "https://dihad.org/event/registration/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-05-04",
+        "ends": "2027-05-06",
+        "place": "Dubai, United Arab Emirates",
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "elearning-africa-2027",
+      "title": "eLearning Africa 2027",
+      "type": "event",
+      "organization": "ICWE",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education",
+        "business"
+      ],
+      "category": "conference",
+      "description": "A yearly conference and exhibition on digital education, training and skills. The fee covers 27 and 28 May. Sessions on 26 May cost extra.",
+      "eligibility": [
+        "Anyone",
+        "African nationals based in Africa pay €390, unless they work for an international organisation or a global company",
+        "Everyone else pays €690 until 15 January 2027, then €790"
+      ],
+      "deadline": null,
+      "application_link": "https://www.elearning-africa.com/conference/registration/participate",
+      "funding_amount": null,
+      "tips": [
+        "The organisers can write a letter to help you ask your employer or a funder for the cost."
+      ],
+      "tags": [
+        "digital education",
+        "teachers",
+        "skills",
+        "exhibition"
+      ],
+      "source": "https://www.elearning-africa.com/conference/registration/participate",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-05-26",
+        "ends": "2027-05-28",
+        "place": "Lomé, Togo",
+        "cost": "€390 to €790"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "ai-for-good-summit-2027",
+      "title": "AI for Good Global Summit 2027",
+      "type": "event",
+      "organization": "International Telecommunication Union",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "leadership"
+      ],
+      "category": "conference",
+      "description": "Four days of workshops, talks and an expo on using AI to solve the world's problems. The pass also covers the WSIS Forum 2027.",
+      "eligibility": [
+        "Anyone. Students pay CHF 25",
+        "Free for NGOs accredited to the United Nations, and for people under 18"
+      ],
+      "deadline": null,
+      "application_link": "https://2027summit.aiforgood.itu.int/passes",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "artificial intelligence",
+        "technology",
+        "expo",
+        "united nations"
+      ],
+      "source": "https://2027summit.aiforgood.itu.int/passes",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-06-21",
+        "ends": "2027-06-24",
+        "place": "Geneva, Switzerland",
+        "cost": "CHF 50 or more"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "nonprofit",
+          "business",
+          "public"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "deep-learning-indaba-2027-financial-aid",
+      "title": "Deep Learning Indaba 2027: Financial Aid",
+      "type": "event",
+      "organization": "Deep Learning Indaba",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "education"
+      ],
+      "category": "conference",
+      "description": "Help to attend a week of talks and training on artificial intelligence. It pays the registration fee, and a room and travel for some people.",
+      "eligibility": [
+        "Students, researchers, teachers, professionals and entrepreneurs who work on AI, or want to"
+      ],
+      "deadline": "2027-01-10",
+      "application_link": "https://deeplearningindaba.com/2027/applications/",
+      "funding_amount": "Registration fee, and a room and travel for some",
+      "tips": [
+        "The form takes one to two hours, in English or French."
+      ],
+      "tags": [
+        "artificial intelligence",
+        "machine learning",
+        "technology"
+      ],
+      "source": "https://deeplearningindaba.com/2027/applications/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-07-11",
+        "ends": "2027-07-16",
+        "place": "Johannesburg, South Africa"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "business"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "deep-learning-indaba-2027",
+      "title": "Deep Learning Indaba 2027: Ticket Lottery",
+      "type": "event",
+      "organization": "Deep Learning Indaba",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "education"
+      ],
+      "category": "conference",
+      "description": "A week of talks and training for Africa's artificial intelligence community. A lottery gives the chance to buy a ticket. You pay for your own travel and room.",
+      "eligibility": [
+        "Students, researchers, teachers, professionals and entrepreneurs who work on AI, or want to",
+        "Students pay $150. Faculty and people in industry in Africa pay $200, and industry elsewhere pays $350"
+      ],
+      "deadline": "2027-03-05",
+      "application_link": "https://deeplearningindaba.com/2027/applications/",
+      "funding_amount": null,
+      "tips": [
+        "The lottery runs in rounds, and it can close early, so apply soon."
+      ],
+      "tags": [
+        "artificial intelligence",
+        "machine learning",
+        "technology"
+      ],
+      "source": "https://deeplearningindaba.com/2027/applications/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-07-11",
+        "ends": "2027-07-16",
+        "place": "Johannesburg, South Africa",
+        "cost": "$150 to $350"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "business"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "deep-learning-indaba-2027-online",
+      "title": "Deep Learning Indaba 2027: Online Ticket",
+      "type": "event",
+      "organization": "Deep Learning Indaba",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "science",
+        "education"
+      ],
+      "category": "conference",
+      "description": "Follow a week of talks and training on artificial intelligence online. There is no lottery.",
+      "eligibility": [
+        "Students, researchers, teachers, professionals and entrepreneurs who work on AI, or want to",
+        "Students and people without work pay $50, faculty and early-career researchers $100, and others $150"
+      ],
+      "deadline": "2027-06-27",
+      "application_link": "https://deeplearningindaba.com/2027/applications/",
+      "funding_amount": null,
+      "tips": [
+        "Sales stop sooner if the tickets run out."
+      ],
+      "tags": [
+        "artificial intelligence",
+        "machine learning",
+        "technology"
+      ],
+      "source": "https://deeplearningindaba.com/2027/applications/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-07-11",
+        "ends": "2027-07-16",
+        "online": true,
+        "cost": "$50 to $150"
+      },
+      "fit": {
+        "who": [
+          "person",
+          "student",
+          "researcher",
+          "business"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "gijc27",
+      "title": "Global Investigative Journalism Conference 2027 (GIJC27)",
+      "type": "event",
+      "organization": "Global Investigative Journalism Network",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "media"
+      ],
+      "category": "conference",
+      "description": "Training, workshops and talks for investigative reporters. Early tickets are on sale.",
+      "eligibility": [
+        "Professional journalists",
+        "Staff of nonprofits and schools that support investigative reporting. Others can ask for approval"
+      ],
+      "deadline": null,
+      "application_link": "https://gijc2027.org/registration/",
+      "funding_amount": null,
+      "tips": [
+        "A separate fellowship pays for travel, a room and the fee. It closes on 31 January 2027."
+      ],
+      "tags": [
+        "journalism",
+        "investigative reporting",
+        "training"
+      ],
+      "source": "https://gijc2027.org/registration/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-10-19",
+        "ends": "2027-10-23",
+        "place": "Rotterdam, Netherlands"
+      },
+      "fit": {
+        "who": [
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ],
+        "job": "journalists"
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-fundraising-plan-2027",
+      "title": "Why Most Fundraising Plans Fail (and How to Make Sure Your 2027 Plan Doesn’t)",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "community"
+      ],
+      "category": "webinar",
+      "description": "Learn what stops a fundraising plan from working, and how to make a better one for 2027. A free live webinar with questions and answers. It starts at 12:00 pm Eastern Time, which is 17:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "fundraising"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-01-11",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-capital-campaign-2027",
+      "title": "Laying the Groundwork: What You Need to Know Before Launching a Capital Campaign",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "community"
+      ],
+      "category": "webinar",
+      "description": "Learn what must be ready before you raise money for a building or another big project. A free live webinar with questions and answers. It starts at 2:00 pm Eastern Time, which is 19:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "fundraising"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-01-25",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-finance-numbers-2027",
+      "title": "Financial Visibility: 3 Key Numbers for Better Strategic Decisions",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "business"
+      ],
+      "category": "webinar",
+      "description": "Learn how to tell if your organisation can afford to grow. A free live webinar with questions and answers. It starts at 12:00 pm Eastern Time, which is 17:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "finance"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-02",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-donor-data-2027",
+      "title": "Maximizing Donor Data: Ensuring Your CRM is Delivering on Your Investment",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "community"
+      ],
+      "category": "webinar",
+      "description": "Learn how to keep better records of donors, and save time with them. A free live webinar with questions and answers. It starts at 12:00 pm Eastern Time, which is 17:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "fundraising",
+        "donors"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-02-22",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-tracking-work-2027",
+      "title": "You Can’t Keep It All in Your Head: Tracking Your Nonprofit’s Work and Results",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "community"
+      ],
+      "category": "webinar",
+      "description": "Learn to use a simple dashboard to see who has too much work, what is stuck and what gets results. A free live webinar with questions and answers. It starts at 12:00 pm Eastern Time, which is 17:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "monitoring",
+        "project management"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-03-08",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "nonprofit-learning-lab-ai-equity-2027",
+      "title": "Introduction to the AI Equity Framework: Evaluating AI Use Cases with Care",
+      "type": "seminar",
+      "organization": "Nonprofit Learning Lab",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership",
+        "rights"
+      ],
+      "category": "webinar",
+      "description": "Learn to ask who gains, who may be harmed and where people should decide, before your nonprofit uses AI. A free live webinar with questions and answers. It starts at 12:00 pm Eastern Time, which is 16:00 UTC.",
+      "eligibility": [
+        "People who work for a nonprofit"
+      ],
+      "deadline": null,
+      "application_link": "https://www.nonprofitlearninglab.org/webinars",
+      "funding_amount": null,
+      "tips": [],
+      "tags": [
+        "webinar",
+        "nonprofit",
+        "training",
+        "artificial intelligence"
+      ],
+      "source": "https://www.nonprofitlearninglab.org/webinars",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "event": {
+        "starts": "2027-03-15",
+        "online": true,
+        "cost": "Free"
+      },
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Worldwide"
+        ]
       }
     }
   ]

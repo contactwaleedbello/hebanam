@@ -14,7 +14,7 @@ const json = (file) => JSON.parse(readFileSync(join(__dirname, "..", file), "utf
 // The site shows the sign that a code such as "&ndash;" stands for.
 const listings = json("data/opportunities.json").opportunities.map((o) => ({ ...o, title: o.title.replaceAll("&ndash;", "–") }));
 const today = new Date().toISOString().slice(0, 10), after = (days) => new Date(Date.parse(today) + days * 864e5).toISOString().slice(0, 10);
-const shut = (o, day = today) => (o.deadline && o.deadline < day) || o.status === "closed";
+const shut = (o, day = today) => (o.deadline ?? o.event?.ends ?? o.event?.starts) < day || o.status === "closed"; // an event closes when it has ended
 const live = (day) => listings.filter((o) => !shut(o, day)).length;
 
 let copy, fill; // the words on the site
@@ -414,9 +414,23 @@ async function firstScreen(b) {
 // The same build, opened on a later day.
 async function later(b) {
   const c = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await c.newPage(), go = async (day, address) => { await p.clock.setFixedTime(new Date(`${day}T12:00:00`)); await p.goto(at(address)); };
+  // A match that is an event says when and where it is.
+  await go(today, "/browse/"); await p.evaluate(([name, you]) => localStorage.setItem(name, you), [YOU, JSON.stringify({ who: "person", place: "Kenya", topics: [], want: "training", only: [] })]); await p.reload(); while (await p.isVisible("#you-more")) await p.click("#you-more");
+  const meet = await p.evaluate(() => [...document.querySelectorAll("#you .card")].map((c) => [c.querySelector("a").getAttribute("href").split("/")[2], c.querySelector(".quiet").textContent])), known = (id) => listings.find((o) => o.id === id)?.event;
+  expect(meet.some(([id]) => known(id)) && meet.every(([id, line]) => !known(id) || (line.includes(known(id).starts.slice(0, 4)) && line.toLowerCase().includes((known(id).place ?? copy.online).toLowerCase()))), `each event among the matches says when and where: ${JSON.stringify(meet)}`); await p.evaluate((name) => localStorage.removeItem(name), YOU);
   const soon = listings.filter((o) => !shut(o) && o.deadline > today).sort((x, y) => x.deadline.localeCompare(y.deadline))[0];
   const dayAfter = (n) => new Date(Date.parse(soon.deadline) + n * 864e5).toISOString().slice(0, 10), address = `/opportunity/${soon.id}/`;
   for (const [n, note, calendar] of [[-1, copy.oneDay, true], [0, copy.closesToday, true], [1, copy.closed, false]]) { await go(dayAfter(n), address); const r = await p.evaluate(() => [document.querySelector("dl [data-day]").textContent, document.querySelector("a[data-until]").checkVisibility()]); expect(r[0] === note && r[1] === calendar, `${n} days after a deadline: ${r}`); }
+  // An event closes by itself the day after it ends, in its row, on its page and in the homepage's count.
+  for (const o of ["day", "days", "online"].map((how) => listings.find((x) => x.event && !shut(x) && !x.deadline && x.status !== "upcoming" && !x.opens && (how === "online" ? !x.event.place : how === "day" ? !x.event.ends && x.event.place : x.event.ends))).filter(Boolean)) {
+    const last = Date.parse(o.event.ends ?? o.event.starts), then = (n) => new Date(last + n * 864e5).toISOString().slice(0, 10);
+    for (const [n, over] of [[0, false], [1, true]]) {
+      await go(then(n), `/opportunity/${o.id}/`); const page = await p.evaluate(() => [document.querySelector("main").textContent, document.querySelector("a[data-until]").checkVisibility()]);
+      expect(page[0].includes(copy.closed) === over && page[1] !== over, `${o.id} ${n} days after its last: its page is ${over ? "closed" : "open"}`);
+      await go(then(n), "/browse/"); const row = await p.evaluate((id) => { const r = document.querySelector(`#results a[href="/opportunity/${id}/"]`).closest("li"); return [!!r.dataset.closed, r.textContent]; }, o.id);
+      expect(row[0] === over && row[1].includes(copy.closed) === over, `${o.id} ${n} days after its last: its row is ${over ? "closed" : "open"}: ${row}`);
+    }
+  }
   for (const days of [10, 25]) {
     const day = after(days), n = live(day); await go(day, "/");
     const r = await p.evaluate(() => ({ lists: [...document.querySelectorAll("[data-show]")].map((l) => [...l.children].filter((e) => e.checkVisibility()).map((e) => e.dataset.until ?? "9999")), counts: [...document.querySelectorAll("[data-count]")].map((e) => +e.textContent) }));

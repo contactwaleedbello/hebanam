@@ -1,6 +1,7 @@
 // How it works: copy the link, watch it get eaten, ask a question. Then a card for people who would rather look themselves.
 import { chats, deck } from "../lib/register";
 import { copy } from "../lib/copy.mjs";
+import { lastDayOf } from "../lib/fit.mjs";
 import { amountOf } from "./listing";
 import { CopyRow } from "./parts";
 
@@ -36,7 +37,7 @@ const Chat = () => (
             <svg viewBox="28 42 104 104" aria-hidden="true"><Face /></svg>
             <span className="dots" aria-hidden="true"><i /><i /><i /></span>
             <ul className="finds" role="list" data-show="3">
-              {finds.map((o, n) => <li key={o.id} data-until={o.deadline ?? undefined} hidden={n > 2}><a href={`/opportunity/${o.id}/`}>{o.title}</a><span className="quiet">{amountOf(o).value}</span></li>)}
+              {finds.map((o, n) => <li key={o.id} data-until={lastDayOf(o) ?? undefined} hidden={n > 2}><a href={`/opportunity/${o.id}/`}>{o.title}</a><span className="quiet">{amountOf(o).value}</span></li>)}
             </ul>
           </div>
         </div>
@@ -57,7 +58,7 @@ export const HowItWorks = () => (
     </ol>
     <div className="dig">
       <div><h3>{copy.browseTitle}</h3><p>{copy.browseText}</p><a className="button" href="/browse/">{copy.browse}</a></div>
-      <div className="fan" aria-hidden="true" data-show="3">{deck.map((o, i) => <p key={o.id} data-until={o.deadline ?? undefined} hidden={i > 2}><b>{o.title}</b>{amountOf(o).value}</p>)}</div>
+      <div className="fan" aria-hidden="true" data-show="3">{deck.map((o, i) => <p key={o.id} data-until={lastDayOf(o) ?? undefined} hidden={i > 2}><b>{o.title}</b>{amountOf(o).value}</p>)}</div>
     </div>
   </section>
 );

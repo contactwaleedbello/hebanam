@@ -197,6 +197,14 @@ whenChecked(() => {
     for (const id of ["turkiye-scholarships-2027", "chinese-government-scholarship-2027", "brunei-government-scholarship-2027"]) assert.ok(names("undergraduate scholarship for Rwandan students").includes(id), id);
     assert.deepEqual(names("grants for small NGOs in Nigeria").sort(), names("grants for NGOs in Nigeria").sort()); hits("grants for small NGOs in Nigeria", "ty-danjuma-foundation-discretionary-grants", "west-african-feminist-fund-urgent-action", "wanep-denmark-women-youth-peace-2027");
     assert.ok(!names("emergency grant for human rights defenders in Sudan").includes("fund-for-innovation-in-development")); assert.equal(ids(real, "grants to build a school in Uganda").sure, false); hits("funding to build classrooms in Botswana", "japan-embassy-grassroots-grants-botswana-2027"); }
+  // Events, as on 1 January 2027: the soonest first, those held in the place that is asked about, and only the free ones when someone asks for those.
+  { const names = (query) => ids(real, query), event = (id) => real.find((o) => o.id === id).event, country = (id) => event(id)?.place?.split(", ").at(-1);
+    hits("events", "africa-prosperity-dialogues-2027", "gmhac-2027", "africa-tech-summit-nairobi-2027"); hits("conferences in Africa", "gmhac-2027", "sankalp-africa-summit-2027"); hits("expos", "africa-energy-indaba-exhibition-2027", "dihad-2027-exhibition"); hits("tech events", "africa-tech-summit-nairobi-2027"); hits("webinars", "nonprofit-learning-lab-fundraising-plan-2027");
+    for (const [place, id] of [["Kenya", "gmhac-2027"], ["Rwanda", "ahaic-2027"], ["Nigeria", "drif27"]]) { const some = names(`events in ${place}`).ids; assert.ok(some.slice(0, 3).includes(id), place); for (const x of some) assert.ok(!event(x) || event(x).online || country(x) === place, `${x} is not held in ${place}`); }
+    assert.ok(names("events for Kenyans").ids.includes("ahaic-2027"), "a Kenyan may go to an event in Rwanda");
+    for (const x of names("free events").ids) assert.ok(!event(x) || /^Free/.test(event(x).cost) || real.find((o) => o.id === x).funding_amount, `${x} is not free`);
+    for (const query of ["grants to attend conferences", "funded conferences", "grants for training"]) for (const x of names(query).ids) assert.ok(!event(x) || real.find((o) => o.id === x).funding_amount, `${x} gives nobody money`);
+    assert.equal(names("career fairs").sure, false, "an expo is no career fair"); for (const query of ["exhibition grants", "fundraising grants"]) assert.ok(!names(query).ids.some(event), query); assert.ok(!names("training").ids.includes("africa-prosperity-dialogues-2027"), "a conference is no training"); assert.ok(names("grant writing webinar").ids.some(event)); }
   pass(`the real listings answer real searches, and each of the ${real.length} is found by its own title`);
 });
 

@@ -35,12 +35,25 @@ export const FIT = { who: ["person", "student", "researcher", "nonprofit", "busi
   job: ["journalists", "artists", "lawyers", "human rights defenders", "health workers", "business owners", "nonprofit leaders", "people with work experience"] };
 export const TOPICS = ["education", "business", "community", "climate", "health", "arts", "media", "science", "food", "rights", "leadership"];
 
+/** The countries that an event can name: one place, and no group. */
+export const COUNTRIES = new Set(PLACES.map((p) => p.place));
+/** Where an event happens: its country, which ends its place, and "Online" if people can join from anywhere. @returns {string[]} */
+export const heldIn = (event) => [event?.place?.split(", ").at(-1), event?.online && "Online"].filter(Boolean);
+/** The last day that a listing is of use: its deadline, or the day its event ends. @param {{ deadline: string | null, event?: any }} listing @returns {string | null} */
+export const lastDayOf = ({ deadline, event }) => deadline ?? event?.ends ?? event?.starts ?? null;
+/** What people may type to find an event: its place, its months and its price. @returns {string} */
+export const eventWords = (event) => {
+  if (!event) return "";
+  const month = (day) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+  return [event.place, event.online && "online virtual", month(event.starts), event.ends && month(event.ends), event.cost].filter(Boolean).join(" ");
+};
+
 /**
  * Who a listing is for and what it is about, for matching. Where it is open can also follow from its scope.
- * @param {{ fit?: any, scope?: string, country?: string | null, theme?: string[] }} listing
+ * @param {{ fit?: any, scope?: string, country?: string | null, theme?: string[], event?: any, funding_amount?: string | null }} listing
  */
-export const fitOf = ({ fit, scope, country, theme }) => ({
-  who: fit?.who ?? [], not: fit?.not_where ?? [], only: fit?.only ?? [], topics: (theme ?? []).filter((t) => TOPICS.includes(t)), research: !!fit?.research, team: fit?.team ?? "", lead: fit?.lead ?? [], work: fit?.work ?? "", job: fit?.job ?? "",
+export const fitOf = ({ fit, scope, country, theme, event, funding_amount }) => ({
+  who: fit?.who ?? [], not: fit?.not_where ?? [], only: fit?.only ?? [], topics: (theme ?? []).filter((t) => TOPICS.includes(t)), research: !!fit?.research, team: fit?.team ?? "", lead: fit?.lead ?? [], work: fit?.work ?? "", job: fit?.job ?? "", held: heldIn(event), fee: !event || funding_amount ? "" : !event.cost ? "unsaid" : event.cost.startsWith("Free") ? "free" : "paid",
   where: fit?.where ?? (scope === "global" ? ["Worldwide"] : scope === "africa" ? ["Africa"] : country && KNOWN.has(country) ? [country] : []),
 });
 

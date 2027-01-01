@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { copy } from "./copy.mjs";
-import { FIT } from "./fit.mjs";
+import { COUNTRIES, eventWords, FIT, heldIn, lastDayOf } from "./fit.mjs";
 
 const DATA = path.resolve(process.cwd(), "..", "data", "opportunities.json");
 const stop = (why) => { throw new Error(`Cannot build: data/opportunities.json ${why}`); };
@@ -15,10 +15,19 @@ export const isMonth = (month) => typeof month === "string" && month.length === 
 export const formatDate = (day) =>
   new Date(`${isMonth(day) ? `${day}-01` : day}T00:00:00Z`).toLocaleDateString("en-GB", { day: isMonth(day) ? undefined : "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace("Sept", "Sep");
 
+/** "12 Jan 2027", "8–10 Feb 2027" or "28 Feb – 3 Mar 2027". */
+export const formatDays = ({ starts, ends }) => {
+  if (!ends) return formatDate(starts);
+  const from = formatDate(starts), same = starts.slice(0, 7) === ends.slice(0, 7);
+  return same ? `${from.split(" ")[0]}–${formatDate(ends)}` : `${starts.slice(0, 4) === ends.slice(0, 4) ? from.slice(0, -5) : from} – ${formatDate(ends)}`;
+};
+
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 const isWebAddress = (v) => isText(v) && URL.canParse(v) && ["http:", "https:"].includes(new URL(v).protocol);
 const place = ["global", "africa", "thematic", "country", "unknown"];
 const oddFit = (fit) => Object.entries(fit ?? {}).flatMap(([part, words]) => ((part === "research" && words === true) || ((part === "team" || part === "job") && FIT[part].includes(words)) || (part === "work" && FIT.where.includes(words)) ? [] : part === "team" || !FIT[part] || !Array.isArray(words) ? [part] : words.filter((w) => !FIT[part].includes(w))));
+const oddEvent = ({ starts, ends, place, online, cost }, deadline) =>
+  !isDay(starts) || (ends !== undefined && (!isDay(ends) || ends <= starts)) || (isDay(deadline) && deadline > (ends ?? starts)) || !(place || online === true) || (place !== undefined && !COUNTRIES.has(heldIn({ place })[0])) || (cost !== undefined && !isText(cost));
 const wrongWith = (o) =>
   !isText(o.id) || !/^[a-z0-9-]+$/.test(o.id) ? "an id that cannot be used in a web address"
   : !isText(o.title) ? "no title"
@@ -28,6 +37,7 @@ const wrongWith = (o) =>
   : typeof o.description !== "string" || !Array.isArray(o.theme) || !Array.isArray(o.eligibility) ? "no description, themes or eligibility"
   : oddFit(o.fit).length ? `a "fit" the site does not know (${oddFit(o.fit).join(", ")})`
   : o.opens !== undefined && !isDay(o.opens) && !isMonth(o.opens) ? "an opening date that is not a day or a month"
+  : o.event && oddEvent(o.event, o.deadline) ? "an event with dates, a place or a cost that the site cannot read"
   : o.opens && isDay(o.deadline) && o.opens > o.deadline ? "an opening date after its deadline"
   : null;
 
@@ -54,7 +64,7 @@ export const all = data.opportunities
 
 // Pages are built for this day. site.js corrects them to the visitor's own day.
 export const today = new Date().toISOString().slice(0, 10);
-export const isPast = (o) => isDay(o.deadline) && o.deadline < today;
+export const isPast = (o) => isDay(lastDayOf(o)) && lastDayOf(o) < today;
 export const isClosed = (o) => isPast(o) || o.status === "closed";
 // "2027-02" has begun on 1 February. site.js works this out again.
 export const hasBegun = (o) => o.opens <= today.slice(0, o.opens.length);
@@ -77,7 +87,7 @@ export function checkOf(o) {
 }
 
 // Global first, then Africa, thematic, country and unknown. Within each, the closest deadline.
-const end = (o) => o.deadline ?? "9999-12-31";
+const end = (o) => lastDayOf(o) ?? "9999-12-31";
 const recommended = (a, b) => place.indexOf(a.scope) - place.indexOf(b.scope) || end(a).localeCompare(end(b)) || a.title.localeCompare(b.title);
 export const open = all.filter((o) => !isClosed(o)).sort(recommended);
 export const inOrder = [...open, ...all.filter(isClosed).sort(recommended)];
@@ -98,10 +108,12 @@ export const newest = open
 const ALSO = { "United Kingdom": "UK Britain", UK: "United Kingdom Britain", England: "UK", Scotland: "UK", Wales: "UK", "United States": "US USA America" };
 /** The words a search looks in. What a listing needs from people stands apart, in needsOf. */
 export const searchText = (o, ...labels) =>
-  [...labels, ALSO[o.country], o.title, o.organization, describe(o), o.country, o.region, o.category, ...o.theme, ...(o.tags ?? [])].filter(Boolean).join(" ").toLowerCase();
+  [...labels, ALSO[o.country], o.title, o.organization, describe(o), eventWords(o.event), o.country, o.region, o.category, ...o.theme, ...(o.tags ?? [])].filter(Boolean).join(" ").toLowerCase();
 
 export function calendarUrl(o) {
-  const next = new Date(Date.parse(o.deadline) + 86_400_000).toISOString().slice(0, 10);
-  const details = [o.organization, o.funding_amount, ...o.eligibility, o.application_link].filter(Boolean).join("\n");
-  return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: `Apply: ${o.title}`, dates: `${o.deadline}/${next}`.replaceAll("-", ""), details })}`;
+  // The day to apply or register by. An event without one goes in on its own days.
+  const { event } = o, [from, to, text] = o.deadline || !event ? [o.deadline, o.deadline, `${event && !o.funding_amount ? copy.register : copy.apply}: ${o.title}`] : [event.starts, event.ends ?? event.starts, o.title];
+  const next = new Date(Date.parse(to) + 86_400_000).toISOString().slice(0, 10), held = event && (event.place ?? copy.online);
+  const details = [o.organization, event && `${formatDays(event)}, ${held}`, event?.cost ?? o.funding_amount, ...o.eligibility, o.application_link].filter(Boolean).join("\n");
+  return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text, dates: `${from}/${next}`.replaceAll("-", ""), details, ...(event && !o.deadline && { location: held }) })}`;
 }

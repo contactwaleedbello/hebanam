@@ -1,5 +1,5 @@
 import { asWords, ideasIn, lookUp } from "./find.js";
-import { GROUPS, needsOf, PLACES } from "./fit.js";
+import { eventWords, GROUPS, lastDayOf, needsOf, PLACES } from "./fit.js";
 import { forMatching } from "./listing.js";
 import { isClosed, type Opportunity } from "./types.js";
 
@@ -34,7 +34,7 @@ const shapes = new WeakMap<Opportunity, object>();
 function shape(o: Opportunity) {
   let made = shapes.get(o);
   if (!made) {
-    const text = [o.title, o.type, o.organization, o.description, o.category, o.country, o.region, ...(o.tags ?? []), ...(o.theme ?? [])].filter(Boolean).join(" "), needs = needsOf(o);
+    const text = [o.title, o.type, o.organization, o.description, o.category, eventWords(o.event), o.country, o.region, ...(o.tags ?? []), ...(o.theme ?? [])].filter(Boolean).join(" "), needs = needsOf(o);
     made = { ...forMatching(o), name: asWords(`${o.title} ${o.organization ?? ""}`), text: asWords(`${text} ${needs}`), about: ideasIn(text, needs), own: o.added_by !== "government", o };
     shapes.set(o, made);
   }
@@ -42,8 +42,8 @@ function shape(o: Opportunity) {
 }
 
 function compareDeadline(a: Opportunity, b: Opportunity): number {
-  const ad = a.deadline ?? "9999-12-31";
-  const bd = b.deadline ?? "9999-12-31";
+  const ad = lastDayOf(a) ?? "9999-12-31";
+  const bd = lastDayOf(b) ?? "9999-12-31";
   return ad.localeCompare(bd);
 }
 

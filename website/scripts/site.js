@@ -11,6 +11,7 @@ for (const e of $$("[data-day]")) {
 }
 for (const e of $$("[data-opens]")) e.hidden = begun(e.dataset.opens);
 for (const e of $$("[data-opened]")) e.hidden = !begun(e.dataset.opened);
+for (const e of $$("[data-over]")) if (past(e.dataset.over)) e.textContent = words.closed; // an event that is over
 for (const e of $$("[data-count]")) e.textContent = e.dataset.count - e.dataset.deadlines.split(",").filter(past).length;
 for (const e of $$("a[data-until]")) e.hidden = past(e.dataset.until);
 for (const list of $$("[data-show]")) { let shown = 0; for (const e of list.children) e.hidden = past(e.dataset.until) || ++shown > +list.dataset.show; }
@@ -138,7 +139,7 @@ const government = () => (asked ??= addGrants().catch(() => {}));
 // What a listing says, as matching and searching read it.
 const factsOf = (row) => {
   const d = row.dataset, some = (v) => v?.split("|") ?? [];
-  return { row, who: some(d.who), where: some(d.where), not: some(d.not), only: some(d.only), topics: some(d.topics), type: d.type, region: d.region, funder: d.funder, end: d.until, soon: d.soon === "1" || (!!d.soon && !begun(d.soon)), checked: !!d.checked, research: !!d.research, team: d.team, lead: some(d.lead), work: d.work, job: d.job };
+  return { row, who: some(d.who), where: some(d.where), not: some(d.not), only: some(d.only), topics: some(d.topics), type: d.type, region: d.region, funder: d.funder, end: d.until, soon: d.soon === "1" || (!!d.soon && !begun(d.soon)), checked: !!d.checked, research: !!d.research, team: d.team, lead: some(d.lead), work: d.work, job: d.job, held: some(d.held), fee: d.fee };
 };
 const YOU = "hebanam-you", kept = () => { try { const you = JSON.parse(localStorage.getItem(YOU)); return you && typeof you === "object" ? you : null; } catch { return null; } };
 
@@ -177,7 +178,7 @@ if (ask) {
 
   const card = (m) => {
     const li = document.createElement("li"), why = document.createElement("p"), [org, amount, day] = $$("p", m.l.row).filter((p) => !p.hidden).map((p) => p.cloneNode(true));
-    li.className = "card"; why.className = "why"; why.textContent = reason(m, words); org.textContent = [m.l.funder, m.l.row.dataset.on].filter(Boolean).join(" · ");
+    li.className = "card"; why.className = "why"; why.textContent = reason(m, words); org.textContent = [m.l.funder, m.l.row.dataset.when, m.l.row.dataset.on].filter(Boolean).join(" · ");
     li.append($("a", m.l.row).cloneNode(true), org, why, amount, day);
     return li;
   };
