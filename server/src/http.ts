@@ -148,6 +148,7 @@ app.post("/mcp", bearerAuth, async (req, res) => {
       const use = provider.used(String(req.auth?.extra?.connection));
       if (use) numbers.add(use === "first" ? "used" : "used-again");
     },
+    () => government.date,
   );
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   res.once("close", () => {

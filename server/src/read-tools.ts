@@ -27,11 +27,11 @@ const fundingLabel = (o: Opportunity) => (!o.funding_amount ? say("K-13") : type
 const byId = (all: Opportunity[], id: string) => all.find((o) => o.id.toLowerCase() === id.trim().toLowerCase());
 const reply = (text: string) => ({ content: [{ type: "text" as const, text }] });
 
-/** How much was looked through, and where it comes from. */
-function looked(open: Opportunity[]): string {
+/** How much was looked through, and where it comes from. `readDate` is the day the government lists were last read. Most grants in them were found earlier. */
+function looked(open: Opportunity[], readDate = ""): string {
   const read = open.filter((o) => o.added_by === "government");
   if (!read.length) return say("C-05", { n: open.length });
-  return say("C-09", { n: open.length, own: open.length - read.length, government: read.length, readDate: read.reduce((day, o) => (o.added_at > day ? o.added_at : day), "") });
+  return say("C-09", { n: open.length, own: open.length - read.length, government: read.length, readDate });
 }
 
 function formatSummary(o: Opportunity, fits?: string): string {
@@ -84,7 +84,7 @@ const READ_ONLY = { readOnlyHint: true, openWorldHint: false };
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** `answered` runs each time a tool gives an answer. It is told which tool, and never what was asked. */
-export function registerReadTools(server: McpServer, loadOpportunities: () => Opportunity[], answered: (what: "match" | "match-none" | "search" | "search-none" | "details" | "tips") => void = () => {}): void {
+export function registerReadTools(server: McpServer, loadOpportunities: () => Opportunity[], answered: (what: "match" | "match-none" | "search" | "search-none" | "details" | "tips") => void = () => {}, governmentRead: () => string | undefined = () => undefined): void {
   // ---------------------------------------------------------------------------
   // find_matches
   // ---------------------------------------------------------------------------
@@ -137,7 +137,7 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
         also,
         say("C-04"),
         say("K-65"),
-        looked(open),
+        looked(open, governmentRead()),
       ].filter(Boolean).join("\n\n"));
     },
   );
