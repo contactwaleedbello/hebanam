@@ -121,13 +121,24 @@ const nonprofit = { who: ["nonprofit"], where: ["Kenya"] }, kenya = { who: "nonp
   pass("when nothing fits it says so, and someone in the UK sees which nation a listing is for");
 }
 
+// An event in someone's own country, or online, comes before a journey. Each one says when and where it is, and what it costs.
+{
+  const meet = (id, event, more = {}) => ({ ...real.find((o) => o.id === "ahaic-2027"), id, title: id, organization: id, deadline: null, event: { starts: day(20), ends: day(22), ...event }, ...more });
+  const list = [meet("away", { place: "Kigali, Rwanda", cost: "$5" }), meet("home", { place: "Nairobi, Kenya", online: true }), meet("over", { place: "Nairobi, Kenya", starts: day(-3), ends: day(-1) }), meet("today", { place: "Nairobi, Kenya", starts: day(-1), ends: day(0) }), meet("paid", { place: "Kigali, Rwanda", ends: undefined }, { funding_amount: "Travel" })];
+  const { find } = await open(list), { ids, text } = await find({ who: "person", country: "Kenya", want: "training", limit: 25 });
+  assert.deepEqual([...ids].sort(), ["away", "home", "paid", "today"], "an event closes when it has ended, and not before"); assert.ok(ids.indexOf("home") < ids.indexOf("away"));
+  for (const line of [`when and where: ${day(20)} to ${day(22)}, Kigali, Rwanda`, "cost to attend: $5", `when and where: ${day(20)} to ${day(22)}, Nairobi, Kenya or online`, "cost to attend: Not stated", `when and where: ${day(20)}, Kigali, Rwanda`, "funding: Travel"]) assert.ok(text.includes(line), `${line}:\n${text}`);
+  assert.equal(text.match(/ funding: /g).length, 1, "only an event that gives money has a line for it"); assert.equal(text.match(/cost to attend/g).length, 3);
+  pass("an event says when and where it is and what it costs, and closes when it ends");
+}
+
 // Every real listing that anyone is shown must be open to them.
 {
   const { find } = await open(real); let shown = 0;
   for (const who of ["person", "student", "researcher", "nonprofit", "business", "public"]) for (const country of ["Kenya", "Nigeria", "Scotland", "United States", "India", "Ukraine"]) for (const women of [false, true]) {
     const { ids, fits } = await find({ who, country, women, under_35: false, limit: 25 }), near = [country, "Worldwide", ...findPlace(country).groups], as = { student: [who, "person"], researcher: [who, "person"] }[who] ?? [who];
     assert.equal(fits.length, ids.length);
-    for (const id of ids) { shown++; const o = real.find((x) => x.id === id), f = fitOf(o); assert.ok((!f.who.length || f.who.some((w) => as.includes(w))) && (!f.where.length || f.where.some((p) => near.includes(p))) && !f.not.some((p) => near.includes(p)) && f.only.every((r) => r === "women" && women) && o.status !== "closed" && !(o.deadline < day(0)), `${id} is not open to a ${who} in ${country}`); }
+    for (const id of ids) { shown++; const o = real.find((x) => x.id === id), f = fitOf(o); assert.ok((!f.who.length || f.who.some((w) => as.includes(w))) && (!f.where.length || f.where.some((p) => near.includes(p))) && !f.not.some((p) => near.includes(p)) && f.only.every((r) => r === "women" && women) && o.status !== "closed" && !((o.deadline ?? o.event?.ends ?? o.event?.starts) < day(0)), `${id} is not open to a ${who} in ${country}`); }
   }
   assert.ok(shown > 300, `only ${shown}`);
   pass(`${shown} answers from the real listings, and none that turns the applicant away`);

@@ -69,6 +69,12 @@ entry looks like this:
 - **`region`** is the state or city, if the listing is for a part of a country.
 - **`deadline`** is `YYYY-MM-DD`, or `null` if unknown or rolling. Set `"rolling": true` only when the funder confirms rolling applications.
 - **`opens`** is when applications open, if that is still to come: `YYYY-MM-DD`, or `YYYY-MM` if the funder gives only the month. Set `status` to `upcoming` too. On that day the listing becomes open by itself. With only a month, it says that it may be open. Leave `opens` out if the funder gives neither.
+- **`event`** is for something that people go to or join online. Its parts:
+  - `starts` and `ends` — `YYYY-MM-DD`. Leave out `ends` if it lasts one day.
+  - `place` — the city and then the country, such as `"Kigali, Rwanda"`. Write the country as in `website/lib/fit.mjs`.
+  - `online` — `true` if people can join from anywhere. Give `place`, `online`, or both.
+  - `cost` — what it costs to attend, such as `"Free"` or `"$50 to $300"`. Leave it out if the organiser doesn't say. Use `funding_amount` only for money that people get.
+  - Put the last day to register in `deadline`. Without one, the listing closes by itself when the event ends.
 - **`application_link`** must be the official portal (not a blog or news article).
 - **`source`** is where you found it (official site preferred).
 - **`added_by`** is `null` if a person read the funder's page. Use `"assistant"` if an AI assistant read it, so that Hebanam can say so.

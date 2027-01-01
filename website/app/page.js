@@ -2,9 +2,10 @@ import { WorksWith } from "../components/connect";
 import { HowItWorks } from "../components/how";
 import { CopyRow, Header, Live, Main } from "../components/parts";
 import { copy } from "../lib/copy.mjs";
+import { lastDayOf } from "../lib/fit.mjs";
 import { isDay, open } from "../lib/register";
 
-const deadlines = open.map((o) => o.deadline).filter(isDay).sort().join();
+const deadlines = open.map(lastDayOf).filter(isDay).sort().join();
 export const metadata = { title: copy.homeTitle, description: copy.lede.join(open.length) };
 
 export default function HomePage() {

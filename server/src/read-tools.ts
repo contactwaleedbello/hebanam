@@ -4,7 +4,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { findOpportunity } from "./data.js";
 import type { Opportunity } from "./types.js";
-import { deadlineLabel, isClosed, linkLabel, OPPORTUNITY_TYPES, scopeLabel, SCOPES, statusOf } from "./types.js";
+import { deadlineLabel, happens, isClosed, linkLabel, OPPORTUNITY_TYPES, scopeLabel, SCOPES, statusOf } from "./types.js";
 import { searchOpportunities } from "./search.js";
 import { getTips } from "./tips.js";
 import { FIT, TOPICS } from "./fit.js";
@@ -40,8 +40,9 @@ function formatSummary(o: Opportunity, fits?: string): string {
     `    id: ${o.id}`,
     `    type: ${o.type}  |  scope: ${scopeLabel(o)}${o.country ? ` (${o.country})` : ""}`,
     `    organization: ${o.organization || say("K-157")}`,
+    ...(o.event ? [`    when and where: ${happens(o.event)}`, ...(o.event.cost || !o.funding_amount ? [`    cost to attend: ${o.event.cost ?? say("K-13")}`] : [])] : []),
     `    deadline: ${deadlineLabel(o)}`,
-    `    funding: ${fundingLabel(o)}`,
+    ...(o.event && !o.funding_amount ? [] : [`    funding: ${fundingLabel(o)}`]),
     ...(fits ? [`    fits: ${fits}`] : []),
     `    verification: ${verificationLabel(o)}`,
     `    ${linkLabel(o)}: ${o.application_link}`,
@@ -56,8 +57,9 @@ function formatDetail(o: Opportunity): string {
     `Type: ${o.type}`,
     `Scope: ${scopeLabel(o)}${o.country ? ` — ${o.country}` : ""}${o.region ? ` (${o.region})` : ""}`,
     `Category: ${o.category}`,
+    ...(o.event ? [`When and where: ${happens(o.event)}`, ...(o.event.cost || !o.funding_amount ? [`Cost to attend: ${o.event.cost ?? say("K-13")}`] : [])] : []),
     `Deadline: ${deadlineLabel(o)}`,
-    `Funding: ${fundingLabel(o)}`,
+    ...(o.event && !o.funding_amount ? [] : [`Funding: ${fundingLabel(o)}`]),
     `Status: ${statusOf(o)}`,
     `Verification: ${verificationLabel(o)}`,
     ``,

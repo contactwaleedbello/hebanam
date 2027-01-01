@@ -1,7 +1,9 @@
 // Which listings fit someone, the best first, and why. The Search page runs it in the visitor's browser, on answers that never leave it.
 // server/src/match.js is an exact copy, for the connector. server/match-test.mjs checks it.
 //   you:     { who, place, groups, topics, want, only }  An empty answer asks for nothing.
-//   listing: { who, where, not, only, topics, type, region, funder, end, soon, checked, research, team, lead, work }  An empty part is not stated.
+//   listing: { who, where, not, only, topics, type, region, funder, end, soon, checked, research, team, lead, work, held, fee }  An empty part is not stated.
+//   held: where an event happens: its country, and "Online" if people can join from anywhere.
+//   fee: "free", "paid" or "unsaid" for an event that gives nobody money.
 //   work: the country where the work must happen, when people elsewhere may apply too.
 //   job: the work that a person must already do, such as "journalists".
 //   team: "any", "abroad" or "host" when nobody can apply alone, and "local" when only those from outside the first place in `where` need a partner there. lead: the kinds of applicant, or the places, that may lead the team.
@@ -33,6 +35,7 @@ export const rate = (l, you, today) => {
   if (team) score -= leads ? 1 : 2; // it takes others to apply
   if (l.job && as === "person") score -= 1; // for some people only
   if (l.work && you.place && l.work !== you.place) score -= 3; // open to you on paper, and the work is in another country
+  if (l.held?.length && you.place && !l.held.includes("Online")) score += l.held.includes(you.place) ? 2 : -1; // no long journey, or one
   if (l.soon) score -= 2;
   if (!l.checked) score -= 1;
   if (l.end && Date.parse(l.end) - Date.parse(today) < 4 * 864e5) score -= 2; // hardly time to apply

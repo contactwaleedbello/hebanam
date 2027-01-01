@@ -14,10 +14,13 @@ const KINDS = [
   [["internship"], "interns?|internships?|traineeships?|(?:work )?placements?", "interns?|internships?|traineeships?", ["student", "person"]],
   [["fellowship"], "scholarships?|bursar(?:y|ies)|study abroad|tuition|study(?:ing)?(?= (?:in|at) )", "scholarships?|bursar(?:y|ies)", ["student"]],
   [["fellowship"], "fellowships?|fellows?", "fellowships?", ["person", "student"]],
-  [["seminar"], "seminars?|webinars?", "seminars?|webinars?"], [["event"], "events?|summits?|conferences?", "events?|summits?|conferences?"],
+  [["seminar"], "seminars?|webinars?", "seminars?|webinars?"], [["event"], "events?|summits?|conferences?|conventions?", "events?|summits?|conferences?"],
   [["seminar", "event", "other"], "trainings?|courses?|workshops?|bootcamps?", "trainings?|courses?|workshops?|bootcamps?"],
   [["grant", "other"], "grants?|funds?|funding|funders?|money|financ(?:e|ing)|donors?|donations?", "grants?|funds?|funding"],
 ].map(([types, typed, words, lean]) => ({ types, typed: whole(typed), words: whole(words), lean: lean ?? ["nonprofit", "person"] }));
+// An expo or a fair is an event. "Exhibition" stays a subject, because there are grants for those.
+const GRANTS = KINDS.at(-1), SEMINARS = KINDS.find((k) => k.types.join() === "seminar"), EVENTS = KINDS.find((k) => k.types[0] === "event"), TRAINING = KINDS.find((k) => k.types.includes("seminar") && k.types.includes("event"));
+const TRADE = "trade (?:shows?|fairs?)", FAIRS = "(?:science|education|study|careers?|jobs?) fairs?", SHOWS = whole(`expos?|showcases?|fairs|${TRADE}|${FAIRS}`);
 
 const WHO = [
   ["nonprofit", "ngos?|npos?|non ?profits?(?: organi[sz]ations?)?|not for profits?|charit(?:y|ies)|csos?|cbos?|civil society(?: organi[sz]ations?| groups?)?|(?:community|grassroots|womens|youth) (?:groups?|organi[sz]ations?)|organi[sz]ations?"],
@@ -50,6 +53,7 @@ const IDEAS = [
   ["youth", "youths?|young|under 35s?|adolescen\\w+|teen\\w*", "", "", ["children", "leadership"]],
   ["phd", "phds?|dphil|doctora\\w+", "", "", ["masters"]], ["postdoc", "post ?doc\\w*", "", "", ["phd"]],
   ["masters", "masters?|msc|mba|postgraduate|graduate (?:degrees?|stud(?:y|ies)|programmes?|programs?)", "", "", ["phd"]],
+  ["expo", `expos?|exhibitions?|${TRADE}`, "showcases?|fairs", "", []], ["fair", FAIRS, "", "", ["expo"]],
   ["undergraduate", "undergraduates?|bachelors?|first degrees?", "bsc", "", []],
   // "Build a school" is not "capacity building".
   ["buildings", "(?:school|clinic|hospital|community) buildings?|buildings? (?:and equipment|for (?:an? )?(?:schools?|clinics?|hospitals?|hostels?))|classrooms?|(?:building|construction of) (?:schools?|clinics?|hospitals?)", "(?:build(?:ing)?|construct(?:ing)?)(?=(?: (?:an?|the|new|our|my|more|and|community|primary|secondary|nursery|village|rural|small|\\d+))* (?:schools?|classrooms?|clinics?|hospitals?|health cent(?:re|er)s?|cent(?:re|er)s?|librar(?:y|ies)|houses?|homes?|toilets?|latrines?|wells?|boreholes?|roads?|bridges?|halls?|church(?:es)?|orphanages?|shelters?|dormitor(?:y|ies)|facilit(?:y|ies)|laborator(?:y|ies)) )|(?:school|classroom|clinic) buildings?", "", []],
@@ -89,7 +93,7 @@ const ALIASES = { "united kingdom": "uk|britain|british|great britain", "united 
 // "Japanese embassy" names who gives the money. It does not say where the applicant is.
 const EMBASSY = "embass(?:y|ies)|high commissions?|consulates?";
 const formsOf = (name) => `${name}(?:(?:n|an|ian|ese|i)s?)?${ALIASES[name] ? `|${ALIASES[name]}` : ""}`;
-const SMALL = whole("a|an|and|any|all|are|as|at|based|be|best|by|can|currently?|do|does|find|for|from|fully|funded|get|give|have|help|how|i|im|in|into|is|it|latest|list|looking|me|my|near|need|new|now|of|on|open|opening|opportunit(?:y|ies)|or|our|please|programs?|programmes?|projects?|search|show|someone|support|that|the|their|there|they|this|to|upcoming|up|us|want|we|what|which|who|with|work|working|year|you|your|apply|applying|applications?|through|via|comes?|coming|available|eligible|calls?|proposals?|202\\d");
+const SMALL = whole("a|an|and|any|all|are|as|at|based|be|best|by|can|currently?|do|does|find|for|from|fully|funded|get|give|have|help|how|i|im|in|into|is|it|latest|list|looking|me|my|near|need|new|now|of|on|open|opening|opportunit(?:y|ies)|or|our|please|programs?|programmes?|projects?|search|show|someone|support|that|the|their|there|they|this|to|upcoming|up|us|want|we|what|which|who|with|work|working|year|you|your|apply|applying|applications?|through|via|comes?|coming|available|eligible|calls?|proposals?|attend(?:ing)?|join|register|registration|202\\d");
 
 // These say how big or how near an organisation is. Few listings say it back, so they lift a name that has them, and rule nothing out.
 const SOFT = new Set("small smaller local grassroots registered unregistered big large medium sized scale".split(" "));
@@ -137,13 +141,16 @@ const read = (words, { all, any }) => {
   // Ideas of several words come before single words, so "core funding" is not read as "funding". "Small business" says who is asking.
   for (const idea of IDEAS) if (idea.name !== "livelihoods" && take(idea.typed, (found) => found.includes(" ")) && !about.includes(idea)) about.push(idea);
   const who = WHO.find(({ words }) => take(words))?.who ?? "";
-  const kind = KINDS.find(({ typed }) => take(typed));
+  const kind = KINDS.find(({ typed }) => take(typed)) ?? (holds(SHOWS, text) ? EVENTS : undefined);
+  // "Grants to attend conferences" asks for money, and "a webinar on grant writing" does not.
+  const cash = holds(GRANTS.typed, before.replace(/ (?:grants?|funding|funds?) (?:writing|applications?|proposals?|management)(?= )/g, "")) || / (?:funded|sponsored) /.test(before);
   for (const { typed } of KINDS) if (kind) take(typed); // "funding grants" asks for one kind
+  const free = !!kind && /seminar|event/.test(kind.types[0]) && take(whole("free|no (?:cost|fees?)"));
   for (const idea of IDEAS) if (take(idea.typed) && !about.includes(idea)) about.push(idea);
   const left = text.replace(/,/g, " ").replace(/ +/g, " ").replace(SMALL, "").split(" ").filter(Boolean), alone = !kind && !who && !home && !about.length && left.every((w) => SOFT.has(w)), rest = alone ? left : left.filter((w) => !SOFT.has(w)), soft = alone ? [] : left.filter((w) => SOFT.has(w));
   const there = !!home && !away && says({ forms: `${home.name}${ALIASES[home.name] ? `|${ALIASES[home.name]}` : ""}` }, " (?:in|at)(?: the)? @ "); // "in the UK", not "for British"
   const pays = !!home && !away && says(home, ` @ ${PAYERS} `); // "Swiss grants"
-  return { kind, who, place: home?.place ?? "", to: away?.place ?? "", giver, pays, there, people: !!home && (!!away || people(home, "for|from")), about, rest, soft };
+  return { kind, who, cash, free, place: home?.place ?? "", to: away?.place ?? "", giver, pays, there, people: !!home && (!!away || people(home, "for|from")), about, rest, soft };
 };
 
 // The parts that one side of an "or" can take from the other: "health or education grants in Kenya" asks for grants in Kenya twice.
@@ -175,7 +182,7 @@ export const understand = (query, where) => {
 const has = (text, w) => text.includes(` ${w}`) || (w.length > 3 && w.endsWith("s") && text.includes(` ${w.slice(0, -1)} `));
 
 // The words that people type most, for putting a misspelled one right.
-const SPELT = "scholarship scholarships bursary bursaries fellowship fellowships internship internships grant grants funding funder funders training trainings workshop workshops conference conferences seminar seminars nonprofit nonprofits organisation organisations organization organizations charity charities business businesses startup startups entrepreneur entrepreneurs company companies student students researcher researchers undergraduate undergraduates postgraduate masters bachelors doctoral postdoctoral women youth children education school schools teachers health medical mental disability disabilities agriculture agricultural farmers farming climate environment environmental conservation energy solar water sanitation technology digital innovation science engineering research journalism journalist journalists media culture cultural artist artists rights democracy governance justice gender violence peace refugee refugees humanitarian emergency community communities leadership volunteer volunteering embassy embassies international".split(" ");
+const SPELT = "scholarship scholarships events webinar webinars exhibition exhibitions showcase bursary bursaries fellowship fellowships internship internships grant grants funding funder funders training trainings workshop workshops conference conferences seminar seminars nonprofit nonprofits organisation organisations organization organizations charity charities business businesses startup startups entrepreneur entrepreneurs company companies student students researcher researchers undergraduate undergraduates postgraduate masters bachelors doctoral postdoctoral women youth children education school schools teachers health medical mental disability disabilities agriculture agricultural farmers farming climate environment environmental conservation energy solar water sanitation technology digital innovation science engineering research journalism journalist journalists media culture cultural artist artists rights democracy governance justice gender violence peace refugee refugees humanitarian emergency community communities leadership volunteer volunteering embassy embassies international".split(" ");
 /** How many letters apart two words are. Two letters that changed places count as one. */
 const apart = (a, b) => {
   let before = [], last = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -244,7 +251,7 @@ export const lookUp = (listings, typed, where, today, every = listings) => {
 
 /** How well a listing fits one reading of a search. */
 const judge = (ask, listings, where, today) => {
-  const money = !ask.kind || ask.kind.types[0] === "grant", { kind, who, there, about, rest, soft, phrase } = ask, EVERY = ["women", "under-35"];
+  const money = !ask.kind || ask.kind.types[0] === "grant", { kind, who, cash, free, there, about, rest, soft, phrase } = ask, EVERY = ["women", "under-35"];
   const namesOf = (name, more = "", after = "") => { const at = asWords(name).trim(); return whole(`(?:${at}\\w*${ALIASES[at] ? `|${ALIASES[at]}` : ""}${more})${after}`); }, sourceOf = (name) => name && namesOf(name, name === "United States" ? "|u s" : ""), givers = sourceOf(ask.giver);
   // "Kenya embassy grants" asks about embassies in Kenya, because no Kenyan embassy gives any here.
   const giver = givers && listings.some((l) => level(l, ideaNamed("embassies")) && holds(givers, l.name)) ? givers : null, place = ask.place || (giver ? "" : ask.giver);
@@ -262,8 +269,11 @@ const judge = (ask, listings, where, today) => {
     if (topic && l.topics.length) return l.topics[0] === topic ? 2 : l.topics.includes(topic) ? 1.5 : 0; // a funder's name, such as "Department of Health", is not what a grant is about
     return l.about.includes(name) || holds(words, l.text) ? 1 : 0;
   }
+  // "Events in Kenya" asks for events that happen there. One online is near enough, and one in another country is not.
+  const meeting = !!kind && /seminar|event/.test(kind.types[0]), visiting = !!place && !ask.people && meeting, heldHere = (l) => l.held?.some((p) => p === place || inside?.includes(p));
   /** null when it is not open to people there. A group of countries also finds what is open in one of them. */
   const placed = (l) => {
+    if (visiting && heldHere(l)) return 5;
     const named = holds(names, l.name) ? 2 : holds(names, l.text) ? 1 : 0;
     if (goThere && !l.where.includes(place) && (named === 2 || (named && l.not.includes(place)))) return 3 + named; // China's scholarship is not for Chinese people
     if (l.not.includes(place)) return null;
@@ -275,13 +285,16 @@ const judge = (ask, listings, where, today) => {
 
   const goThere = !!place && !money && !ask.people && kept.place !== place, toward = sourceOf(ask.to), payer = ask.to && ask.pays && namesOf(ask.to, "", ` ${PAYERS}`);
   const plain = (text) => text.replace(/ (?:latin america|new england)/g, "");
-  const asked = about.length + rest.length + (giver ? 1 : 0) + (toward ? 1 : 0);
+  const asked = about.length + rest.length + (giver ? 1 : 0) + (toward ? 1 : 0) + (free ? 1 : 0);
   const of = (l) => {
     // A funder's or a programme's own name always counts.
     const exact = many && l.name.includes(phrase);
+    if (cash && l.fee && !exact && kind !== SEMINARS) return null; // an event that gives nobody money
     let score = exact ? 40 : 0, hits = 0, near = 0;
-    const named = !kind || kind.types.includes(l.type) || holds(kind.words, l.name), right = named || (!money && holds(kind.words, l.text));
-    if (kind && kind.types.includes(l.type)) score += 2; else if (!money) score -= named ? 0 : 7; // it only mentions scholarships
+    // A conference is no training, unless it says that it has some.
+    const typed = !!kind && kind.types.includes(l.type) && !(kind === TRAINING && l.type === "event" && l.held?.length && !holds(kind.words, l.text));
+    const named = !kind || typed || holds(kind.words, l.name) || (kind === EVENTS && !!l.held?.length), right = named || (!money && holds(kind.words, l.text));
+    if (typed) score += 2; else if (!money) score -= named ? 0 : 7; // it only mentions scholarships
     if (kind?.lean.join() === "student" && l.who.length && !l.who.includes("student") && !holds(kind.words, l.text)) score -= 4; // a scholarship is for study, and a fellowship for journalists is not
     const spot = place ? placed(l) : 0;
     if (!exact && spot === null) return null;
@@ -292,7 +305,10 @@ const judge = (ask, listings, where, today) => {
     // Someone who says nothing about themselves is most likely with a nonprofit, or on their own.
     const mine = who ? [who] : kept.who ? [kept.who] : kind?.lean ?? ["nonprofit", "person"], rated = mine.map(asks).filter(Boolean).sort((a, b) => b.score - a.score)[0];
     if (!exact && who && !rated && !(who === "business" && l.topics.includes("business"))) return null;
-    score += rated ? rated.score - 3 * l.only.length : -5;
+    // Most events are for everyone, so their dates decide the order. The long journeys come later.
+    const dated = meeting && kind !== TRAINING && l.held?.length > 0;
+    score += !rated ? -5 : dated ? 3 : rated.score - 3 * l.only.length;
+    if (dated && !place && !kept.place && l.held.some((p) => p === "Online" || where.groups.Africa.includes(p))) score += 2;
     if (l.research) score += researching ? 4 : -5;
     l.only.forEach((rule) => { if (said.includes(rule)) score += 3; });
     if (!place) {
@@ -310,11 +326,12 @@ const judge = (ask, listings, where, today) => {
     }
     if (giver) { const n = holds(giver, l.name) ? 3 : holds(giver, l.text) ? 1 : 0; if (n) hits++; score += 2 * n; }
     if (toward) { const n = holds(toward, plain(l.name)) || (!money && l.not.includes(ask.to)) ? 3 : payer ? +holds(payer, plain(l.text)) : l.work === ask.to || holds(toward, plain(l.text)) ? 1 : 0; if (n) hits++; else near = Math.max(near, 0.5); score += 2 * n + (ask.pays && n ? 4 : 0); } // a British scholarship is not for British people. One that is only open to them comes close
+    if (free && (l.fee ? l.fee === "free" : l.held?.length || has(l.text, "free"))) hits++;
     for (const w of rest) { const n = has(l.name, w) ? 3 : has(l.text, w) ? 1 : 0; if (n) hits++; score += 2 * n; }
     for (const w of soft) if (has(l.name, w)) score += 3;
     // A contest for pupils is no grant for a water project, unless the search is about the young or about study. Someone who looks through every grant still finds it.
     const pupils = asked > 0 && !!kind && money && !who && !schooling && l.who.length > 0 && l.who.every((w) => w === "student");
-    const full = exact || (right && !pupils && hits === asked);
+    const full = exact || (right && !pupils && hits === asked && !(visiting && l.held?.length && !l.held.includes("Online") && !heldHere(l)));
     return { l, score, exact, full, right, close: money ? hits + near + (right ? 0.05 : kind ? -0.5 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not, and a scholarship is not close to a grant
   };
   return { of, asked, money, researching };

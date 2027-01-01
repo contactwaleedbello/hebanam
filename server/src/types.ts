@@ -1,3 +1,4 @@
+import { lastDayOf } from "./fit.js";
 import { isDay } from "./review.js";
 import { say } from "./words.js";
 
@@ -35,6 +36,15 @@ export interface Fit {
   lead?: string[]; // when some may only join a team: the kinds of applicant, or the places, that may lead it
 }
 
+// When and where an event happens, and what it costs to attend.
+export interface Happening {
+  starts: string; // YYYY-MM-DD
+  ends?: string; // YYYY-MM-DD, when it lasts more than one day
+  place?: string; // ends with its country: "Kigali, Rwanda"
+  online?: true; // people can join from anywhere
+  cost?: string; // "Free", or the price
+}
+
 export interface Opportunity {
   id: string;
   title: string;
@@ -61,6 +71,7 @@ export interface Opportunity {
   review?: Review | null;
   official_check?: OfficialCheck | null;
   fit?: Fit;
+  event?: Happening;
 }
 
 export const OPPORTUNITY_TYPES = ["grant", "fellowship", "internship", "seminar", "event", "other"] as const;
@@ -70,7 +81,8 @@ export const STATUSES = ["active", "upcoming", "closed"] as const;
 const today = () => new Date().toISOString().slice(0, 10);
 
 export function isClosed(o: Opportunity): boolean {
-  return o.status === "closed" || (isDay(o.deadline) && o.deadline < today());
+  const last = lastDayOf(o);
+  return o.status === "closed" || (isDay(last) && last < today());
 }
 
 /** Whether it is still to open. A month counts from its first day. A listing with no opening date goes by its status. */
@@ -95,8 +107,11 @@ function openingLabel(o: Opportunity): string {
 export function deadlineLabel(o: Opportunity): string {
   const date = isDay(o.deadline) ? o.deadline : say(o.deadline ? "K-156" : o.rolling ? "K-154" : "K-152");
   if (!isClosed(o)) return [date, openingLabel(o)].filter(Boolean).join(". ");
-  return `${date}. ${say(isDay(o.deadline) && o.deadline < today() ? "K-151" : "K-175")}`;
+  return `${date}. ${say(isDay(o.deadline) && o.deadline < today() ? "K-151" : o.event && o.status !== "closed" ? "C-21" : "K-175")}`;
 }
+
+/** When and where an event happens. */
+export const happens = ({ starts, ends, place, online }: Happening): string => `${ends ? `${starts} to ${ends}` : starts}, ${[place, online && "online"].filter(Boolean).join(" or ")}`;
 
 export function scopeLabel(o: Opportunity): string {
   if (o.scope === "unknown" && (o.added_by === "government" || o.fit?.where?.length)) return "some countries";
