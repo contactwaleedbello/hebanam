@@ -20787,6 +20787,511 @@
           "under-35"
         ]
       }
+    },
+    {
+      "id": "div-fund",
+      "title": "DIV Fund: Development Innovation Grants",
+      "type": "grant",
+      "organization": "DIV Fund",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "health",
+        "education",
+        "business"
+      ],
+      "category": "innovation grant",
+      "description": "Money to test or grow new ways to improve the lives of people in poverty. It can be a product, a service or a better way to run one. You can apply at any time.",
+      "eligibility": [
+        "A registered organisation: nonprofit, company, startup or university",
+        "The work is in a low- or middle-income country",
+        "Real people have already used or tested your idea",
+        "It could one day reach over 1 million people",
+        "Not for individuals or government agencies"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.div.fund/apply",
+      "funding_amount": "Up to $300,000 for a pilot, up to $1 million to test, up to $4 million to grow",
+      "tips": [
+        "Read the Request for Proposals first. It says what each stage needs.",
+        "You can start at any stage. Pick the one that fits how far your idea has come.",
+        "Show the cost for each person you reach, and your proof that it works."
+      ],
+      "tags": [
+        "innovation",
+        "poverty",
+        "pilot",
+        "scale",
+        "evidence"
+      ],
+      "source": "https://www.div.fund/apply",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "business",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "rufford-small-grants",
+      "title": "Rufford Small Grants for Nature Conservation",
+      "type": "grant",
+      "organization": "The Rufford Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "climate",
+        "science"
+      ],
+      "category": "conservation grant",
+      "description": "Money for people who are starting a career in nature conservation and want to run a small project. You can apply at any time, and come back for bigger grants later.",
+      "eligibility": [
+        "You are early in your conservation career: most often a master's or PhD student, or someone who finished in the past 3 years",
+        "Your project protects nature, such as a threatened species or habitat",
+        "The project is in a country on Rufford's list. Sudan and South Sudan are not on it now",
+        "The project has not started yet",
+        "Not for bachelor's students"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://apply.ruffordsmallgrants.org",
+      "funding_amount": "Up to £7,000 for a first grant, up to £18,000 later",
+      "tips": [
+        "The money goes to an organisation, such as a conservation nonprofit or a university. Find one before you apply.",
+        "You need three people to write references: one from the country where you will work and one from outside it.",
+        "An answer can take 4 months. If it is no, you wait 12 months to try again."
+      ],
+      "tags": [
+        "conservation",
+        "nature",
+        "wildlife",
+        "biodiversity",
+        "early career",
+        "small grant"
+      ],
+      "source": "https://apply.ruffordsmallgrants.org/help/criteria",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "student",
+          "researcher",
+          "person"
+        ],
+        "where": [
+          "Africa",
+          "Latin America and the Caribbean",
+          "Asia",
+          "Albania",
+          "Bosnia and Herzegovina",
+          "Fiji",
+          "Kiribati",
+          "Kosovo",
+          "Marshall Islands",
+          "Micronesia",
+          "Moldova",
+          "Montenegro",
+          "Nauru",
+          "North Macedonia",
+          "Palau",
+          "Papua New Guinea",
+          "Samoa",
+          "Serbia",
+          "Solomon Islands",
+          "Tonga",
+          "Tuvalu",
+          "Vanuatu"
+        ],
+        "not_where": [
+          "Sudan",
+          "South Sudan",
+          "Cuba",
+          "Venezuela",
+          "Afghanistan",
+          "Hong Kong",
+          "Iran",
+          "Israel",
+          "Japan",
+          "Myanmar",
+          "North Korea",
+          "Palestine",
+          "Singapore",
+          "South Korea",
+          "Syria",
+          "Taiwan"
+        ]
+      }
+    },
+    {
+      "id": "friends-of-liberia-small-grants",
+      "title": "Friends of Liberia Small Grants",
+      "type": "grant",
+      "organization": "Friends of Liberia",
+      "scope": "country",
+      "country": "Liberia",
+      "region": null,
+      "theme": [
+        "community",
+        "education",
+        "health"
+      ],
+      "category": "small grant",
+      "description": "Small grants for projects that Liberian communities choose and run themselves. You can apply at any time, and they read applications four times a year.",
+      "eligibility": [
+        "A nonprofit or NGO that works in Liberia",
+        "Registered with the Liberian government",
+        "Groups led by Liberians with past projects come first",
+        "Not for running costs such as rent or office staff"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://fol.org/programs/small-grants/",
+      "funding_amount": "Up to $3,000",
+      "tips": [
+        "Apply between January and March, and they read it in the first week of April.",
+        "Send your registration papers, references and a budget with each cost listed."
+      ],
+      "tags": [
+        "liberia",
+        "community development",
+        "small grant"
+      ],
+      "source": "https://fol.org/programs/small-grants/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Liberia"
+        ]
+      }
+    },
+    {
+      "id": "gfcf-community-philanthropy-grants",
+      "title": "Global Fund for Community Foundations grants",
+      "type": "grant",
+      "organization": "Global Fund for Community Foundations",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "community",
+        "leadership"
+      ],
+      "category": "community grant",
+      "description": "Grants for local organisations that raise money in their own community and give it to community groups. You can send a short note about your idea at any time.",
+      "eligibility": [
+        "A community foundation, environmental fund or other group that gives grants to its own community",
+        "In Africa, Asia, the Middle East, Central and Eastern Europe, or Latin America and the Caribbean",
+        "Countries with few other funders come first"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://globalfundcommunityfoundations.org/what-we-do/grants/share-a-concept-note/",
+      "funding_amount": "$7,000 to $20,000, for one year",
+      "tips": [
+        "Start with a concept note. They invite the best fits to send a full application.",
+        "Write the note in English, French, Portuguese, Spanish or Russian. The full application is in English.",
+        "Women's funds and national foundations can apply too."
+      ],
+      "tags": [
+        "community philanthropy",
+        "community foundation",
+        "local giving"
+      ],
+      "source": "https://globalfundcommunityfoundations.org/what-we-do/grants/who-can-apply/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Africa",
+          "Asia",
+          "Latin America and the Caribbean",
+          "Albania",
+          "Belarus",
+          "Bosnia and Herzegovina",
+          "Bulgaria",
+          "Croatia",
+          "Czechia",
+          "Estonia",
+          "Hungary",
+          "Kosovo",
+          "Latvia",
+          "Lithuania",
+          "Moldova",
+          "Montenegro",
+          "North Macedonia",
+          "Poland",
+          "Romania",
+          "Russia",
+          "Serbia",
+          "Slovakia",
+          "Slovenia",
+          "Ukraine"
+        ]
+      }
+    },
+    {
+      "id": "como-foundation-grants",
+      "title": "COMO Foundation grants for women and girls",
+      "type": "grant",
+      "organization": "COMO Foundation",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "rights",
+        "education",
+        "business"
+      ],
+      "category": "women's rights grant",
+      "description": "Money for nonprofits that improve the lives of women and girls who get little support. It can help pay for staff, better systems and growth. You can apply at any time.",
+      "eligibility": [
+        "A registered nonprofit in the country where you work",
+        "Your work is for women and girls",
+        "Most partners have a yearly budget of US$250,000 to US$2 million",
+        "Not for individuals or buildings"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://comofoundation.org/partnerships/enquiry-form/",
+      "funding_amount": null,
+      "tips": [
+        "Explain how your work leads to change, and how you measure it.",
+        "Send one enquiry only. Wait at least three weeks for a reply."
+      ],
+      "tags": [
+        "women",
+        "girls",
+        "gender equality",
+        "core support"
+      ],
+      "source": "https://comofoundation.org/partnerships/becoming-a-partner/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "codesria-university-ecosystems-2027",
+      "title": "CODESRIA Research Grants on University Ecosystems",
+      "type": "grant",
+      "organization": "Council for the Development of Social Science Research in Africa (CODESRIA)",
+      "scope": "africa",
+      "country": null,
+      "region": null,
+      "theme": [
+        "education",
+        "rights"
+      ],
+      "category": "research grant",
+      "description": "Grants to study life in African universities: women and men on campus, student and staff groups, and academic freedom. The work lasts 15 months.",
+      "eligibility": [
+        "You belong to a recognised university or research institution in Africa",
+        "Apply alone or in a team of 3 to 5",
+        "African scholars abroad can join a colleague in Africa",
+        "You owe no work from an earlier CODESRIA grant"
+      ],
+      "deadline": "2027-01-16",
+      "application_link": "https://apply.codesria.org/grants-subventions/",
+      "funding_amount": "US$5,000 to US$15,000",
+      "tips": [
+        "Ask your institution for a letter of support now. The application needs it.",
+        "Send a CV, a proposal of up to 4,000 words and a draft budget.",
+        "CODESRIA welcomes women, early-career scholars and smaller universities."
+      ],
+      "tags": [
+        "research",
+        "universities",
+        "gender",
+        "academic freedom",
+        "social science"
+      ],
+      "source": "https://codesria.org/call-for-proposals-research-grants-on-university-ecosystems/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "researcher"
+        ],
+        "where": [
+          "Africa"
+        ],
+        "research": true
+      }
+    },
+    {
+      "id": "ea-infrastructure-fund",
+      "title": "Effective Altruism Infrastructure Fund",
+      "type": "grant",
+      "organization": "Effective Altruism Funds",
+      "scope": "global",
+      "country": null,
+      "region": null,
+      "theme": [
+        "leadership"
+      ],
+      "category": "grant",
+      "description": "Money for projects that help people do the most good they can with their time and money, an idea called effective altruism. It pays for local groups, events, training and research.",
+      "eligibility": [
+        "People, projects, nonprofits and institutions anywhere",
+        "The work uses or teaches the ideas of effective altruism"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://funds.effectivealtruism.org/apply-for-funding",
+      "funding_amount": "$1,000 to $500,000",
+      "tips": [
+        "Read what effective altruism means first. The fund looks for it in your project."
+      ],
+      "tags": [
+        "effective altruism",
+        "local groups",
+        "events",
+        "training"
+      ],
+      "source": "https://funds.effectivealtruism.org/funds/ea-community",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person",
+          "researcher"
+        ],
+        "where": [
+          "Worldwide"
+        ]
+      }
+    },
+    {
+      "id": "sipra-challenge-fund-sudan",
+      "title": "SIPRA Challenge Fund: Large Grants for Farming in Sudan",
+      "type": "grant",
+      "organization": "MetaMeta and ZOA, with money from the Dutch government",
+      "scope": "country",
+      "country": "Sudan",
+      "region": null,
+      "theme": [
+        "food",
+        "business"
+      ],
+      "category": "grant",
+      "description": "Money for businesses and farmers' associations that help small farmers in Sudan grow, process or sell more food. There is no fixed deadline, but it closes when the money runs out.",
+      "eligibility": [
+        "A farmers' association, a small or medium business, or a large private company",
+        "Registered and active for at least 2 years",
+        "Working in South, East or Central Darfur, South Kordofan, White Nile, Blue Nile or Gedaref",
+        "You pay at least 10% of the cost, and 25% for the largest grants"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://metameta.nl/serverspecific/default/images/File/regenerative-agriculture/OpenCallForProposals_SIPRA_CFLargeGrant_Facility.pdf",
+      "funding_amount": "€20,000 to €100,000",
+      "tips": [
+        "Ask by email if money is left before you write: cfsipra@metameta.nl.",
+        "You need audited accounts for the last two years.",
+        "Businesses owned by women, young people or displaced people come first."
+      ],
+      "tags": [
+        "sudan",
+        "farming",
+        "agribusiness",
+        "food security",
+        "livestock"
+      ],
+      "source": "https://thewaterchannel.tv/wp-content/uploads/2026/06/SIPRA-Challenge-Fund-Large-Grant-Guide_2026.pdf",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "business"
+        ],
+        "where": [
+          "Sudan"
+        ]
+      }
+    },
+    {
+      "id": "actionaid-nigeria-women-defenders-fund",
+      "title": "Women Human Rights Defenders Intervention Fund (Nigeria)",
+      "type": "grant",
+      "organization": "ActionAid Nigeria, with money from Global Affairs Canada",
+      "scope": "country",
+      "country": "Nigeria",
+      "region": null,
+      "theme": [
+        "rights",
+        "health",
+        "community"
+      ],
+      "category": "protection grant",
+      "description": "Fast money to keep women human rights defenders in Nigeria safe and well. It pays for things like counselling, safe housing, online safety and legal help. They take applications all year, while the money lasts.",
+      "eligibility": [
+        "A women human rights defender in Nigeria, or an organisation that supports them",
+        "Organisations are legally registered in Nigeria",
+        "Organisations have experience in care, safety, legal help or women's rights",
+        "Groups led by women come first"
+      ],
+      "deadline": null,
+      "rolling": true,
+      "application_link": "https://www.feministhub.org/expression-of-interest-strategic-opportunity-fund/",
+      "funding_amount": "Up to ₦17,711,495",
+      "tips": [
+        "They give only 4 of these grants each year.",
+        "Use the form on their page. They turn down any other format.",
+        "Send one application only, with a profile of you or your organisation."
+      ],
+      "tags": [
+        "nigeria",
+        "women human rights defenders",
+        "protection",
+        "safety",
+        "counselling",
+        "legal aid"
+      ],
+      "source": "https://www.feministhub.org/expression-of-interest-strategic-opportunity-fund/",
+      "added_by": "assistant",
+      "added_at": "2027-01-01",
+      "status": "active",
+      "fit": {
+        "who": [
+          "nonprofit",
+          "person"
+        ],
+        "where": [
+          "Nigeria"
+        ],
+        "job": "human rights defenders"
+      }
     }
   ]
 }
