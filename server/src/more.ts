@@ -1,7 +1,7 @@
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { RequestHandler } from "express";
 import { ideasIn } from "./find.js";
-import { fitOf } from "./fit.js";
+import { fitOf, needsOf } from "./fit.js";
 import type { Opportunity } from "./types.js";
 
 const KEEP_MS = 10 * 60_000;
@@ -18,7 +18,7 @@ export function brief(o: Opportunity) {
     title: o.title, link: o.application_link, funder: o.organization || undefined, on: READ_FROM[new URL(o.source).host],
     amount: o.funding_amount ?? undefined, until: o.deadline, type: o.type,
     text: [o.type, o.scope === "global" ? "worldwide" : o.country, ALSO[o.country ?? ""], ...o.tags, ...o.theme].filter(Boolean).join(" "),
-    who: some(who), where: some(where), not: some(not), only: some(only), topics: some(topics), about: some(ideasIn([o.title, o.description, ...o.eligibility, ...o.tags].join(" "))), research: research || undefined, team: team || undefined, lead: some(lead),
+    who: some(who), where: some(where), not: some(not), only: some(only), topics: some(topics), about: some(ideasIn([o.title, o.description, ...o.tags].join(" "), needsOf(o))), research: research || undefined, team: team || undefined, lead: some(lead),
   };
 }
 

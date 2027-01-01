@@ -64,6 +64,7 @@ entry looks like this:
   - `research` — `true` if the funder pays mostly for research. Leave it out otherwise.
   - `only` — `women` or `under-35`, if nobody else can apply. Put the exact age in `eligibility`.
   - `team` — leave it out if someone can apply alone. Otherwise `any` (it needs partners), `abroad` (partners in other countries), `host` (a host institution in Europe), or `local` (people in the first place in `where` can apply alone, and everyone else needs a partner there).
+  - `job` — the work that a person must already do, if the listing is only for them: `journalists`, `artists`, `lawyers`, `human rights defenders`, `health workers`, `business owners`, `nonprofit leaders`, or `people with work experience`.
   - `work` — the country where the work must happen, if people in other countries may apply too.
 - **`region`** is the state or city, if the listing is for a part of a country.
 - **`deadline`** is `YYYY-MM-DD`, or `null` if unknown or rolling. Set `"rolling": true` only when the funder confirms rolling applications.

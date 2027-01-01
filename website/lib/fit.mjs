@@ -31,7 +31,8 @@ export const PLACES = [...list(AFRICA), ...list(LATIN), ...list(REST), ...NATION
 export const KNOWN = new Set(["Worldwide", ...Object.keys(GROUPS), ...PLACES.map((p) => p.place)]);
 
 /** The words a listing may use to say who it is for. */
-export const FIT = { who: ["person", "student", "researcher", "nonprofit", "business", "public"], where: [...KNOWN], not_where: [...KNOWN], only: ["women", "under-35"], team: ["any", "abroad", "host", "local"] };
+export const FIT = { who: ["person", "student", "researcher", "nonprofit", "business", "public"], where: [...KNOWN], not_where: [...KNOWN], only: ["women", "under-35"], team: ["any", "abroad", "host", "local"],
+  job: ["journalists", "artists", "lawyers", "human rights defenders", "health workers", "business owners", "nonprofit leaders", "people with work experience"] };
 export const TOPICS = ["education", "business", "community", "climate", "health", "arts", "media", "science", "food", "rights", "leadership"];
 
 /**
@@ -39,6 +40,9 @@ export const TOPICS = ["education", "business", "community", "climate", "health"
  * @param {{ fit?: any, scope?: string, country?: string | null, theme?: string[] }} listing
  */
 export const fitOf = ({ fit, scope, country, theme }) => ({
-  who: fit?.who ?? [], not: fit?.not_where ?? [], only: fit?.only ?? [], topics: (theme ?? []).filter((t) => TOPICS.includes(t)), research: !!fit?.research, team: fit?.team ?? "", lead: fit?.lead ?? [], work: fit?.work ?? "",
+  who: fit?.who ?? [], not: fit?.not_where ?? [], only: fit?.only ?? [], topics: (theme ?? []).filter((t) => TOPICS.includes(t)), research: !!fit?.research, team: fit?.team ?? "", lead: fit?.lead ?? [], work: fit?.work ?? "", job: fit?.job ?? "",
   where: fit?.where ?? (scope === "global" ? ["Worldwide"] : scope === "africa" ? ["Africa"] : country && KNOWN.has(country) ? [country] : []),
 });
+
+/** What a listing needs from people. A line such as "Not for buildings" names what it does not pay for, so a search must not find it there. */
+export const needsOf = ({ eligibility }) => (eligibility ?? []).filter((line) => !/^not (?!only\b)/i.test(line)).join(" ");

@@ -47,9 +47,11 @@ const records = {
   20: us("Not open yet", { postingDate: usDay(5) }),
   21: us("Has closed", { responseDate: usDay(-2) }),
   22: { opportunityTitle: "A forecast", forecast: { applicantTypes: ids("12") } },
+  26: us("Animal Clinics Study (R01)", { applicantEligibilityDesc: ABROAD }, "Food and Drug Administration", "HHS-FDA"),
+  27: us("Fisheries Broad Agency Announcement (BAA)", { applicantEligibilityDesc: ABROAD }, "DOC NOAA", "DOC-X"),
   23: us("Kirschstein Fellowship (NRSA)", { applicantEligibilityDesc: ABROAD }),
 };
-const KEPT = ["River Clinics – Fund", "Lake Clinics", "Clinics in Morocco", "Clinic Trials (R01)", "Kirschstein Fellowship (NRSA)"];
+const KEPT = ["River Clinics – Fund", "Lake Clinics", "Clinics in Morocco", "Clinic Trials (R01)", "Animal Clinics Study (R01)", "Fisheries Broad Agency Announcement (BAA)", "Kirschstein Fellowship (NRSA)"];
 const uk = (label, more = {}) => ({ label, grantName: label.replaceAll("-", " "), grantShortDescription: "For health clinics. ", grantFunder: "Office for Clinics", grantApplicantType: ["Non-profit"], grantLocation: ["Scotland"], grantApplicationOpenDate: `${day(-9)}T00:00`, grantApplicationCloseDate: `${day(30)}T12:00`, grantMinimumAwardDisplay: "£1", grantMaximumAwardDisplay: "£9,000", grantEligibilityTab: { content: [{ value: "Charities can apply." }] }, ...more });
 const ukGrants = [uk("glen-clinics"), uk("no-place", { grantLocation: ["International"] }), ...Array.from({ length: 11 }, (_, i) => uk(`more-${i}`))];
 const page = (props) => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: props } })}</script>`;
@@ -114,7 +116,7 @@ const by = (title) => g.besides([]).find((o) => o.title === title);
 const river = by("River Clinics – Fund");
 assert.deepEqual([river.organization, river.description, river.deadline, river.funding_amount, river.application_link, river.scope, river.fit], ["Agency of Rivers", "Clinics by the river.", day(40), "Up to $50,000", "https://www.grants.gov/search-results-detail/1", "global", { who: ["nonprofit"], where: ["Worldwide"] }]);
 assert.deepEqual(by("Lake Clinics").fit.where, ["United States"]); assert.deepEqual(by("Clinics in Morocco").fit.where, ["Morocco"]);
-assert.equal(by("Clinic Trials (R01)").fit.research, true); assert.deepEqual([by("Kirschstein Fellowship (NRSA)").fit.where, by("Kirschstein Fellowship (NRSA)").type], [["United States"], "fellowship"]);
+for (const title of ["Clinic Trials (R01)", "Animal Clinics Study (R01)", "Fisheries Broad Agency Announcement (BAA)"]) assert.equal(by(title).fit.research, true, title); assert.ok(!by("River Clinics – Fund").fit.research); assert.deepEqual([by("Kirschstein Fellowship (NRSA)").fit.where, by("Kirschstein Fellowship (NRSA)").type], [["United States"], "fellowship"]);
 assert.deepEqual([by("glen clinics").country, by("glen clinics").funding_amount, by("glen clinics").application_link], ["Scotland", "£1 to £9,000", "https://find-government-grants.service.gov.uk/grants/glen-clinics"]);
 const youth = by(EU_KEPT.at(-1)), module = by("Jean Monnet Modules: a short course on the European Union");
 assert.deepEqual([youth.organization, youth.description, youth.deadline, youth.funding_amount, youth.application_link, youth.theme], ["EU Erasmus+", "Clinics & youth. New digital technologies.", day(40), "Up to €450,000", "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-YOUTH-2027-CB-SSA", ["education"]]);

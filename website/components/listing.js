@@ -1,5 +1,5 @@
 // What a listing says about itself, the same way on every page.
-import { fitOf } from "../lib/fit.mjs";
+import { fitOf, needsOf } from "../lib/fit.mjs";
 import { checkOf, daysLeft, formatDate, hasBegun, isClosed, isDay, isMonth, isPublicListing, searchText } from "../lib/register";
 import { copy, fill } from "../lib/copy.mjs";
 
@@ -41,13 +41,13 @@ export function Card({ o, hidden }) {
 
 // What matching compares. site.js reads it, and leaves out what is not there.
 function matchData(o) {
-  const { who, where, not, only, topics, research, team, lead, work } = fitOf(o), some = (list) => list.join("|") || undefined;
-  return { "data-who": some(who), "data-where": some(where), "data-not": some(not), "data-only": some(only), "data-topics": some(topics), "data-research": research ? "1" : undefined, "data-team": team || undefined, "data-lead": some(lead), "data-work": work || undefined, "data-region": o.region && o.country ? o.region : undefined, "data-funder": o.organization || undefined, "data-soon": o.opens ?? (o.status === "upcoming" ? "1" : undefined), "data-checked": checkOf(o).date || !isPublicListing(o) ? "1" : undefined };
+  const { who, where, not, only, topics, research, team, lead, work, job } = fitOf(o), some = (list) => list.join("|") || undefined;
+  return { "data-who": some(who), "data-where": some(where), "data-not": some(not), "data-only": some(only), "data-topics": some(topics), "data-research": research ? "1" : undefined, "data-team": team || undefined, "data-lead": some(lead), "data-work": work || undefined, "data-job": job || undefined, "data-region": o.region && o.country ? o.region : undefined, "data-funder": o.organization || undefined, "data-soon": o.opens ?? (o.status === "upcoming" ? "1" : undefined), "data-checked": checkOf(o).date || !isPublicListing(o) ? "1" : undefined };
 }
 
 export function Row({ o, search, hidden }) {
   const amount = amountOf(o), deadline = isMonth(o.opens) && !o.deadline && !isClosed(o) ? { missing: true, value: copy.maybeOpen } : deadlineOf(o), { date } = checkOf(o), coming = !!o.opens && !isClosed(o);
-  const find = search && { "data-type": o.type, "data-closed": isClosed(o) ? "1" : undefined, "data-text": searchText(o, TYPES[o.type], o.scope !== "unknown" && placeOf(o)), ...(!isClosed(o) && matchData(o)) };
+  const find = search && { "data-type": o.type, "data-closed": isClosed(o) ? "1" : undefined, "data-text": searchText(o, TYPES[o.type], o.scope !== "unknown" && placeOf(o)), "data-needs": needsOf(o).toLowerCase() || undefined, ...(!isClosed(o) && matchData(o)) };
   return (
     <li className="row" data-until={isDay(o.deadline) ? o.deadline : undefined} hidden={hidden} {...find}>
       <div>

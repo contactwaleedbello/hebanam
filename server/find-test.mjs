@@ -136,6 +136,44 @@ const waiting = (listings, query, options = {}) => searchOpportunities(listings,
   pass("a scholarship is for study, so a fellowship for people at work comes after it");
 }
 
+{
+  // What the check of 1 January 2027 found. Each of these showed listings that do not fit, or hid some that do.
+  const ngo = { who: ["nonprofit"], where: ["Worldwide"] }, student = { who: ["student"], where: ["Worldwide"] }, course = (id, description, eligibility = []) => listing(id, student, { type: "fellowship", description, eligibility });
+  const first = course("first", "Pays for a bachelor's degree."), second = course("second", "A full master's scholarship.", ["A bachelor's degree, or in the last year of one"]), third = course("third", "A paid PhD.", ["A master's degree"]), levels = [third, second, first];
+  for (const [query, wanted] of [["undergraduate scholarships", "first"], ["scholarship for bsc", "first"], ["masters scholarships", "second"], ["phd scholarships", "third"]]) { const { found, near, sure } = searchOpportunities(levels, { query }); assert.ok(sure, query); assert.deepEqual(found.slice(0, found.length - near).map((o) => o.id), [wanted], `${query}: a degree that a listing asks for is not the one it pays for`); }
+  const aid = listing("aid", ngo, { description: "Emergency help." }), slow = listing("slow", ngo, { description: "Tests new ideas.", eligibility: ["Not for emergency aid"] }), pay = listing("pay", ngo, { eligibility: ["Not only for emergency aid"] });
+  assert.deepEqual(ids([slow, aid, pay], "emergency grants").ids.sort(), ["aid", "pay"], "what a listing does not pay for is no match");
+  pass("a degree that is needed and a thing that is not paid for are no match");
+
+  const plain = [listing("plain", ngo), listing("Small Grants Fund", ngo), listing("women", { who: ["person"], where: ["Worldwide"] })], all = ids(plain, "grants for NGOs").ids.sort();
+  for (const query of ["grants for small NGOs", "grants for local NGOs", "grants for registered NGOs", "small grants for grassroots NGOs"]) { const { ids: some, sure } = ids(plain, query); assert.ok(sure, query); assert.deepEqual([...some].sort(), all, query); }
+  assert.equal(ids(plain, "small grants for NGOs").ids[0], "Small Grants Fund", "a name that says it comes first"); assert.deepEqual(ids(plain, "small").ids, ["Small Grants Fund"], "alone, it is a word like any other");
+  pass("the size of an organisation hides nothing");
+
+  const campus = listing("campus", ngo, { theme: ["education"], description: "Capacity building for universities." }), rooms = listing("rooms", ngo, { theme: ["education"], description: "Pays for school buildings." });
+  for (const query of ["grants to build a school", "funding to build new classrooms", "grants for building community schools"]) { assert.deepEqual(ids([campus, rooms], query).ids[0], "rooms", query); assert.equal(ids([campus], query).sure, false, query); }
+  assert.ok(ids([campus], "capacity building").sure); assert.deepEqual(understand("building peace in Ghana", WHERE)[0].about.map((i) => i.name), ["peace"]);
+  const contest = listing("contest", student, { description: "Clean water ideas." }), well = listing("well", ngo, { description: "Clean water." });
+  { const { found, near } = searchOpportunities([contest, well], { query: "water project funding" }); assert.deepEqual(found.slice(0, found.length - near).map((o) => o.id), ["well"], "a contest for pupils is no grant for a project"); } assert.deepEqual(ids([contest, well], "grants").ids.sort(), ["contest", "well"], "someone who looks through every grant still finds it"); assert.ok(ids([contest], "water grants for students").sure);
+  { const grants = [listing("one", ngo, { description: "For orphans." }), listing("course", { who: ["person"], where: ["Worldwide"] }, { type: "seminar", description: "For orphans." })]; assert.deepEqual(ids(grants, "grants for orphans").ids, ["one"], "a course is not close to a grant"); }
+  pass("building a school is not capacity building, and only money is close to money");
+}
+
+{
+  const ngo = { who: ["nonprofit"], where: ["Worldwide"] }, set = [listing("course", { who: ["student"], where: ["Worldwide"] }, { type: "fellowship" }), listing("intern", { who: ["student"], where: ["Worldwide"] }, { type: "internship" }), listing("Grand Begin Fund", ngo, { description: "For former miners." })];
+  const meant = (query) => searchOpportunities(set, { query }).meant;
+  for (const [typed, read] of Object.entries({
+    "schoolarship for nigerians": "scholarship for nigerians", "Scolarships in Kenya": "scholarships in Kenya", intership: "internship", "fellowhsip for women": "fellowship for women", "grnats for NGOs": "grants for NGOs", "scholarship for ghanian students": "scholarship for ghanaian students", "Keyna grants": "kenya grants", "grants in Ugnada": "grants in uganda",
+  })) assert.equal(meant(typed), read, typed);
+  // A word that is spelled right, that a listing holds or that is only half typed stays as it is.
+  for (const typed of ["scholarships for Nigerians", "grants in Niger", "grand", "begin", "former miners", "grants for volcanoes", "pottery", "asdfgh", "bourses pour étudiants au Sénégal", "scholarsh", "Botswana", "Rwandan students", "subvenciones", "Côte d'Ivoire", "UNICEF", "mining", ""]) assert.equal(meant(typed) ?? "", "", typed);
+  assert.deepEqual(ids(set, "schoolarship for nigerians"), { ids: ["course"], sure: true }); assert.deepEqual(ids(set, "asdfgh"), { ids: [], sure: false });
+  for (const { place } of PLACES) assert.equal(meant(`grants in ${place}`) ?? "", "", place);
+  assert.ok(!searchOpportunities([listing("Fund for Commodities", ngo, { status: "closed" }), ...set], { query: "fund for commodities" }).meant, "a closed listing's words are spelled right too");
+  for (const o of real) assert.ok(!searchOpportunities(real, { query: o.title }).meant, `${o.title} is spelled as its funder spells it`);
+  pass("a misspelled word is put right, and every other word is left alone");
+}
+
 whenChecked(() => {
   // The real listings. These are the searches that used to fail. A visitor sees 10 at first.
   const top = (query, n = 10) => ids(real, query).ids.slice(0, n), hits = (query, ...wanted) => { const found = top(query); for (const id of wanted) assert.ok(found.includes(id), `"${query}" should find ${id}, not only ${found}`); };
@@ -154,6 +192,11 @@ whenChecked(() => {
   { const open = (o) => (o.fit?.where ?? []).some((p) => p === "Worldwide" || /Africa/.test(p) || GROUPS.Africa.includes(p)) || o.scope === "global" || o.scope === "africa"; for (const query of ["scholarships", "youth grants", "grants for climate", "grants for ngos"]) assert.ok(top(query, 5).every((id) => open(real.find((o) => o.id === id))), `"${query}" should start with what Africans can apply for`); }
   for (const { place } of PLACES.filter((p) => p.groups.includes("Africa"))) assert.ok(ids(real, `grants for nonprofits in ${place}`).ids.length > 5, place);
   for (const o of real) { const found = ids(real, o.title, { openOnly: false }).ids.slice(0, 3); assert.ok(found.includes(o.id) || found.some((id) => real.find((x) => x.id === id).title === o.title), `its own title should find ${o.id}, not ${found}`); }
+  // The questions of the check on 1 January 2027.
+  { const names = (query) => ids(real, query).ids; for (const id of ["erasmus-mundus-joint-masters-scholarships", "joint-japan-world-bank-scholarship-2027", "australia-awards-africa-masters-2028", "queen-elizabeth-commonwealth-scholarships-2027"]) assert.ok(!names("undergraduate scholarship for Rwandan students").includes(id), `${id} is not for a first degree`);
+    for (const id of ["turkiye-scholarships-2027", "chinese-government-scholarship-2027", "brunei-government-scholarship-2027"]) assert.ok(names("undergraduate scholarship for Rwandan students").includes(id), id);
+    assert.deepEqual(names("grants for small NGOs in Nigeria").sort(), names("grants for NGOs in Nigeria").sort()); hits("grants for small NGOs in Nigeria", "ty-danjuma-foundation-discretionary-grants", "west-african-feminist-fund-urgent-action", "wanep-denmark-women-youth-peace-2027");
+    assert.ok(!names("emergency grant for human rights defenders in Sudan").includes("fund-for-innovation-in-development")); assert.equal(ids(real, "grants to build a school in Uganda").sure, false); hits("funding to build classrooms in Botswana", "japan-embassy-grassroots-grants-botswana-2027"); }
   pass(`the real listings answer real searches, and each of the ${real.length} is found by its own title`);
 });
 

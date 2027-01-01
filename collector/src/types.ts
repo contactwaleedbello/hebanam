@@ -15,6 +15,7 @@ export interface Fit {
   not_where?: string[]; // countries that are left out
   only?: ("women" | "under-35")[]; // people that it is limited to
   research?: true; // it pays for research only
+  job?: string; // the work that a person must already do, such as "journalists"
 }
 
 export interface Opportunity {
