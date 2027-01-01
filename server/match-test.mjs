@@ -54,6 +54,23 @@ const nonprofit = { who: ["nonprofit"], where: ["Kenya"] }, kenya = { who: "nonp
 }
 
 {
+  // A fellowship for people in one kind of work says so, and a student is not offered it.
+  const press = { who: ["person"], where: ["Africa"], job: "journalists" }, { find } = await open([listing("press", press), listing("women", { ...press, job: "lawyers", only: ["women"] }), listing("young", { ...press, job: "business owners", only: ["under-35"] }), listing("anyone", { who: ["person"], where: ["Africa"] }), listing("firm", { who: ["person", "business"], where: ["Africa"], job: "business owners" })]);
+  const { ids, fits } = await find({ who: "person", country: "Kenya", women: true, under_35: true, limit: 25 }), why = Object.fromEntries(ids.map((id, i) => [id, fits[i]]));
+  assert.deepEqual(why, { women: "For women lawyers in Africa.", young: "For business owners under 35 in Africa.", anyone: "For individuals in Africa.", press: "For journalists in Africa.", firm: "For business owners in Africa." }); assert.ok(ids.indexOf("anyone") < ids.indexOf("press"), "what is open to everyone comes before what needs a job");
+  for (const who of ["student", "researcher"]) assert.deepEqual((await find({ who, country: "Kenya", women: true, under_35: true, limit: 25 })).ids, ["anyone"], who);
+  assert.deepEqual((await find({ who: "business", country: "Kenya", ...said })).fits, ["For businesses in Africa."]);
+  const student = { who: "student", country: "Rwanda", under_35: true, women: false, limit: 25 }, live = await (await open(real)).find(student); assert.ok(live.ids.length && !live.ids.some((id) => real.find((o) => o.id === id).fit?.job), "no real one is offered to a student");
+  pass("a listing for one kind of work says which, and is not offered to students");
+
+  // An institution applies for this one, so it waits with the other research money.
+  const host = { who: ["researcher", "nonprofit"], where: ["Worldwide"], research: true }, led = await open([listing("dissertation", host, { type: "fellowship" }), ...["a", "b", "c"].map((id) => listing(id, { who: ["nonprofit"], where: ["Worldwide"] }))]);
+  const shown = await led.find({ ...kenya, ...said }); assert.deepEqual(shown.ids.sort(), ["a", "b", "c"]); assert.ok(shown.text.includes(say("C-19", { n: 1 })));
+  const typed = (await led.client.callTool({ name: "search_opportunities", arguments: { query: "helth grnats for nonprofits" } })).content[0].text; assert.ok(typed.startsWith(say("C-20", { query: "helth grnats for nonprofits", term: "health grants for nonprofits" })), typed.slice(0, 200));
+  pass("a research fellowship for institutions waits, and a corrected search says what it read");
+}
+
+{
   // A listing opens by itself on its day. A month alone never says for sure.
   const month = (n) => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1)).toISOString().slice(0, 7); }, named = (m) => new Date(`${m}-01`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   const waits = (id, opens, more = {}) => listing(id, nonprofit, { status: "upcoming", opens, deadline: day(90), ...more });

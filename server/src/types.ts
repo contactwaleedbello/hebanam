@@ -30,6 +30,7 @@ export interface Fit {
   only?: ("women" | "under-35")[];
   research?: true; // it pays for research only
   team?: "any" | "abroad" | "host" | "local"; // nobody can apply alone: it takes partners, partners in other countries, or a host institution in Europe. "local": only those outside the first place in `where` need a partner there
+  job?: string; // the work that a person must already do, such as "journalists"
   work?: string; // the country where the work must happen, when people elsewhere may apply too
   lead?: string[]; // when some may only join a team: the kinds of applicant, or the places, that may lead it
 }

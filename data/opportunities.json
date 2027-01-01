@@ -513,7 +513,8 @@
         ],
         "only": [
           "women"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -1249,7 +1250,8 @@
           "Africa",
           "Asia",
           "Latin America and the Caribbean"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -2347,7 +2349,8 @@
         ],
         "where": [
           "New Zealand"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -2631,7 +2634,8 @@
       "fit": {
         "who": [
           "person"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -3167,7 +3171,8 @@
         ],
         "where": [
           "Southern Africa"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -3219,7 +3224,8 @@
           "Sierra Leone",
           "Liberia",
           "Gambia"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -3322,7 +3328,8 @@
         ],
         "where": [
           "United States"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -3416,7 +3423,7 @@
     {
       "id": "presidential-precinct-corporate-leaders-program-2027",
       "title": "Presidential Precinct Corporate Leaders Program 2027",
-      "type": "other",
+      "type": "seminar",
       "organization": "Presidential Precinct",
       "scope": "africa",
       "country": null,
@@ -3425,7 +3432,7 @@
         "business",
         "leadership"
       ],
-      "category": "other",
+      "category": "seminar",
       "description": "Deadline: January 15, 2027 Applications are open for the Presidential Precinct Corporate Leaders Program 2027. The Corporate Leaders Program brings together African business leaders committed to growing their enterprises and creating opportunity in their communities. Through a custom business masterclass, professional exchanges, and shared learning, participants explore how to lead effective teams, navigate uncertainty, and [...]",
       "eligibility": [
         "African business leaders"
@@ -3450,7 +3457,8 @@
         ],
         "where": [
           "Africa"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -3532,7 +3540,8 @@
         "who": [
           "person",
           "nonprofit"
-        ]
+        ],
+        "job": "nonprofit leaders"
       }
     },
     {
@@ -5126,7 +5135,8 @@
         ],
         "where": [
           "Africa"
-        ]
+        ],
+        "job": "people with work experience"
       }
     },
     {
@@ -10792,7 +10802,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "human rights defenders"
       }
     },
     {
@@ -10831,7 +10842,8 @@
       "fit": {
         "who": [
           "person"
-        ]
+        ],
+        "job": "human rights defenders"
       }
     },
     {
@@ -12473,7 +12485,8 @@
         ],
         "not_where": [
           "Seychelles"
-        ]
+        ],
+        "job": "artists"
       }
     },
     {
@@ -14537,7 +14550,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "human rights defenders"
       }
     },
     {
@@ -14688,7 +14702,6 @@
       "region": null,
       "theme": [
         "climate",
-        "food",
         "science"
       ],
       "category": "animal welfare grant",
@@ -15721,7 +15734,8 @@
           "Yemen",
           "Zambia",
           "Zimbabwe"
-        ]
+        ],
+        "job": "people with work experience"
       }
     },
     {
@@ -16898,7 +16912,8 @@
           "Türkiye",
           "United Arab Emirates",
           "Yemen"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17012,7 +17027,8 @@
           "Zambia",
           "Zimbabwe",
           "Kenya"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17077,7 +17093,8 @@
           "Solomon Islands",
           "Tonga",
           "Vanuatu"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17128,7 +17145,8 @@
           "Canada",
           "European Union",
           "United Kingdom"
-        ]
+        ],
+        "job": "people with work experience"
       }
     },
     {
@@ -17227,7 +17245,8 @@
           "Seychelles",
           "Lesotho",
           "Eswatini"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17379,7 +17398,8 @@
         ],
         "not_where": [
           "United States"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17530,7 +17550,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "journalists"
       }
     },
     {
@@ -17764,7 +17785,8 @@
           "Burundi",
           "South Sudan",
           "Somalia"
-        ]
+        ],
+        "job": "business owners"
       }
     },
     {
@@ -17813,7 +17835,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "people with work experience"
       }
     },
     {
@@ -17867,7 +17890,8 @@
           "Tanzania",
           "Senegal",
           "Uganda"
-        ]
+        ],
+        "job": "artists"
       }
     },
     {
@@ -18012,7 +18036,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "human rights defenders"
       }
     },
     {
@@ -18068,7 +18093,8 @@
           "Australia",
           "Japan",
           "European Union"
-        ]
+        ],
+        "job": "people with work experience"
       }
     },
     {
@@ -18218,7 +18244,8 @@
           "Africa",
           "Asia",
           "Latin America and the Caribbean"
-        ]
+        ],
+        "job": "human rights defenders"
       }
     },
     {
@@ -18295,7 +18322,8 @@
           "Togo",
           "Zambia",
           "Zimbabwe"
-        ]
+        ],
+        "job": "lawyers"
       }
     },
     {
@@ -18345,7 +18373,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "nonprofit leaders"
       }
     },
     {
@@ -18595,7 +18624,8 @@
           "Senegal",
           "Sierra Leone",
           "Togo"
-        ]
+        ],
+        "job": "health workers"
       }
     },
     {
@@ -18785,7 +18815,8 @@
         ],
         "where": [
           "Worldwide"
-        ]
+        ],
+        "job": "journalists"
       }
     }
   ]

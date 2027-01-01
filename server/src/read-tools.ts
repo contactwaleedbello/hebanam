@@ -226,19 +226,19 @@ export function registerReadTools(server: McpServer, loadOpportunities: () => Op
         deadlineAfter: args.deadline_after,
         openOnly: args.open_only,
       };
-      const { found: matches, sure, near, labs } = searchOpportunities(all, options);
+      const { found: matches, sure, near, labs, meant } = searchOpportunities(all, options), term = meant || args.query?.trim() || "";
 
       if (!matches.length || !sure) answered("search-none");
       if (!matches.length) {
         // A listing that matches but has closed is not the same as no match.
         const hidden = args.open_only === false ? 0 : searchOpportunities(all, { ...options, openOnly: false }).found.length;
-        const term = args.query?.trim();
-        return reply([hidden && term ? say("N-03", { term }) : say("K-192"), hidden && say("K-162", { hidden }), say("C-17")].filter(Boolean).join("\n"));
+        return reply([meant && say("C-20", { query: args.query!.trim(), term }), hidden && term ? say("N-03", { term }) : say("K-192"), hidden && say("K-162", { hidden }), say("C-17")].filter(Boolean).join("\n"));
       }
 
       const shown = matches.slice(0, args.limit ?? 10);
       return reply([
-        near ? say("C-13", { term: args.query!.trim(), n: matches.length - near }) : sure ? say("K-191", { shown: shown.length, matches: matches.length }) : say("C-11", { term: args.query!.trim() }),
+        meant ? say("C-20", { query: args.query!.trim(), term }) : "",
+        near ? say("C-13", { term, n: matches.length - near }) : sure ? say("K-191", { shown: shown.length, matches: matches.length }) : say("C-11", { term }),
         ...shown.map((o) => formatSummary(o)),
         labs ? say("C-18", { n: labs }) : "",
         "Use get_opportunity with an id for full details, eligibility, and tips.",

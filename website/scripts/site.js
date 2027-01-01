@@ -138,7 +138,7 @@ const government = () => (asked ??= addGrants().catch(() => {}));
 // What a listing says, as matching and searching read it.
 const factsOf = (row) => {
   const d = row.dataset, some = (v) => v?.split("|") ?? [];
-  return { row, who: some(d.who), where: some(d.where), not: some(d.not), only: some(d.only), topics: some(d.topics), type: d.type, region: d.region, funder: d.funder, end: d.until, soon: d.soon === "1" || (!!d.soon && !begun(d.soon)), checked: !!d.checked, research: !!d.research, team: d.team, lead: some(d.lead), work: d.work };
+  return { row, who: some(d.who), where: some(d.where), not: some(d.not), only: some(d.only), topics: some(d.topics), type: d.type, region: d.region, funder: d.funder, end: d.until, soon: d.soon === "1" || (!!d.soon && !begun(d.soon)), checked: !!d.checked, research: !!d.research, team: d.team, lead: some(d.lead), work: d.work, job: d.job };
 };
 const YOU = "hebanam-you", kept = () => { try { const you = JSON.parse(localStorage.getItem(YOU)); return you && typeof you === "object" ? you : null; } catch { return null; } };
 
@@ -269,7 +269,7 @@ if (results) {
   // Hebanam's own listings come first. There are many more government grants, and the server says what each of those is about.
   const enter = (r) => {
     const d = r.dataset; if (past(d.until)) d.closed = "1";
-    rows.push({ ...factsOf(r), closed: !!d.closed, own: !d.on, name: asWords(`${$("a", r).textContent} ${d.funder ?? ""}`), text: asWords(d.text), about: d.about?.split("|") ?? ideasIn(d.text) });
+    rows.push({ ...factsOf(r), closed: !!d.closed, own: !d.on, name: asWords(`${$("a", r).textContent} ${d.funder ?? ""}`), text: asWords(`${d.text} ${d.needs ?? ""}`), about: d.about?.split("|") ?? ideasIn(d.text, d.needs) });
   };
   $$("li", results).forEach(enter);
   const places = $$("#ask option").filter((o) => o.value).map((o) => ({ place: o.value, groups: o.dataset.in?.split("|") ?? [] })), groups = {};
@@ -284,11 +284,12 @@ if (results) {
     main.dataset.view = start ? "start" : "results"; clear.hidden = !q.value;
     if (!start && !every) { every = true; government().then(() => { all = true; const had = new Set(rows.map((l) => l.row)); $$("li", results).filter((r) => !had.has(r)).forEach(enter); draw(); }); }
     if (start) { count.textContent = ""; more.hidden = true; return; }
-    const { list: useful, labs, near, sure, open } = lookUp(rows, term, { places, groups, you: kept() }, today);
+    const { list: useful, labs, near, sure, open, meant } = lookUp(rows, term, { places, groups, you: kept() }, today);
     const list = research ? [...useful, ...labs] : useful, n = research && !near ? open + labs.length : open; total = list.length;
     for (const { row } of rows) row.hidden = true;
     list.forEach(({ row }, i) => { row.hidden = i >= shown; }); results.prepend(...list.map((l) => l.row));
-    count.textContent = fill(near ? (n === 1 ? words.countFewOne : words.countFew) : n === 1 ? words.countOne : n ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n, term });
+    const told = fill(near ? (n === 1 ? words.countFewOne : words.countFew) : n === 1 ? words.countOne : n ? words.countOpen : sure ? words.countNone : list.length ? words.countClosest : words.countNothing, { n, term: meant || term });
+    count.textContent = meant && sure ? `${fill(words.countMeant, { term: meant })} ${told}` : told; // says so when it read a misspelled word as another
     const left = shown < total || research ? 0 : labs.length; more.hidden = shown >= total && !left; more.textContent = moreWord(left); matched = sure;
     wider.hidden = !all || (sure && open > 0 && !near); if (term !== last) unsaid(); last = term;
     if (!wider.hidden) $("a", wider).hash = new URLSearchParams({ kind: "missing", text: `${fill(words.lookedFor, { term: term.slice(0, 200) })} ` });

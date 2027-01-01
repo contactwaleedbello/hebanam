@@ -183,6 +183,8 @@ test("“any type of applicant” does not tell a person that they can apply", (
 test("topics: the strongest first, and no passing mentions", () => {
   assert.deepEqual(topicsIn("Woodland creation", "Plant trees on farms"), ["climate", "food"]);
   assert.deepEqual(topicsIn("Museum fund", "Museums, film and heritage. Heritage skills. Our culture. Music and theatre. One school."), ["arts"]);
+  assert.deepEqual(topicsIn("Endangered Species Recovery", ""), ["climate"]); assert.deepEqual(topicsIn("Work on invasive species", ""), ["climate"]);
+  assert.deepEqual(topicsIn("Minor Use Minor Species", "Drugs for animals"), ["food"], "a kind of animal is not nature work");
   assert.deepEqual(topicsIn("Party", "Smart parties"), []); // "art" is not a word in "party" or "smart"
 });
 

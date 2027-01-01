@@ -18,7 +18,7 @@ export const formatDate = (day) =>
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 const isWebAddress = (v) => isText(v) && URL.canParse(v) && ["http:", "https:"].includes(new URL(v).protocol);
 const place = ["global", "africa", "thematic", "country", "unknown"];
-const oddFit = (fit) => Object.entries(fit ?? {}).flatMap(([part, words]) => ((part === "research" && words === true) || (part === "team" && FIT.team.includes(words)) || (part === "work" && FIT.where.includes(words)) ? [] : part === "team" || !FIT[part] || !Array.isArray(words) ? [part] : words.filter((w) => !FIT[part].includes(w))));
+const oddFit = (fit) => Object.entries(fit ?? {}).flatMap(([part, words]) => ((part === "research" && words === true) || ((part === "team" || part === "job") && FIT[part].includes(words)) || (part === "work" && FIT.where.includes(words)) ? [] : part === "team" || !FIT[part] || !Array.isArray(words) ? [part] : words.filter((w) => !FIT[part].includes(w))));
 const wrongWith = (o) =>
   !isText(o.id) || !/^[a-z0-9-]+$/.test(o.id) ? "an id that cannot be used in a web address"
   : !isText(o.title) ? "no title"
@@ -96,9 +96,9 @@ export const newest = open
 
 // Other names that people type for a place.
 const ALSO = { "United Kingdom": "UK Britain", UK: "United Kingdom Britain", England: "UK", Scotland: "UK", Wales: "UK", "United States": "US USA America" };
-/** The words a search looks in. */
+/** The words a search looks in. What a listing needs from people stands apart, in needsOf. */
 export const searchText = (o, ...labels) =>
-  [...labels, ALSO[o.country], o.title, o.organization, describe(o), o.country, o.region, o.category, ...o.theme, ...(o.tags ?? []), ...o.eligibility].filter(Boolean).join(" ").toLowerCase();
+  [...labels, ALSO[o.country], o.title, o.organization, describe(o), o.country, o.region, o.category, ...o.theme, ...(o.tags ?? [])].filter(Boolean).join(" ").toLowerCase();
 
 export function calendarUrl(o) {
   const next = new Date(Date.parse(o.deadline) + 86_400_000).toISOString().slice(0, 10);

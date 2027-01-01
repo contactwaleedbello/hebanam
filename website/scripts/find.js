@@ -42,7 +42,7 @@ const IDEAS = [
   ["refugees", "refugees?|(?:internally )?displace\\w+|migrants?|migration|asylum(?: seekers?)?|idps?", "", "", ["humanitarian", "rights"]],
   ["humanitarian", "humanitarian|emergenc\\w+|disasters?(?: relief)?|crisis|rapid response|urgent \\w+", "relief|urgent", "", ["refugees", "peace"]],
   ["peace", "peace ?(?:building|keeping|making)|peace\\w*|conflicts?|extremism", "", "", ["rights"]],
-  ["water", "water|sanitation|hygiene", "wash", "", ["health", "climate"]],
+  ["water", "water|sanitation|hygiene|boreholes?|latrines?", "wash", "", ["health", "climate"]],
   ["energy", "energy|solar|renewables?|electric\\w*|hydrogen", "", "", ["climate"]],
   ["ai", "ai|artificial intelligence|machine learning", "", "", ["technology"]],
   ["women", "wom[ae]ns?|girls?|gender|femini\\w+|females?|mothers?", "ladies|gender (?:equality|justice)|womens rights", "", ["gender violence", "rights"]],
@@ -50,7 +50,9 @@ const IDEAS = [
   ["youth", "youths?|young|under 35s?|adolescen\\w+|teen\\w*", "", "", ["children", "leadership"]],
   ["phd", "phds?|dphil|doctora\\w+", "", "", ["masters"]], ["postdoc", "post ?doc\\w*", "", "", ["phd"]],
   ["masters", "masters?|msc|mba|postgraduate|graduate (?:degrees?|stud(?:y|ies)|programmes?|programs?)", "", "", ["phd"]],
-  ["undergraduate", "undergraduates?|bachelors?", "", "", ["masters"]],
+  ["undergraduate", "undergraduates?|bachelors?|first degrees?", "bsc", "", []],
+  // "Build a school" is not "capacity building".
+  ["buildings", "(?:school|clinic|hospital|community) buildings?|buildings? (?:and equipment|for (?:an? )?(?:schools?|clinics?|hospitals?|hostels?))|classrooms?|(?:building|construction of) (?:schools?|clinics?|hospitals?)", "(?:build(?:ing)?|construct(?:ing)?)(?=(?: (?:an?|the|new|our|my|more|and|community|primary|secondary|nursery|village|rural|small|\\d+))* (?:schools?|classrooms?|clinics?|hospitals?|health cent(?:re|er)s?|cent(?:re|er)s?|librar(?:y|ies)|houses?|homes?|toilets?|latrines?|wells?|boreholes?|roads?|bridges?|halls?|church(?:es)?|orphanages?|shelters?|dormitor(?:y|ies)|facilit(?:y|ies)|laborator(?:y|ies)) )|(?:school|classroom|clinic) buildings?", "", []],
   ["health", "health\\w*|medic\\w+|disease|hospitals?|patients?|clinic\\w*", "", "health", []],
   ["climate", "climate\\w*|environment\\w*|conservation|biodivers\\w+|nature|carbon|forest\\w*|wildlife", "climate (?:change|action|justice)|green", "climate", ["energy"]],
   ["education", "educat\\w+|schools?|teach\\w+|literacy|learning", "", "education", []],
@@ -66,13 +68,15 @@ const IDEAS = [
   ["embassies", "embass(?:y|ies)|high commissions?|u s mission|ambassadors fund", "consulates?|diplomatic missions?|ambassadors? funds?", "", []],
 ].map(([name, words, typed, topic, near]) => ({ name, topic, near, words: whole(words), typed: whole(typed ? `${typed}|${words}` : words) }));
 // The longest words are read first, so "climate justice" is not read as "justice".
+// A listing asks for one degree and pays for another, so these are read only in what it offers.
+const LEVELS = ["undergraduate", "masters", "phd", "postdoc"];
 const ideaNamed = (name) => IDEAS.find((idea) => idea.name === name);
 const holds = (words, text) => { words.lastIndex = 0; return words.test(text); };
 /**
- * The ideas that a text holds. The server sends them with each grant, in place of the text.
+ * The ideas in what a listing offers, and in what it needs from people. The server sends them with each grant, in place of the text.
  * @returns {string[]}
  */
-export const ideasIn = (text) => { const words = asWords(text); return IDEAS.filter((idea) => holds(idea.words, words)).map((idea) => idea.name); };
+export const ideasIn = (offers, needs = "") => { const offer = asWords(offers), both = `${offer}${asWords(needs)}`; return IDEAS.filter((idea) => holds(idea.words, LEVELS.includes(idea.name) ? offer : both)).map((idea) => idea.name); };
 
 // Bodies that people name. "UN" is not the start of "university", and the African Union is not all of Africa. Each is read as one word.
 const BODIES = [
@@ -86,6 +90,9 @@ const ALIASES = { "united kingdom": "uk|britain|british|great britain", "united 
 const EMBASSY = "embass(?:y|ies)|high commissions?|consulates?";
 const formsOf = (name) => `${name}(?:(?:n|an|ian|ese|i)s?)?${ALIASES[name] ? `|${ALIASES[name]}` : ""}`;
 const SMALL = whole("a|an|and|any|all|are|as|at|based|be|best|by|can|currently?|do|does|find|for|from|fully|funded|get|give|have|help|how|i|im|in|into|is|it|latest|list|looking|me|my|near|need|new|now|of|on|open|opening|opportunit(?:y|ies)|or|our|please|programs?|programmes?|projects?|search|show|someone|support|that|the|their|there|they|this|to|upcoming|up|us|want|we|what|which|who|with|work|working|year|you|your|apply|applying|applications?|through|via|comes?|coming|available|eligible|calls?|proposals?|202\\d");
+
+// These say how big or how near an organisation is. Few listings say it back, so they lift a name that has them, and rule nothing out.
+const SOFT = new Set("small smaller local grassroots registered unregistered big large medium sized scale".split(" "));
 
 // Every form of every place, the longest names first. It is made once, because there are many.
 const atlas = new WeakMap(), oneOf = (forms) => new RegExp(` (?:the )?(?:${forms.join("|")})(?= )`, "g"), bodies = oneOf(BODIES.map((b) => b.token)), atEmbassy = whole(EMBASSY);
@@ -133,10 +140,10 @@ const read = (words, { all, any }) => {
   const kind = KINDS.find(({ typed }) => take(typed));
   for (const { typed } of KINDS) if (kind) take(typed); // "funding grants" asks for one kind
   for (const idea of IDEAS) if (take(idea.typed) && !about.includes(idea)) about.push(idea);
-  const rest = text.replace(/,/g, " ").replace(/ +/g, " ").replace(SMALL, "").split(" ").filter(Boolean);
+  const left = text.replace(/,/g, " ").replace(/ +/g, " ").replace(SMALL, "").split(" ").filter(Boolean), alone = !kind && !who && !home && !about.length && left.every((w) => SOFT.has(w)), rest = alone ? left : left.filter((w) => !SOFT.has(w)), soft = alone ? [] : left.filter((w) => SOFT.has(w));
   const there = !!home && !away && says({ forms: `${home.name}${ALIASES[home.name] ? `|${ALIASES[home.name]}` : ""}` }, " (?:in|at)(?: the)? @ "); // "in the UK", not "for British"
   const pays = !!home && !away && says(home, ` @ ${PAYERS} `); // "Swiss grants"
-  return { kind, who, place: home?.place ?? "", to: away?.place ?? "", giver, pays, there, people: !!home && (!!away || people(home, "for|from")), about, rest };
+  return { kind, who, place: home?.place ?? "", to: away?.place ?? "", giver, pays, there, people: !!home && (!!away || people(home, "for|from")), about, rest, soft };
 };
 
 // The parts that one side of an "or" can take from the other: "health or education grants in Kenya" asks for grants in Kenya twice.
@@ -167,14 +174,47 @@ export const understand = (query, where) => {
 // Each word must begin a word in the listing, so "ngo" does not find "ongoing". "Films" also finds "film".
 const has = (text, w) => text.includes(` ${w}`) || (w.length > 3 && w.endsWith("s") && text.includes(` ${w.slice(0, -1)} `));
 
+// The words that people type most, for putting a misspelled one right.
+const SPELT = "scholarship scholarships bursary bursaries fellowship fellowships internship internships grant grants funding funder funders training trainings workshop workshops conference conferences seminar seminars nonprofit nonprofits organisation organisations organization organizations charity charities business businesses startup startups entrepreneur entrepreneurs company companies student students researcher researchers undergraduate undergraduates postgraduate masters bachelors doctoral postdoctoral women youth children education school schools teachers health medical mental disability disabilities agriculture agricultural farmers farming climate environment environmental conservation energy solar water sanitation technology digital innovation science engineering research journalism journalist journalists media culture cultural artist artists rights democracy governance justice gender violence peace refugee refugees humanitarian emergency community communities leadership volunteer volunteering embassy embassies international".split(" ");
+/** How many letters apart two words are. Two letters that changed places count as one. */
+const apart = (a, b) => {
+  let before = [], last = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    before = last; last = row;
+  }
+  return last[b.length];
+};
+const letters = (w) => [...w].sort().join("");
+/** The same search with its misspelled words put right. A word that any listing holds, that the search knows or that is half typed stays as it is. */
+const respell = (query, listings, where) => {
+  const { any } = mapOf(where), names = [...Object.keys(where.groups), ...where.places.map((p) => p.place)].map((p) => asWords(p).trim()).filter((p) => !p.includes(" ")), africa = new Set((where.groups.Africa ?? []).map((p) => asWords(p).trim()));
+  // "Kenyans" is a word, and "Chinans" is not.
+  const people = names.filter((p) => africa.has(p) && p.endsWith("a")).flatMap((p) => { const one = p === "ghana" ? "ghanaian" : `${p}n`; return [one, `${one}s`]; });
+  const all = [...new Set([...SPELT, ...names, ...people])], known = [any, SMALL, ...KINDS.map((k) => k.typed), ...WHO.map((w) => w.words), ...IDEAS.map((i) => i.typed)];
+  let looked = 0;
+  return query.replace(/[\p{L}\p{M}'’]+/gu, (typed) => {
+    const word = asWords(typed).trim();
+    if (word.length < 5 || word.length > 20 || all.some((w) => w.startsWith(word)) || SOFT.has(word) || known.some((words) => holds(words, ` ${word} `)) || ++looked > 12 || listings.some((l) => has(l.text, word) || has(l.name, word))) return typed;
+    // A short word is close to many others, so it may only have lost a letter, or have two that changed places.
+    const near = all.filter((w) => w[0] === word[0] && Math.abs(w.length - word.length) < 3).map((w) => ({ w, n: word.length < 6 && w.length <= word.length && letters(w) !== letters(word) ? 9 : apart(word, w) })).sort((a, b) => a.n - b.n || b.w.length - a.w.length)[0];
+    return near && near.n <= (word.length > 8 ? 2 : 1) ? near.w : typed;
+  });
+};
+
 const FEW = 5, PAGE = 10;
 /**
  * The listings that fit a search, the best first. `sure` is false when none has all of it, and these are only the closest.
  * `list` has the open ones, or the closed ones when nothing is open. `all` has both. The last `near` of each don't have all of it, but come close.
+ * `meant` is the search with its spelling put right, when a word in it was misspelled. `every` holds the words that are spelled right, those of closed listings too.
  * `labs` has the grants for research that match too. They stay out of the lists and out of `open`, unless someone asks for research or nothing else fits.
  */
-export const lookUp = (listings, query, where, today) => {
-  const asks = understand(query, where), judges = asks.map((ask) => judge(ask, listings, where, today)), researching = judges.some((j) => j.researching), money = judges.every((j) => j.money), asked = judges.some((j) => j.asked);
+export const lookUp = (listings, typed, where, today, every = listings) => {
+  const query = respell(typed, every, where), asks = understand(query, where), judges = asks.map((ask) => judge(ask, listings, where, today)), researching = judges.some((j) => j.researching), money = judges.every((j) => j.money), asked = judges.some((j) => j.asked);
   // Someone who names two places wants what is open in either, so a listing is judged by the one it fits best.
   const found = listings.map((l) => judges.map((j) => j.of(l)).filter(Boolean).sort((a, b) => b.full - a.full || (a.full ? 0 : b.close - a.close) || b.score - a.score)[0]).filter(Boolean);
   const sure = found.filter((m) => m.full), open = sure.filter((m) => !m.l.closed);
@@ -195,28 +235,29 @@ export const lookUp = (listings, query, where, today) => {
     return some.sort(better).map((m) => m.l);
   };
   const plain = open.filter((m) => !last(m)), few = plain.length > 0 && plain.length < FEW && asks.every((ask) => (ask.about.length > 0 || ask.to) && !ask.rest.length) && !open.some((m) => m.exact);
-  const waits = new Set(found.filter(last).map((m) => m.l)), every = sorted(sure.length ? sure : closest()), shown = open.length ? every.filter((l) => !l.closed) : every, some = shown.some((l) => !waits.has(l));
+  const waits = new Set(found.filter(last).map((m) => m.l)), fits = sorted(sure.length ? sure : closest()), shown = open.length ? fits.filter((l) => !l.closed) : fits, some = shown.some((l) => !waits.has(l));
   const without = (list) => (some ? list.filter((l) => !waits.has(l)) : list), labs = some ? shown.filter((l) => waits.has(l)) : [];
   // Few listings name a narrow subject. The closest follow them, up to a page, so that one new listing never hides the rest.
-  const near = few ? sorted(closest().filter((m) => !last(m))).slice(0, PAGE - plain.length) : [];
-  return { list: [...without(shown), ...near], all: [...without(every), ...near], labs, near: near.length, sure: sure.length > 0, open: plain.length || open.length, asks };
+  const near = few ? sorted(closest().filter((m) => m.right && !last(m))).slice(0, PAGE - plain.length) : [];
+  return { list: [...without(shown), ...near], all: [...without(fits), ...near], labs, near: near.length, sure: sure.length > 0, open: plain.length || open.length, asks, meant: query === typed ? "" : query };
 };
 
 /** How well a listing fits one reading of a search. */
 const judge = (ask, listings, where, today) => {
-  const money = !ask.kind || ask.kind.types[0] === "grant", { kind, who, there, about, rest, phrase } = ask, EVERY = ["women", "under-35"];
+  const money = !ask.kind || ask.kind.types[0] === "grant", { kind, who, there, about, rest, soft, phrase } = ask, EVERY = ["women", "under-35"];
   const namesOf = (name, more = "", after = "") => { const at = asWords(name).trim(); return whole(`(?:${at}\\w*${ALIASES[at] ? `|${ALIASES[at]}` : ""}${more})${after}`); }, sourceOf = (name) => name && namesOf(name, name === "United States" ? "|u s" : ""), givers = sourceOf(ask.giver);
   // "Kenya embassy grants" asks about embassies in Kenya, because no Kenyan embassy gives any here.
   const giver = givers && listings.some((l) => level(l, ideaNamed("embassies")) && holds(givers, l.name)) ? givers : null, place = ask.place || (giver ? "" : ask.giver);
   const inside = where.groups[place], home = where.places.find((p) => p.place === place), names = place && namesOf(place);
   const said = about.map((idea) => (idea.name === "women" ? "women" : idea.name === "youth" ? "under-35" : "")), kept = where.you ?? {}, researching = (who || kept.who) === "researcher" || about.some((idea) => ["research", "phd", "postdoc"].includes(idea.name));
-  const many = phrase.trim().includes(" ") && phrase.length > 6;
+  const many = phrase.trim().includes(" ") && phrase.length > 6, schooling = about.some((idea) => LEVELS.includes(idea.name) || ["youth", "children", "education"].includes(idea.name));
 
   // How well a listing is about one idea: 3 in its name, 2 as its main topic, 1 in its text.
   function level(l, { name, words, topic }) {
     const off = topic && l.topics.length && !l.topics.includes(topic); // "Animal health" is about food and farming
     if (holds(words, l.name)) return off ? 1 : 3;
     if (name === "women" && l.only.includes("women")) return 3;
+    if (LEVELS.includes(name)) return l.about.includes(name) ? 1 : 0;
     if (name === "research" && forLabs(l)) return 1; // not every one says the word
     if (topic && l.topics.length) return l.topics[0] === topic ? 2 : l.topics.includes(topic) ? 1.5 : 0; // a funder's name, such as "Department of Health", is not what a grant is about
     return l.about.includes(name) || holds(words, l.text) ? 1 : 0;
@@ -270,8 +311,11 @@ const judge = (ask, listings, where, today) => {
     if (giver) { const n = holds(giver, l.name) ? 3 : holds(giver, l.text) ? 1 : 0; if (n) hits++; score += 2 * n; }
     if (toward) { const n = holds(toward, plain(l.name)) || (!money && l.not.includes(ask.to)) ? 3 : payer ? +holds(payer, plain(l.text)) : l.work === ask.to || holds(toward, plain(l.text)) ? 1 : 0; if (n) hits++; else near = Math.max(near, 0.5); score += 2 * n + (ask.pays && n ? 4 : 0); } // a British scholarship is not for British people. One that is only open to them comes close
     for (const w of rest) { const n = has(l.name, w) ? 3 : has(l.text, w) ? 1 : 0; if (n) hits++; score += 2 * n; }
-    const full = exact || (right && hits === asked);
-    return { l, score, exact, full, close: money ? hits + near + (right ? 0.05 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not
+    for (const w of soft) if (has(l.name, w)) score += 3;
+    // A contest for pupils is no grant for a water project, unless the search is about the young or about study. Someone who looks through every grant still finds it.
+    const pupils = asked > 0 && !!kind && money && !who && !schooling && l.who.length > 0 && l.who.every((w) => w === "student");
+    const full = exact || (right && !pupils && hits === asked);
+    return { l, score, exact, full, right, close: money ? hits + near + (right ? 0.05 : kind ? -0.5 : 0) : named ? hits + near + 0.8 : Math.min(hits + near, 0.8) }; // with no scholarship on a subject, other scholarships are close. Any grant is not, and a scholarship is not close to a grant
   };
   return { of, asked, money, researching };
 };

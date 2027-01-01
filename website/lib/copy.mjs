@@ -62,6 +62,7 @@ export const copy = {
   countFewOne: "1 listing matches. The rest come close.",
   countNone: "Nothing open for “{term}”.",
   countClosest: "Nothing matches all of “{term}”. These are the closest.",
+  countMeant: "Showing “{term}”.",
   countNothing: "No matches for “{term}”. Try a single word, like health.",
   more: "Show more",
   moreLab: "Show 1 research grant",
@@ -139,6 +140,7 @@ If you can't search the web, tell me.`,
   forWho: { person: "individuals", student: "students", researcher: "researchers", nonprofit: "nonprofits", business: "businesses", public: "public bodies" },
   forWomen: { person: "women", student: "women", researcher: "women", nonprofit: "women-led nonprofits", business: "women-led businesses", public: "women" },
   forYoung: { person: "under-35s", student: "students under 35", researcher: "researchers under 35", nonprofit: "youth-led nonprofits", business: "young founders", public: "under-35s" },
+  forJob: { Who: "{job}", Women: "women {job}", Young: "{job} under 35" },
 
   // Listings
   deadline: "Deadline",

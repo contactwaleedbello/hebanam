@@ -1,5 +1,5 @@
 import { asWords, ideasIn, lookUp } from "./find.js";
-import { GROUPS, PLACES } from "./fit.js";
+import { GROUPS, needsOf, PLACES } from "./fit.js";
 import { forMatching } from "./listing.js";
 import { isClosed, type Opportunity } from "./types.js";
 
@@ -34,8 +34,8 @@ const shapes = new WeakMap<Opportunity, object>();
 function shape(o: Opportunity) {
   let made = shapes.get(o);
   if (!made) {
-    const text = [o.title, o.type, o.organization, o.description, o.category, o.country, o.region, ...(o.tags ?? []), ...(o.theme ?? []), ...(o.eligibility ?? [])].filter(Boolean).join(" ");
-    made = { ...forMatching(o), name: asWords(`${o.title} ${o.organization ?? ""}`), text: asWords(text), about: ideasIn(text), own: o.added_by !== "government", o };
+    const text = [o.title, o.type, o.organization, o.description, o.category, o.country, o.region, ...(o.tags ?? []), ...(o.theme ?? [])].filter(Boolean).join(" "), needs = needsOf(o);
+    made = { ...forMatching(o), name: asWords(`${o.title} ${o.organization ?? ""}`), text: asWords(`${text} ${needs}`), about: ideasIn(text, needs), own: o.added_by !== "government", o };
     shapes.set(o, made);
   }
   return { ...made, closed: isClosed(o) };
@@ -47,8 +47,8 @@ function compareDeadline(a: Opportunity, b: Opportunity): number {
   return ad.localeCompare(bd);
 }
 
-/** Every match, best first. The caller decides how many to show. `sure` is false when no listing has all the words, and these are only the closest. The last `near` only come close. `labs` counts the grants for research that match too, and are left out. */
-export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}): { found: Opportunity[]; sure: boolean; near: number; labs: number } {
+/** Every match, best first. The caller decides how many to show. `sure` is false when no listing has all the words, and these are only the closest. The last `near` only come close. `labs` counts the grants for research that match too, and are left out. `meant` is the search with its spelling put right, when it was misspelled. */
+export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}): { found: Opportunity[]; sure: boolean; near: number; labs: number; meant?: string } {
   let results = all.slice();
 
   if (opts.openOnly !== false) {
@@ -93,7 +93,7 @@ export function searchOpportunities(all: Opportunity[], opts: SearchOptions = {}
   });
 
   if (!opts.query?.trim()) return { found: results, sure: true, near: 0, labs: 0 };
-  const { all: found, labs, sure, near, asks } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10));
+  const { all: found, labs, sure, near, asks, meant } = lookUp(results.map(shape), opts.query.slice(0, LONGEST), WHERE, new Date().toISOString().slice(0, 10), all.map(shape));
   if (asks.every((ask: { kind: unknown; who: string; place: string; about: unknown[]; rest: string[] }) => !ask.kind && !ask.who && !ask.place && !ask.about.length && !ask.rest.length)) return { found: results, sure: true, near: 0, labs: 0 }; // only small words, such as "for the"
-  return { found: found.map((l: { o: Opportunity }) => l.o), sure, near, labs: labs.length };
+  return { found: found.map((l: { o: Opportunity }) => l.o), sure, near, labs: labs.length, meant };
 }

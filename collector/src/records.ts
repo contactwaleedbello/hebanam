@@ -127,7 +127,7 @@ export function usReader(record: any): Reader {
     where: abroad === "yes" ? ["Worldwide"] : abroad === "no" ? ["United States"] : home ? [home] : [],
     topics: topicsFrom(named, record.opportunityTitle, text),
     eligibility,
-    research: /^(?:HHS-NIH|NSF|DOD|NASA)/.test(agency) || /\bresearch\b(?! reserve)/i.test(record.opportunityTitle),
+    research: /^(?:HHS-NIH|NSF|DOD|NASA)/.test(agency) || /\bresearch\b(?! reserve)|\((?:[RFK]|DP)\d\d\b|Broad Agency Announcement|\(BAA\)/i.test(record.opportunityTitle), // R01 and F32 are kinds of research money. So is a broad agency announcement
   };
 }
 
@@ -213,7 +213,7 @@ const TOPIC_WORDS: Record<string, string> = {
   education: "school|teach|education|curricul|literacy|apprentic|internship|scholarship|doctoral|skills|learning",
   business: "business|enterprise|entrepreneur|start-?ups?\\b|sme\\b|smes\\b|supply chain|manufactur|export|scale-? ?ups?\\b|commerciali[sz]",
   community: "communit|neighbou?rhood|volunteer|housing|charit|residents|places of worship|cohesion",
-  climate: "climate|environmental|natural environment|net zero|energy|emission|carbon|woodland|forest|trees?\\b|nature\\b|wildlife|conservation|biodivers|hydrogen|electric|recycl|heat network|boiler|species|birds?\\b",
+  climate: "climate|environmental|natural environment|net zero|energy|emission|carbon|woodland|forest|trees?\\b|nature\\b|wildlife|conservation|biodivers|hydrogen|electric|recycl|heat network|boiler|(?:endangered|threatened|protected|invasive|alien|native|rare|wild|migratory|marine|aquatic|plant) species|birds?\\b",
   health: "health|medic|disease|cancer|hiv\\b|aids\\b|hospital|patient|clinical|asthma|alzheimer|injur|life sciences?\\b",
   arts: "arts?\\b|cultur|heritage|museum|film|music|creative|theat|festival|screen\\b|video game|historic",
   media: "journalis|newsroom|media\\b|reporters?\\b",
